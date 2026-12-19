@@ -4,6 +4,8 @@ import { Card, CardTitle, KpiCard, PillButton } from '@/components/community/Com
 import { resellerService, Movement, Page, ResellerDetail } from '@/services/resellerService';
 import { Pager, useFormat, useLoadError, useRun } from './shared';
 import BalanceForm from './BalanceForm';
+import TemporaryPassword from './TemporaryPassword';
+import { generateTemporaryPassword } from '@/lib/password';
 
 export default function ResellerPanel({ id, onChanged }: { id: string; onChanged: () => void }) {
   const { t, i18n } = useTranslation('resellers');
@@ -13,6 +15,8 @@ export default function ResellerPanel({ id, onChanged }: { id: string; onChanged
   const [ledger, setLedger] = useState<Page<Movement> | null>(null);
   const [page, setPage] = useState(1);
   const [confirmStatus, setConfirmStatus] = useState(false);
+  const [confirmPassword, setConfirmPassword] = useState(false);
+  const [newPassword, setNewPassword] = useState<string | null>(null);
   const onError = useLoadError(() => undefined);
 
   const loadReseller = () => resellerService.get(id).then(setReseller).catch(onError);
@@ -46,10 +50,21 @@ export default function ResellerPanel({ id, onChanged }: { id: string; onChanged
       onChanged();
     }
   };
+  const resetPassword = async () => {
+    const password = generateTemporaryPassword();
+    if (await run(() => resellerService.resetPassword(id, password), t('password.resetDone'))) {
+      setConfirmPassword(false);
+      setNewPassword(password);
+    }
+  };
   const dateTime = (iso: string) =>
     new Date(iso).toLocaleString(i18n.language === 'en' ? 'en-US' : 'fr-FR', { dateStyle: 'short', timeStyle: 'short' });
+  const author = (m: Movement) => {
+    const name = [m.createdBy?.firstName, m.createdBy?.lastName].filter(Boolean).join(' ');
+    return name && t('ledger.by', { name });
+  };
   const detail = (m: Movement) =>
-    [m.paymentMethod && t(`methods.${m.paymentMethod}`), m.reference, m.note].filter(Boolean).join(' · ');
+    [m.paymentMethod && t(`methods.${m.paymentMethod}`), m.reference, m.note, author(m)].filter(Boolean).join(' · ');
 
   return (
     <div className="flex flex-col gap-[18px]">
@@ -61,12 +76,23 @@ export default function ResellerPanel({ id, onChanged }: { id: string; onChanged
               {[reseller.email, reseller.phoneNumber].filter(Boolean).join(' · ')}
             </span>
           </div>
-          {!confirmStatus && (
-            <PillButton size="sm" variant="outline" onClick={() => setConfirmStatus(true)}>
-              {t(suspended ? 'panel.reactivate' : 'panel.suspend')}
-            </PillButton>
+          {!confirmStatus && !confirmPassword && (
+            <div className="flex flex-wrap gap-2">
+              <PillButton size="sm" variant="outline" onClick={() => setConfirmPassword(true)}>{t('password.reset')}</PillButton>
+              <PillButton size="sm" variant="outline" onClick={() => setConfirmStatus(true)}>
+                {t(suspended ? 'panel.reactivate' : 'panel.suspend')}
+              </PillButton>
+            </div>
           )}
         </div>
+        {confirmPassword && (
+          <div className="flex flex-wrap gap-2.5 items-center text-[13px]">
+            <span className="flex-1 min-w-[220px]">{t('password.resetNote')}</span>
+            <PillButton size="sm" variant="outline" disabled={busy} onClick={() => setConfirmPassword(false)}>{t('cancel')}</PillButton>
+            <PillButton size="sm" disabled={busy} onClick={resetPassword}>{t('password.reset')}</PillButton>
+          </div>
+        )}
+        {newPassword && <TemporaryPassword email={reseller.email} password={newPassword} onClose={() => setNewPassword(null)} />}
         {confirmStatus && (
           <div className="flex flex-wrap gap-2.5 items-center text-[13px]">
             <span className="flex-1 min-w-[220px]">{t(suspended ? 'panel.reactivateNote' : 'panel.suspendNote')}</span>

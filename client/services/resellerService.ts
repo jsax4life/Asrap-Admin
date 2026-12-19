@@ -1,4 +1,5 @@
 import axios from 'axios';
+import i18n from '@/lib/i18n';
 import { apiClient } from './apiClient';
 import { CommunityApiUnavailableError } from './communityService';
 
@@ -32,6 +33,7 @@ export interface Movement {
   paymentMethod: PaymentMethod | null;
   reference: string | null;
   note: string | null;
+  createdBy: { firstName?: string; lastName?: string } | null;
   createdAt: string;
 }
 
@@ -71,6 +73,25 @@ export interface Page<T> {
 }
 
 const BASE = '/admin/resellers';
+// Reseller accounts are payment agents: these routes exist already, even while the reseller module is off.
+const ACCOUNTS = '/admin/agents';
+
+/** The account routes answer in English. */
+const accountError = (message: string) => {
+  if (/email already exists/i.test(message)) return i18n.t('resellers:create.errors.email');
+  if (/phone number already exists/i.test(message)) return i18n.t('resellers:create.errors.phone');
+  if (/validation failed/i.test(message)) return i18n.t('resellers:create.errors.invalid');
+  return message;
+};
+
+async function callAccount(request: () => Promise<unknown>) {
+  try {
+    return await call(request);
+  } catch (error) {
+    if (error instanceof Error && !(error instanceof CommunityApiUnavailableError)) throw new Error(accountError(error.message));
+    throw error;
+  }
+}
 
 async function call<T>(request: () => Promise<unknown>): Promise<T> {
   try {
@@ -88,6 +109,14 @@ async function call<T>(request: () => Promise<unknown>): Promise<T> {
 class ResellerService {
   list(page: number) {
     return call<Page<Reseller>>(() => apiClient.get(BASE, { params: { page, limit: 20 } }));
+  }
+
+  create(body: { firstName: string; lastName: string; email: string; phoneNumber: string; temporaryPassword: string }) {
+    return callAccount(() => apiClient.post(ACCOUNTS, { ...body, role: 'payment_agent', department: 'field_agents' }));
+  }
+
+  resetPassword(id: string, temporaryPassword: string) {
+    return callAccount(() => apiClient.post(`${ACCOUNTS}/${id}/reset-password`, { temporaryPassword }));
   }
 
   async get(id: string) {
