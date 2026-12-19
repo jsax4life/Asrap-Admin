@@ -29,11 +29,10 @@
   },
   "accounts": {
     "listLabel": "Reseller accounts",
-    "create": "Create an account",
     "name": "Name",
     "balance": "Balance",
     "state": "Status",
-    "empty": "No resellers. Create an account with the “Payment Agent” role.",
+    "empty": "No resellers. Click “New reseller”.",
     "choose": "Choose a reseller to see their sales and top up their balance."
   },
   "panel": {
@@ -129,5 +128,35 @@
       "accepted": "Accepted",
       "declined": "Declined"
     }
+  },
+  "create": {
+    "title": "New reseller",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "phone": "Phone",
+    "email": "Reseller’s email address",
+    "help": "A temporary password will be created. Give it to the reseller: they choose their own at first sign-in.",
+    "closed": "The reseller service is not active yet. This will be a real account, but it will not show in this list yet and cannot sell with the software. It will already have access to the agent portal.",
+    "submit": "Create the account",
+    "done": "Reseller account created",
+    "errors": {
+      "email": "An account already exists with this email address.",
+      "phone": "An account already exists with this phone number.",
+      "invalid": "Check the name, the email address and the phone number."
+    }
+  },
+  "password": {
+    "title": "Give this to the reseller",
+    "email": "Email:",
+    "temporary": "Temporary password:",
+    "once": "Copy it now: it will not be shown again.",
+    "copy": "Copy the message",
+    "copied": "Message copied",
+    "copyFailed": "Could not copy: select the password by hand.",
+    "close": "Noted, close",
+    "message": "Your AsraPa reseller account\nEmail: {{email}}\nTemporary password: {{password}}\nOpen the AsraPa reseller software: it will ask you to choose your own password.",
+    "reset": "New password",
+    "resetNote": "The old password will stop working. You will give the new one to the reseller.",
+    "resetDone": "New password created"
   }
 }

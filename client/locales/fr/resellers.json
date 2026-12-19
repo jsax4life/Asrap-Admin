@@ -29,11 +29,10 @@
   },
   "accounts": {
     "listLabel": "Comptes revendeurs",
-    "create": "Créer un compte",
     "name": "Nom",
     "balance": "Solde",
     "state": "État",
-    "empty": "Aucun revendeur. Créez un compte avec le rôle « Agent de paiement ».",
+    "empty": "Aucun revendeur. Cliquez sur « Nouveau revendeur ».",
     "choose": "Choisissez un revendeur pour voir ses ventes et recharger son solde."
   },
   "panel": {
@@ -129,5 +128,35 @@
       "accepted": "Acceptée",
       "declined": "Refusée"
     }
+  },
+  "create": {
+    "title": "Nouveau revendeur",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "phone": "Téléphone",
+    "email": "Adresse e-mail du revendeur",
+    "help": "Un mot de passe provisoire sera créé. Vous le donnerez au revendeur : il choisira le sien à la première connexion.",
+    "closed": "Le service revendeurs n’est pas encore activé. Ce sera un vrai compte, mais il n’apparaîtra pas encore dans cette liste et ne pourra pas vendre avec le logiciel. Il aura déjà accès au portail agent.",
+    "submit": "Créer le compte",
+    "done": "Compte revendeur créé",
+    "errors": {
+      "email": "Un compte existe déjà avec cette adresse e-mail.",
+      "phone": "Un compte existe déjà avec ce numéro de téléphone.",
+      "invalid": "Vérifiez le nom, l’adresse e-mail et le téléphone."
+    }
+  },
+  "password": {
+    "title": "À donner au revendeur",
+    "email": "E-mail :",
+    "temporary": "Mot de passe provisoire :",
+    "once": "Copiez-le maintenant : il ne sera plus affiché.",
+    "copy": "Copier le message",
+    "copied": "Message copié",
+    "copyFailed": "Copie impossible : sélectionnez le mot de passe à la main.",
+    "close": "C’est noté, fermer",
+    "message": "Votre compte revendeur AsraPa\nE-mail : {{email}}\nMot de passe provisoire : {{password}}\nOuvrez le logiciel AsraPa Revendeur : il vous demandera de choisir votre propre mot de passe.",
+    "reset": "Nouveau mot de passe",
+    "resetNote": "L’ancien mot de passe ne marchera plus. Vous donnerez le nouveau au revendeur.",
+    "resetDone": "Nouveau mot de passe créé"
   }
 }
