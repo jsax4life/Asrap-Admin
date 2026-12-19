@@ -28,6 +28,7 @@ import {
   Award,
   Wallet,
   ShoppingBag,
+  Store,
 } from "lucide-react";
 
 export const APP_NAME = "Asrapa";
@@ -181,6 +182,14 @@ export const MENU_ITEMS: MenuItem[] = [
     roles: ["super_admin", "admin"],
     section: "new",
   },
+  {
+    id: "resellers",
+    label: "Revendeurs",
+    icon: "Store",
+    path: "/resellers",
+    roles: ["super_admin"],
+    section: "new",
+  },
 ];
 
 // Agent App Menu Items
@@ -314,6 +323,7 @@ export const ICON_MAP = {
   Award,
   Wallet,
   ShoppingBag,
+  Store,
 };
 
 // Table pagination

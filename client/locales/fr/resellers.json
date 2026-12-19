@@ -1,0 +1,130 @@
+{
+  "eyebrow": "REVENDEURS",
+  "tabsLabel": "Sections des revendeurs",
+  "tabs": {
+    "comptes": "Comptes et recharges",
+    "musique": "Musique sur carte",
+    "candidatures": "Candidatures d’artistes"
+  },
+  "titles": {
+    "comptes": "Revendeurs",
+    "musique": "Musique vendue sur carte",
+    "candidatures": "Candidatures d’artistes"
+  },
+  "asides": {
+    "comptes": "Le revendeur paie d’avance, puis vend avec son solde",
+    "musique": "Tous les titres validés sont en vente, sauf ceux retirés ici",
+    "candidatures": "Artistes proposés par les revendeurs"
+  },
+  "loading": "Chargement…",
+  "loadFailed": "Chargement impossible. Réessayez.",
+  "notConnected": "Le service revendeurs n’est pas encore activé sur le serveur.",
+  "previous": "Précédent",
+  "next": "Suivant",
+  "cancel": "Annuler",
+  "status": {
+    "active": "Actif",
+    "suspended": "Suspendu",
+    "disabled": "Désactivé"
+  },
+  "accounts": {
+    "listLabel": "Comptes revendeurs",
+    "create": "Créer un compte",
+    "name": "Nom",
+    "balance": "Solde",
+    "state": "État",
+    "empty": "Aucun revendeur. Créez un compte avec le rôle « Agent de paiement ».",
+    "choose": "Choisissez un revendeur pour voir ses ventes et recharger son solde."
+  },
+  "panel": {
+    "suspend": "Suspendre",
+    "reactivate": "Réactiver",
+    "suspended": "Revendeur suspendu",
+    "reactivated": "Revendeur réactivé",
+    "suspendNote": "Il ne pourra plus rien vendre. Son solde est conservé.",
+    "reactivateNote": "Il pourra de nouveau vendre avec son solde.",
+    "balance": "SOLDE",
+    "balanceCaption": "Disponible pour vendre",
+    "revenue": "VENTES DU MOIS",
+    "revenueCaption": "{{subscriptions}} abonnement(s), {{packs}} pack(s)",
+    "commission": "COMMISSION DU MOIS",
+    "codesInStock": "{{count}} code(s) non vendu(s)"
+  },
+  "balance": {
+    "title": "Modifier le solde",
+    "modes": {
+      "topUp": "Recharger",
+      "add": "Ajouter (correction)",
+      "remove": "Retirer (correction)"
+    },
+    "amount": "Montant (FCFA)",
+    "method": "Payé par",
+    "reference": "Référence du paiement (facultatif)",
+    "reason": "Raison de la correction",
+    "confirm": {
+      "topUp": "Avez-vous bien reçu {{amount}} de {{name}} ?",
+      "add": "Ajouter {{amount}} au solde de {{name}} ?",
+      "remove": "Retirer {{amount}} du solde de {{name}} ?"
+    },
+    "yes": "Oui, confirmer",
+    "tooMuch": "Le solde est de {{balance}} : vous ne pouvez pas retirer plus.",
+    "done": {
+      "topUp": "Solde rechargé",
+      "adjust": "Solde corrigé"
+    }
+  },
+  "methods": {
+    "cash": "Espèces",
+    "mobile_money": "Mobile money",
+    "bank_transfer": "Virement bancaire"
+  },
+  "ledger": {
+    "title": "Historique du solde",
+    "date": "Date",
+    "operation": "Opération",
+    "amount": "Montant",
+    "balanceAfter": "Solde après",
+    "empty": "Aucun mouvement pour le moment."
+  },
+  "movements": {
+    "top_up": "Recharge",
+    "adjustment": "Correction",
+    "code_issue": "Code d’abonnement",
+    "code_refund": "Code remboursé",
+    "code_late_sale": "Vente déclarée en retard",
+    "pack_sale": "Pack de titres"
+  },
+  "music": {
+    "searchTitle": "Retirer un artiste ou un titre",
+    "placeholder": "Nom d’artiste ou titre",
+    "search": "Rechercher",
+    "noResult": "Aucun résultat.",
+    "artist": "Artiste, tous ses titres",
+    "withdraw": "Retirer de la vente",
+    "restore": "Remettre en vente",
+    "withdrawn": "Retiré de la vente sur carte",
+    "restored": "Remis en vente sur carte",
+    "withdrawnTitle": "Retirés de la vente",
+    "nothingWithdrawn": "Rien n’est retiré : tous les titres validés sont en vente.",
+    "note": "Retirer un artiste bloque ses titres actuels et ses prochaines sorties. L’écoute dans l’application ne change pas."
+  },
+  "applications": {
+    "title": "Artistes proposés",
+    "empty": "Aucune candidature reçue.",
+    "updated": "Candidature mise à jour",
+    "columns": {
+      "artist": "Artiste",
+      "contact": "Contact",
+      "sample": "Lien ou extrait",
+      "reseller": "Revendeur",
+      "date": "Reçue le",
+      "state": "État"
+    },
+    "status": {
+      "received": "Reçue",
+      "in_progress": "En cours",
+      "accepted": "Acceptée",
+      "declined": "Refusée"
+    }
+  }
+}

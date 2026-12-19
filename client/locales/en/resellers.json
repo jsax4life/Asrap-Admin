@@ -1,0 +1,130 @@
+{
+  "eyebrow": "RESELLERS",
+  "tabsLabel": "Reseller sections",
+  "tabs": {
+    "comptes": "Accounts and top-ups",
+    "musique": "Music on card",
+    "candidatures": "Artist applications"
+  },
+  "titles": {
+    "comptes": "Resellers",
+    "musique": "Music sold on card",
+    "candidatures": "Artist applications"
+  },
+  "asides": {
+    "comptes": "Resellers pay in advance, then sell from their balance",
+    "musique": "Every approved song is on sale, except those withdrawn here",
+    "candidatures": "Artists suggested by resellers"
+  },
+  "loading": "Loading…",
+  "loadFailed": "Could not load. Try again.",
+  "notConnected": "The reseller service is not enabled on the server yet.",
+  "previous": "Previous",
+  "next": "Next",
+  "cancel": "Cancel",
+  "status": {
+    "active": "Active",
+    "suspended": "Suspended",
+    "disabled": "Disabled"
+  },
+  "accounts": {
+    "listLabel": "Reseller accounts",
+    "create": "Create an account",
+    "name": "Name",
+    "balance": "Balance",
+    "state": "Status",
+    "empty": "No resellers. Create an account with the “Payment Agent” role.",
+    "choose": "Choose a reseller to see their sales and top up their balance."
+  },
+  "panel": {
+    "suspend": "Suspend",
+    "reactivate": "Reactivate",
+    "suspended": "Reseller suspended",
+    "reactivated": "Reseller reactivated",
+    "suspendNote": "They will not be able to sell anything. Their balance is kept.",
+    "reactivateNote": "They will be able to sell from their balance again.",
+    "balance": "BALANCE",
+    "balanceCaption": "Available for sales",
+    "revenue": "SALES THIS MONTH",
+    "revenueCaption": "{{subscriptions}} subscription(s), {{packs}} pack(s)",
+    "commission": "COMMISSION THIS MONTH",
+    "codesInStock": "{{count}} unsold code(s)"
+  },
+  "balance": {
+    "title": "Change the balance",
+    "modes": {
+      "topUp": "Top up",
+      "add": "Add (correction)",
+      "remove": "Remove (correction)"
+    },
+    "amount": "Amount (FCFA)",
+    "method": "Paid by",
+    "reference": "Payment reference (optional)",
+    "reason": "Reason for the correction",
+    "confirm": {
+      "topUp": "Have you received {{amount}} from {{name}}?",
+      "add": "Add {{amount}} to {{name}}’s balance?",
+      "remove": "Remove {{amount}} from {{name}}’s balance?"
+    },
+    "yes": "Yes, confirm",
+    "tooMuch": "The balance is {{balance}}: you cannot remove more.",
+    "done": {
+      "topUp": "Balance topped up",
+      "adjust": "Balance corrected"
+    }
+  },
+  "methods": {
+    "cash": "Cash",
+    "mobile_money": "Mobile money",
+    "bank_transfer": "Bank transfer"
+  },
+  "ledger": {
+    "title": "Balance history",
+    "date": "Date",
+    "operation": "Operation",
+    "amount": "Amount",
+    "balanceAfter": "Balance after",
+    "empty": "No movements yet."
+  },
+  "movements": {
+    "top_up": "Top-up",
+    "adjustment": "Correction",
+    "code_issue": "Subscription code",
+    "code_refund": "Code refunded",
+    "code_late_sale": "Sale declared late",
+    "pack_sale": "Song pack"
+  },
+  "music": {
+    "searchTitle": "Withdraw an artist or a song",
+    "placeholder": "Artist name or song title",
+    "search": "Search",
+    "noResult": "No results.",
+    "artist": "Artist, all songs",
+    "withdraw": "Withdraw from sale",
+    "restore": "Put back on sale",
+    "withdrawn": "Withdrawn from card sales",
+    "restored": "Back on sale on cards",
+    "withdrawnTitle": "Withdrawn from sale",
+    "nothingWithdrawn": "Nothing is withdrawn: every approved song is on sale.",
+    "note": "Withdrawing an artist blocks their current songs and future releases. Listening in the app does not change."
+  },
+  "applications": {
+    "title": "Suggested artists",
+    "empty": "No applications received.",
+    "updated": "Application updated",
+    "columns": {
+      "artist": "Artist",
+      "contact": "Contact",
+      "sample": "Link or sample",
+      "reseller": "Reseller",
+      "date": "Received",
+      "state": "Status"
+    },
+    "status": {
+      "received": "Received",
+      "in_progress": "In progress",
+      "accepted": "Accepted",
+      "declined": "Declined"
+    }
+  }
+}
