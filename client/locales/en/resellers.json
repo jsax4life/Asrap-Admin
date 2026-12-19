@@ -60,6 +60,8 @@
     "amount": "Amount (FCFA)",
     "method": "Paid by",
     "reference": "Payment reference (optional)",
+    "referenceRequired": "Payment reference (required)",
+    "referenceHelp": "Copy the reference from the payment message or the transfer. It can only be used once.",
     "reason": "Reason for the correction",
     "confirm": {
       "topUp": "Have you received {{amount}} from {{name}}?",
@@ -80,6 +82,7 @@
   },
   "ledger": {
     "title": "Balance history",
+    "by": "by {{name}}",
     "date": "Date",
     "operation": "Operation",
     "amount": "Amount",

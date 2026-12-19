@@ -22,7 +22,10 @@ export default function BalanceForm({ reseller, onDone }: { reseller: Reseller; 
 
   const amount = toAmount(amountText);
   const tooMuch = mode === 'remove' && amount !== null && amount > reseller.balance;
-  const ready = amount !== null && !tooMuch && (mode === 'topUp' || detail.trim() !== '');
+  // Same rule as the server: a payment reference counts once, so it must be given (cash has none).
+  const needsReference = mode === 'topUp' && method !== 'cash';
+  const detailOk = needsReference ? detail.replace(/[^\p{L}\p{N}]/gu, '').length >= 4 : mode === 'topUp' || detail.trim() !== '';
+  const ready = amount !== null && !tooMuch && detailOk;
 
   const change = (apply: () => void) => {
     apply();
@@ -67,10 +70,11 @@ export default function BalanceForm({ reseller, onDone }: { reseller: Reseller; 
             </select>
           </Field>
         )}
-        <Field label={t(mode === 'topUp' ? 'balance.reference' : 'balance.reason')}>
+        <Field label={t(mode !== 'topUp' ? 'balance.reason' : needsReference ? 'balance.referenceRequired' : 'balance.reference')}>
           <input value={detail} disabled={busy} maxLength={mode === 'topUp' ? 120 : 300} onChange={(e) => change(() => setDetail(e.target.value))} className={inputClass} />
         </Field>
       </div>
+      {needsReference && <span className="text-[13px] text-[#C4C4C4]">{t('balance.referenceHelp')}</span>}
       {tooMuch && <span role="alert" className="text-[13px] text-[#FF8A80]">{t('balance.tooMuch', { balance: f.fcfa(reseller.balance) })}</span>}
       {confirming ? (
         <div className="flex flex-wrap gap-2.5 items-center">

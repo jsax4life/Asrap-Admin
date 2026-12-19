@@ -60,6 +60,8 @@
     "amount": "Montant (FCFA)",
     "method": "Payé par",
     "reference": "Référence du paiement (facultatif)",
+    "referenceRequired": "Référence du paiement (obligatoire)",
+    "referenceHelp": "Copiez la référence du message de paiement ou du virement. Elle ne peut servir qu’une fois.",
     "reason": "Raison de la correction",
     "confirm": {
       "topUp": "Avez-vous bien reçu {{amount}} de {{name}} ?",
@@ -80,6 +82,7 @@
   },
   "ledger": {
     "title": "Historique du solde",
+    "by": "par {{name}}",
     "date": "Date",
     "operation": "Opération",
     "amount": "Montant",

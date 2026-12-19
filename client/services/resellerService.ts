@@ -32,6 +32,7 @@ export interface Movement {
   paymentMethod: PaymentMethod | null;
   reference: string | null;
   note: string | null;
+  createdBy: { firstName?: string; lastName?: string } | null;
   createdAt: string;
 }
 

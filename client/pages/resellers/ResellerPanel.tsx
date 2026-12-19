@@ -48,8 +48,12 @@ export default function ResellerPanel({ id, onChanged }: { id: string; onChanged
   };
   const dateTime = (iso: string) =>
     new Date(iso).toLocaleString(i18n.language === 'en' ? 'en-US' : 'fr-FR', { dateStyle: 'short', timeStyle: 'short' });
+  const author = (m: Movement) => {
+    const name = [m.createdBy?.firstName, m.createdBy?.lastName].filter(Boolean).join(' ');
+    return name && t('ledger.by', { name });
+  };
   const detail = (m: Movement) =>
-    [m.paymentMethod && t(`methods.${m.paymentMethod}`), m.reference, m.note].filter(Boolean).join(' · ');
+    [m.paymentMethod && t(`methods.${m.paymentMethod}`), m.reference, m.note, author(m)].filter(Boolean).join(' · ');
 
   return (
     <div className="flex flex-col gap-[18px]">
