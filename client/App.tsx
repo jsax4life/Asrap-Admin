@@ -30,6 +30,7 @@ import StudioIA from "./pages/community/StudioIA";
 import Awards from "./pages/community/Awards";
 import Prepaid from "./pages/prepaid/Prepaid";
 import Shop from "./pages/shop/Shop";
+import Resellers from "./pages/resellers/Resellers";
 import ArtistManagement from "./pages/artists/ArtistManagement";
 import ArtistDetail from "./pages/artists/ArtistDetail";
 import AlbumDetail from "./pages/artists/AlbumDetail";
@@ -68,6 +69,7 @@ const COMMUNITY_ROLES: UserRole[] = ["super_admin", "admin", "moderator", "analy
 const STUDIO_IA_ROLES: UserRole[] = ["super_admin", "admin"];
 const PREPAID_ROLES: UserRole[] = ["super_admin", "admin"];
 const SHOP_ROLES: UserRole[] = ["super_admin", "admin"];
+const RESELLER_ROLES: UserRole[] = ["super_admin"];
 
 // Hooks
 import { useTheme } from "@/hooks/useTheme";
@@ -220,6 +222,22 @@ const AppRoutes = () => {
           <ProtectedRoute requiredRoles={PREPAID_ROLES}>
             <CustomLayout>
               <Prepaid />
+            </CustomLayout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/resellers" element={
+          <ProtectedRoute requiredRoles={RESELLER_ROLES}>
+            <CustomLayout>
+              <Resellers />
+            </CustomLayout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/resellers/:tab" element={
+          <ProtectedRoute requiredRoles={RESELLER_ROLES}>
+            <CustomLayout>
+              <Resellers />
             </CustomLayout>
           </ProtectedRoute>
         } />

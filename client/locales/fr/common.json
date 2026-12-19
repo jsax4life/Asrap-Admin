@@ -30,7 +30,8 @@
     "studio-ia": "Studio IA",
     "awards": "AsraPa Legend",
     "prepaid": "AsraPa prépayée",
-    "shop": "Boutique"
+    "shop": "Boutique",
+    "resellers": "Revendeurs"
   },
   "roles": {
     "super_admin": "Super administrateur",
