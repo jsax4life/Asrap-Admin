@@ -426,6 +426,10 @@ export const API_ENDPOINTS = {
     DETAIL: "/admin/support/requests/:ticketId",
     REPLIES: "/admin/support/requests/:ticketId/replies",
   },
+  PROMOTIONS: {
+    LIST: "/admin/promotions",
+    DETAIL: "/admin/promotions/:promotionId",
+  },
   LANDING_STATS: "/settings/landing-stats",
   MODERATION: {
     QUEUE: "/admin/moderation/:queue",

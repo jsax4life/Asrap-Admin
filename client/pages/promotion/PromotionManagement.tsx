@@ -1,483 +1,220 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'react-hot-toast';
+import { Edit, Eye, Megaphone, Pause, Play, Plus, Trash2, User } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { LanguageToggle } from '@/components/common/LanguageToggle';
-import { 
-  Search, 
-  Calendar, 
-  User, 
-  Plus, 
-  Filter, 
-  MoreVertical, 
-  Play, 
-  Pause, 
-  Edit, 
-  Trash2, 
-  Eye,
-  TrendingUp,
-  Users,
-  Target,
-  Clock,
-  CheckCircle,
-  AlertCircle,
-  BarChart3,
-  Megaphone
-} from 'lucide-react';
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import { isNotReady, parseDate, Promotion, PromotionForm, promotionService, promotionStatus, PromotionStatus } from '@/services/promotionService';
+import { PromotionFormDialog } from './PromotionFormDialog';
 
-// Campagnes de promotion (à connecter au service backend)
-const mockCampaigns: {
-  id: number;
-  name: string;
-  type: string;
-  status: string;
-  targetAudience: string;
-  budget: string;
-  spent: string;
-  reach: string;
-  engagement: string;
-  startDate: string;
-  endDate: string;
-  createdBy: string;
-  createdAt: string;
-  description: string;
-  platforms: string[];
-  metrics: {
-    impressions: number;
-    clicks: number;
-    conversions: number;
-    ctr: number;
-    cpc: number;
-    roas: number;
-  };
-}[] = [];
-
-const statusColors = {
-  Active: 'bg-green-500',
-  Paused: 'bg-yellow-500',
-  Completed: 'bg-blue-500',
-  Draft: 'bg-gray-500'
+const STATUS_COLORS: Record<PromotionStatus, string> = {
+  live: 'bg-green-600',
+  scheduled: 'bg-blue-600',
+  paused: 'bg-amber-600',
+  ended: 'bg-gray-600',
 };
+const TABS = ['all', 'live', 'scheduled', 'paused', 'ended'] as const;
 
 const PromotionManagement = () => {
-  const { t } = useTranslation('promotion');
+  const { t, i18n } = useTranslation('promotion');
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [promotions, setPromotions] = useState<Promotion[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<'loadFailed' | 'notReady' | null>(null);
+  const [tab, setTab] = useState<(typeof TABS)[number]>('all');
+  /** 'new' : création ; une promotion : modification. */
+  const [editing, setEditing] = useState<Promotion | 'new' | null>(null);
+  const [deleting, setDeleting] = useState<Promotion | null>(null);
+  const [busyId, setBusyId] = useState('');
 
-  const statusLabels: Record<string, string> = {
-    Active: t('status.active'),
-    Paused: t('status.paused'),
-    Completed: t('status.completed'),
-    Draft: t('status.draft'),
-  };
-  const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState('all');
-  const [typeFilter, setTypeFilter] = useState('all');
-  const [sortBy, setSortBy] = useState('createdAt');
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-
-  const getFilteredCampaigns = () => {
-    let filtered = mockCampaigns;
-
-    // Search filter
-    if (searchQuery) {
-      filtered = filtered.filter(campaign =>
-        campaign.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        campaign.type.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        campaign.targetAudience.toLowerCase().includes(searchQuery.toLowerCase())
-      );
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      setPromotions(await promotionService.list());
+    } catch (e) {
+      setError(isNotReady(e) ? 'notReady' : 'loadFailed');
+    } finally {
+      setLoading(false);
     }
+  }, []);
 
-    // Status filter
-    if (statusFilter !== 'all') {
-      filtered = filtered.filter(campaign => campaign.status === statusFilter);
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const replace = (updated: Promotion) =>
+    setPromotions((list) => list.map((item) => (item._id === updated._id ? updated : item)));
+
+  const save = async (form: PromotionForm) => {
+    try {
+      if (editing === 'new') {
+        const created = await promotionService.create(form);
+        setPromotions((list) => [created, ...list]);
+        toast.success(t('done.created'));
+      } else if (editing) {
+        replace(await promotionService.update(editing._id, form));
+        toast.success(t('done.updated'));
+      }
+      setEditing(null);
+    } catch {
+      toast.error(t('saveFailed'));
     }
+  };
 
-    // Type filter
-    if (typeFilter !== 'all') {
-      filtered = filtered.filter(campaign => campaign.type === typeFilter);
+  const toggle = async (promotion: Promotion) => {
+    const isActive = promotion.isActive === false;
+    setBusyId(promotion._id);
+    try {
+      replace(await promotionService.setActive(promotion._id, isActive));
+      toast.success(t(isActive ? 'done.resumed' : 'done.paused'));
+    } catch {
+      toast.error(t('saveFailed'));
+    } finally {
+      setBusyId('');
     }
-
-    return filtered;
   };
 
-  const handleCreateCampaign = () => {
-    navigate('/promotion/create');
+  const remove = async (promotion: Promotion) => {
+    setBusyId(promotion._id);
+    try {
+      await promotionService.remove(promotion._id);
+      setPromotions((list) => list.filter((item) => item._id !== promotion._id));
+      toast.success(t('done.deleted'));
+    } catch {
+      toast.error(t('saveFailed'));
+    } finally {
+      setBusyId('');
+    }
   };
 
-  const handleViewCampaign = (campaignId: number) => {
-    navigate(`/promotion/view/${campaignId}`);
+  const day = (value: string) => {
+    const date = parseDate(value);
+    return Number.isNaN(date.getTime()) ? '—' : date.toLocaleDateString(i18n.language === 'en' ? 'en-GB' : 'fr-FR');
   };
-
-  const handleEditCampaign = (campaignId: number) => {
-    navigate(`/promotion/edit/${campaignId}`);
-  };
-
-  const handleDeleteCampaign = (campaignId: number) => {
-    console.log('Delete campaign:', campaignId);
-    // TODO: Implement delete functionality
-  };
-
-  const handleToggleStatus = (campaignId: number, currentStatus: string) => {
-    console.log('Toggle status for campaign:', campaignId, currentStatus);
-    // TODO: Implement status toggle functionality
-  };
-
-  const filteredCampaigns = getFilteredCampaigns();
+  const inTab = (name: (typeof TABS)[number]) => promotions.filter((p) => name === 'all' || promotionStatus(p) === name);
+  const visible = inTab(tab);
+  const iconButton = 'p-2 text-asra-gray-7 hover:text-white hover:bg-asra-gray-2 rounded-lg transition-colors disabled:opacity-40';
 
   return (
     <div className="min-h-screen bg-asra-dark text-white">
-      {/* Header */}
-      <div className="bg-asra-dark border-b border-asra-gray-800 px-6 py-4">
-        <div className="flex items-center justify-between">
-          {/* Left side - Logo and Date */}
-          <div className="flex items-center space-x-6">
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-asra-red rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">A</span>
-              </div>
-              <span className="text-white text-xl font-bold">Asrapa</span>
-            </div>
-            <div className="flex items-center space-x-2 text-asra-gray-400">
-              <Calendar className="w-4 h-4" />
-              <span className="text-sm">{t('header.date')}</span>
-            </div>
-          </div>
-
-          {/* Center - Page Title */}
-          <div className="flex-1 flex justify-center">
-            <h1 className="text-2xl font-bold text-white">{t('header.title')}</h1>
-          </div>
-
-          {/* Right side - Search and Profile */}
-          <div className="flex items-center space-x-4">
-            {/* Search Bar */}
-            <div className="relative">
-              <input
-                type="text"
-                placeholder={t('header.searchPlaceholder')}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-64 px-4 py-2 pl-10 bg-asra-gray-800 border border-asra-gray-700 rounded-lg text-white placeholder:text-asra-gray-400 focus:outline-none focus:border-asra-red"
-              />
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-asra-gray-400" />
-            </div>
-
-            {/* Profile */}
-            <LanguageToggle />
-            <div
-              onClick={() => navigate('/settings')}
-              className="flex items-center space-x-2 cursor-pointer hover:opacity-80 transition-opacity"
-            >
-              <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                <User className="w-4 h-4 text-white" />
-              </div>
-              <span className="text-white text-sm">{user?.name || t('header.defaultAdminName')}</span>
-            </div>
-          </div>
+      <div className="border-b border-asra-gray-2 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold">{t('title')}</h1>
+          <p className="text-sm text-asra-gray-7">{t('intro')}</p>
+        </div>
+        <div className="flex items-center space-x-4">
+          <LanguageToggle />
+          <button onClick={() => navigate('/settings')} className="flex items-center space-x-2 hover:opacity-80 transition-opacity">
+            <span className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center"><User className="w-4 h-4" /></span>
+            <span className="text-sm">{user?.name || t('defaultAdminName')}</span>
+          </button>
         </div>
       </div>
 
-      {/* Main Content */}
       <div className="p-6">
-        {/* Action Bar */}
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-6">
-          <div className="flex items-center space-x-4">
-            <button
-              onClick={handleCreateCampaign}
-              className="bg-asra-red hover:bg-red-600 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center space-x-2"
-            >
-              <Plus className="w-5 h-5" />
-              <span>{t('actions.createCampaign')}</span>
-            </button>
-
-            <div className="flex items-center space-x-2">
-              <button
-                onClick={() => setViewMode('grid')}
-                className={`p-2 rounded-lg transition-colors ${
-                  viewMode === 'grid' ? 'bg-asra-red text-white' : 'bg-asra-gray-800 text-asra-gray-400 hover:text-white'
-                }`}
-              >
-                <BarChart3 className="w-5 h-5" />
-              </button>
-              <button
-                onClick={() => setViewMode('list')}
-                className={`p-2 rounded-lg transition-colors ${
-                  viewMode === 'list' ? 'bg-asra-red text-white' : 'bg-asra-gray-800 text-asra-gray-400 hover:text-white'
-                }`}
-              >
-                <Megaphone className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Filters */}
-          <div className="flex items-center space-x-4">
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-4 py-2 bg-asra-gray-800 border border-asra-gray-700 rounded-lg text-white focus:outline-none focus:border-asra-red"
-            >
-              <option value="all">{t('filters.allStatuses')}</option>
-              <option value="Active">{t('status.active')}</option>
-              <option value="Paused">{t('status.paused')}</option>
-              <option value="Completed">{t('status.completed')}</option>
-              <option value="Draft">{t('status.draft')}</option>
-            </select>
-
-            <select
-              value={typeFilter}
-              onChange={(e) => setTypeFilter(e.target.value)}
-              className="px-4 py-2 bg-asra-gray-800 border border-asra-gray-700 rounded-lg text-white focus:outline-none focus:border-asra-red"
-            >
-              <option value="all">{t('filters.allTypes')}</option>
-              <option value="Event Promotion">{t('filters.eventPromotion')}</option>
-              <option value="Artist Promotion">{t('filters.artistPromotion')}</option>
-              <option value="Album Promotion">{t('filters.albumPromotion')}</option>
-              <option value="Seasonal Promotion">{t('filters.seasonalPromotion')}</option>
-            </select>
-
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="px-4 py-2 bg-asra-gray-800 border border-asra-gray-700 rounded-lg text-white focus:outline-none focus:border-asra-red"
-            >
-              <option value="createdAt">{t('filters.sortByDate')}</option>
-              <option value="name">{t('filters.sortByName')}</option>
-              <option value="budget">{t('filters.sortByBudget')}</option>
-              <option value="reach">{t('filters.sortByReach')}</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Stats Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <div className="bg-asra-gray-900 rounded-lg p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-asra-gray-400 text-sm font-medium">{t('stats.totalCampaigns')}</p>
-                <p className="text-2xl font-bold text-white">{mockCampaigns.length}</p>
-              </div>
-              <div className="w-12 h-12 bg-asra-red/20 rounded-lg flex items-center justify-center">
-                <Megaphone className="w-6 h-6 text-asra-red" />
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-asra-gray-900 rounded-lg p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-asra-gray-400 text-sm font-medium">{t('stats.activeCampaigns')}</p>
-                <p className="text-2xl font-bold text-white">
-                  {mockCampaigns.filter(c => c.status === 'Active').length}
-                </p>
-              </div>
-              <div className="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
-                <Play className="w-6 h-6 text-green-500" />
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-asra-gray-900 rounded-lg p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-asra-gray-400 text-sm font-medium">{t('stats.totalBudget')}</p>
-                <p className="text-2xl font-bold text-white">
-                  {mockCampaigns.reduce((sum, c) => sum + parseInt(c.budget.replace('$', '').replace(',', '')), 0).toLocaleString('fr-FR')} FCFA
-                </p>
-              </div>
-              <div className="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
-                <Target className="w-6 h-6 text-blue-500" />
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-asra-gray-900 rounded-lg p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-asra-gray-400 text-sm font-medium">{t('stats.totalReach')}</p>
-                <p className="text-2xl font-bold text-white">
-                  {mockCampaigns.reduce((sum, c) => sum + parseInt(c.reach.replace('K', '')), 0)}K
-                </p>
-              </div>
-              <div className="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center">
-                <TrendingUp className="w-6 h-6 text-purple-500" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Campaigns Grid/List */}
-        {viewMode === 'grid' ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredCampaigns.map((campaign) => (
-              <div key={campaign.id} className="bg-asra-gray-900 rounded-lg p-6 hover:bg-asra-gray-800 transition-colors">
-                {/* Campaign Header */}
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-white mb-1">{campaign.name}</h3>
-                    <p className="text-asra-gray-400 text-sm">{campaign.type}</p>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <span className={`px-2 py-1 rounded-full text-xs font-medium text-white ${statusColors[campaign.status as keyof typeof statusColors]}`}>
-                      {statusLabels[campaign.status] || campaign.status}
-                    </span>
-                    <button className="text-asra-gray-400 hover:text-white">
-                      <MoreVertical className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Campaign Metrics */}
-                <div className="grid grid-cols-2 gap-4 mb-4">
-                  <div>
-                    <p className="text-asra-gray-400 text-xs">{t('card.budget')}</p>
-                    <p className="text-white font-semibold">{campaign.budget}</p>
-                  </div>
-                  <div>
-                    <p className="text-asra-gray-400 text-xs">{t('card.spent')}</p>
-                    <p className="text-white font-semibold">{campaign.spent}</p>
-                  </div>
-                  <div>
-                    <p className="text-asra-gray-400 text-xs">{t('card.reach')}</p>
-                    <p className="text-white font-semibold">{campaign.reach}</p>
-                  </div>
-                  <div>
-                    <p className="text-asra-gray-400 text-xs">{t('card.engagement')}</p>
-                    <p className="text-white font-semibold">{campaign.engagement}</p>
-                  </div>
-                </div>
-
-                {/* Platforms */}
-                <div className="mb-4">
-                  <p className="text-asra-gray-400 text-xs mb-2">{t('card.platforms')}</p>
-                  <div className="flex flex-wrap gap-1">
-                    {campaign.platforms.map((platform, index) => (
-                      <span key={index} className="px-2 py-1 bg-asra-gray-800 text-asra-gray-300 text-xs rounded">
-                        {platform}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Action Buttons */}
-                <div className="flex items-center justify-between">
-                  <div className="flex space-x-2">
-                    <button
-                      onClick={() => handleViewCampaign(campaign.id)}
-                      className="p-2 text-asra-gray-400 hover:text-white hover:bg-asra-gray-800 rounded-lg transition-colors"
-                    >
-                      <Eye className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => handleEditCampaign(campaign.id)}
-                      className="p-2 text-asra-gray-400 hover:text-white hover:bg-asra-gray-800 rounded-lg transition-colors"
-                    >
-                      <Edit className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => handleDeleteCampaign(campaign.id)}
-                      className="p-2 text-asra-gray-400 hover:text-red-400 hover:bg-asra-gray-800 rounded-lg transition-colors"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                  <button
-                    onClick={() => handleToggleStatus(campaign.id, campaign.status)}
-                    className={`px-3 py-1 rounded-lg text-sm font-medium transition-colors ${
-                      campaign.status === 'Active'
-                        ? 'bg-yellow-500 hover:bg-yellow-600 text-white'
-                        : 'bg-green-500 hover:bg-green-600 text-white'
-                    }`}
-                  >
-                    {campaign.status === 'Active' ? t('card.pause') : t('card.resume')}
-                  </button>
-                </div>
-              </div>
-            ))}
+        {loading || error ? (
+          <div className="bg-asra-gray-1 rounded-lg p-12 text-center text-asra-gray-7">
+            {loading ? t('loading') : t(error ?? 'loadFailed')}
+            {!loading && (
+              <button onClick={load} className="block mx-auto mt-4 text-white underline">{t('retry')}</button>
+            )}
           </div>
         ) : (
-          <div className="bg-asra-gray-900 rounded-lg overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead className="bg-asra-gray-800">
-                  <tr>
-                    <th className="px-6 py-4 text-left text-sm font-medium text-asra-gray-300">{t('table.campaign')}</th>
-                    <th className="px-6 py-4 text-left text-sm font-medium text-asra-gray-300">{t('table.type')}</th>
-                    <th className="px-6 py-4 text-left text-sm font-medium text-asra-gray-300">{t('table.status')}</th>
-                    <th className="px-6 py-4 text-left text-sm font-medium text-asra-gray-300">{t('table.budget')}</th>
-                    <th className="px-6 py-4 text-left text-sm font-medium text-asra-gray-300">{t('table.reach')}</th>
-                    <th className="px-6 py-4 text-left text-sm font-medium text-asra-gray-300">{t('table.engagement')}</th>
-                    <th className="px-6 py-4 text-left text-sm font-medium text-asra-gray-300">{t('table.actions')}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-asra-gray-700">
-                  {filteredCampaigns.map((campaign) => (
-                    <tr key={campaign.id} className="hover:bg-asra-gray-800 transition-colors">
-                      <td className="px-6 py-4">
-                        <div>
-                          <p className="text-white font-medium">{campaign.name}</p>
-                          <p className="text-asra-gray-400 text-sm">{campaign.targetAudience}</p>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4 text-sm text-white">{campaign.type}</td>
-                      <td className="px-6 py-4">
-                        <span className={`px-2 py-1 rounded-full text-xs font-medium text-white ${statusColors[campaign.status as keyof typeof statusColors]}`}>
-                          {statusLabels[campaign.status] || campaign.status}
+          <>
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div className="flex flex-wrap gap-x-6 gap-y-2">
+                {TABS.map((name) => (
+                  <button
+                    key={name}
+                    onClick={() => setTab(name)}
+                    className={`pb-1 font-medium transition-colors ${tab === name ? 'border-b-2 border-asra-red' : 'text-asra-gray-6 hover:text-white'}`}
+                  >
+                    {t(`tabs.${name}`)} ({inTab(name).length})
+                  </button>
+                ))}
+              </div>
+              <button onClick={() => setEditing('new')} className="bg-asra-red hover:bg-asra-red/90 px-5 py-2.5 rounded-lg font-medium transition-colors flex items-center gap-2">
+                <Plus className="w-5 h-5" />
+                {t('create')}
+              </button>
+            </div>
+
+            {visible.length === 0 && (
+              <div className="text-center py-12 text-asra-gray-7">
+                <Megaphone className="w-16 h-16 mx-auto mb-4" />
+                {t(promotions.length === 0 ? 'empty' : 'emptyFilter')}
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+              {visible.map((promotion) => {
+                const status = promotionStatus(promotion);
+                const busy = busyId === promotion._id;
+                return (
+                  <article key={promotion._id} className="bg-asra-gray-1 rounded-lg overflow-hidden flex flex-col">
+                    {promotion.coverPhotoUrl ? (
+                      <img src={promotion.coverPhotoUrl} alt="" className="h-32 w-full object-cover" />
+                    ) : (
+                      <div className="h-32 flex items-center justify-center bg-asra-gray-2 text-sm text-asra-gray-7">{t('card.noImage')}</div>
+                    )}
+                    <div className="p-4 flex flex-1 flex-col gap-2">
+                      <div className="flex items-start justify-between gap-3">
+                        <h2 className="text-lg font-semibold break-words min-w-0">{promotion.title}</h2>
+                        <span className={`${STATUS_COLORS[status]} px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap`}>{t(`status.${status}`)}</span>
+                      </div>
+                      <p className="text-sm text-asra-gray-7">
+                        {t(`types.${promotion.type}`)} · {t('card.period', { start: day(promotion.startDate), end: day(promotion.endDate) })}
+                      </p>
+                      <p className="text-sm text-asra-gray-7 line-clamp-3 break-words">{promotion.description}</p>
+                      <a href={/^https:\/\//i.test(promotion.goToLink) ? promotion.goToLink : undefined} target="_blank" rel="noreferrer" className="text-sm text-asra-red truncate">{promotion.goToLink}</a>
+                      <div className="mt-auto pt-2 flex items-center justify-between">
+                        <span className="flex items-center gap-2 text-sm text-asra-gray-7">
+                          <Eye className="w-4 h-4" />
+                          {t('card.views')} : {promotion.views ?? 0}
                         </span>
-                      </td>
-                      <td className="px-6 py-4 text-sm text-white">{campaign.budget}</td>
-                      <td className="px-6 py-4 text-sm text-white">{campaign.reach}</td>
-                      <td className="px-6 py-4 text-sm text-white">{campaign.engagement}</td>
-                      <td className="px-6 py-4">
-                        <div className="flex items-center space-x-2">
-                          <button
-                            onClick={() => handleViewCampaign(campaign.id)}
-                            className="p-2 text-asra-gray-400 hover:text-white hover:bg-asra-gray-700 rounded-lg transition-colors"
-                          >
-                            <Eye className="w-4 h-4" />
-                          </button>
-                          <button
-                            onClick={() => handleEditCampaign(campaign.id)}
-                            className="p-2 text-asra-gray-400 hover:text-white hover:bg-asra-gray-700 rounded-lg transition-colors"
-                          >
+                        <div className="flex">
+                          {status !== 'ended' && (
+                            <button onClick={() => toggle(promotion)} disabled={busy} className={iconButton} title={t(promotion.isActive === false ? 'card.resume' : 'card.pause')} aria-label={t(promotion.isActive === false ? 'card.resume' : 'card.pause')}>
+                              {promotion.isActive === false ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+                            </button>
+                          )}
+                          <button onClick={() => setEditing(promotion)} disabled={busy} className={iconButton} title={t('card.edit')} aria-label={t('card.edit')}>
                             <Edit className="w-4 h-4" />
                           </button>
-                          <button
-                            onClick={() => handleDeleteCampaign(campaign.id)}
-                            className="p-2 text-asra-gray-400 hover:text-red-400 hover:bg-asra-gray-700 rounded-lg transition-colors"
-                          >
+                          <button onClick={() => setDeleting(promotion)} disabled={busy} className={iconButton} title={t('card.delete')} aria-label={t('card.delete')}>
                             <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
-          </div>
-        )}
-
-        {/* Empty State */}
-        {filteredCampaigns.length === 0 && (
-          <div className="text-center py-12">
-            <Megaphone className="w-16 h-16 text-asra-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-white mb-2">{t('emptyState.title')}</h3>
-            <p className="text-asra-gray-400 mb-6">
-              {searchQuery || statusFilter !== 'all' || typeFilter !== 'all'
-                ? t('emptyState.filtered')
-                : t('emptyState.notFiltered')}
-            </p>
-            <button
-              onClick={handleCreateCampaign}
-              className="bg-asra-red hover:bg-red-600 text-white px-6 py-3 rounded-lg font-medium transition-colors"
-            >
-              {t('actions.createCampaign')}
-            </button>
-          </div>
+          </>
         )}
       </div>
+
+      {editing && <PromotionFormDialog promotion={editing === 'new' ? null : editing} onClose={() => setEditing(null)} onSubmit={save} />}
+
+      <AlertDialog open={Boolean(deleting)} onOpenChange={(open) => !open && setDeleting(null)}>
+        <AlertDialogContent className="bg-asra-gray-1 border-asra-gray-5 text-white">
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('delete.title')}</AlertDialogTitle>
+            <AlertDialogDescription className="text-asra-gray-7">{t('delete.body', { title: deleting?.title ?? '', interpolation: { escapeValue: false } })}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="bg-asra-gray-2 border-0 text-white hover:bg-asra-gray-5 hover:text-white">{t('delete.cancel')}</AlertDialogCancel>
+            <AlertDialogAction onClick={() => deleting && remove(deleting)} className="bg-asra-red text-white hover:bg-asra-red/90">{t('delete.confirm')}</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };
