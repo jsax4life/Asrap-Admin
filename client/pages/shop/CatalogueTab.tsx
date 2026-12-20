@@ -5,7 +5,7 @@ import { shopService, ShopProduct } from '@/services/shopService';
 import { Banner, Pill, inputClass, loadError, useFormat } from './shared';
 import { REFERENCE_CATALOGUE, RefState, RefType } from './reference';
 
-const STATE_TONE: Record<RefState, BadgeTone> = { ordered: 'neutral', offKit: 'red', priceGap: 'orange', missing: 'orange' };
+const STATE_TONE: Record<RefState, BadgeTone> = { ordered: 'neutral', offKit: 'red', priceGap: 'orange', missing: 'orange', onServer: 'neutral' };
 type Filter = 'all' | RefType;
 const FILTERS: Filter[] = ['all', 'phone', 'accessory', 'subscription'];
 
@@ -87,9 +87,6 @@ export default function CatalogueTab() {
         </GridTable>
       </Card>
 
-      <Banner>
-        <b className="text-white">{t('catalogue.gapTitle')}</b> {t('catalogue.gapText')}
-      </Banner>
       <PendingNote>{t('catalogue.source')}</PendingNote>
     </>
   );

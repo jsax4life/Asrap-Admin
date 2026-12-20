@@ -3,7 +3,7 @@
 // Prices come from Abidjan and must be checked in N'Djamena; null = not set in the source.
 
 export type RefType = 'phone' | 'accessory' | 'subscription';
-export type RefState = 'ordered' | 'offKit' | 'priceGap' | 'missing';
+export type RefState = 'ordered' | 'offKit' | 'priceGap' | 'missing' | 'onServer';
 
 export interface RefProduct {
   name: string;
@@ -30,9 +30,9 @@ export const REFERENCE_CATALOGUE: RefProduct[] = [
   { name: 'Pods Basique', type: 'accessory', price: 5000, asrashop: 4121, asraexperience: 3858, ordered: 12, state: 'ordered' },
   { name: 'Pods Standard (Nokia TWS-201)', type: 'accessory', price: 13000, asrashop: 10900, asraexperience: 10270, ordered: 12, state: 'ordered' },
   { name: 'Pods Supérieure (Nokia Go Earbuds 2 Plus / 2 Pro)', type: 'accessory', price: 35000, asrashop: 29432, asraexperience: 27762, ordered: 12, state: 'ordered' },
-  { name: 'Famille', type: 'subscription', price: 5000, asrashop: null, asraexperience: null, ordered: null, state: 'priceGap', serverPrice: 3500 },
-  { name: 'Premium', type: 'subscription', price: 3000, asrashop: null, asraexperience: null, ordered: null, state: 'priceGap', serverPrice: 1500 },
-  { name: 'Moins de 26 ans', type: 'subscription', price: 1500, asrashop: null, asraexperience: null, ordered: null, state: 'missing' },
+  { name: 'Famille', type: 'subscription', price: 5000, asrashop: null, asraexperience: null, ordered: null, state: 'onServer' },
+  { name: 'Premium', type: 'subscription', price: 3000, asrashop: null, asraexperience: null, ordered: null, state: 'onServer' },
+  { name: 'Moins de 26 ans', type: 'subscription', price: 1500, asrashop: null, asraexperience: null, ordered: null, state: 'onServer' },
 ];
 
 /** Items in the supplier order, by family (purchase order of 26/10/2026). */
