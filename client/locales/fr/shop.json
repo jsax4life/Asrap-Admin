@@ -49,8 +49,6 @@
     "todo": {
       "receive": "Réceptionner la commande fournisseur",
       "receiveText": "194 articles à compter et à répartir : 10 points de vente et 2 équivalents de stock en ligne.",
-      "prices": "Harmoniser les prix des abonnements",
-      "pricesText": "Le document des paliers et le serveur n'affichent pas les mêmes prix (onglet Catalogue).",
       "rules": "Arrêter les règles des artistes",
       "rulesText": "Commission, délai de retour, fréquence des versements : propositions en attente.",
       "delivery": "Fixer la livraison",
