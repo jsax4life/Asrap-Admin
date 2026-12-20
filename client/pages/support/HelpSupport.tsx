@@ -1,72 +1,48 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, Calendar, User, Eye } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { useAuth } from '@/hooks/useAuth';
+import { filterRequests, supportService, SupportRequest, SupportTab } from '@/services/supportService';
+import { SupportStatusBadge } from './SupportStatusBadge';
 import { LanguageToggle } from '@/components/common/LanguageToggle';
-// Demandes d'assistance (à connecter au service backend)
-const mockSupportRequests: {
-  id: number;
-  sn: number;
-  userType: string;
-  name: string;
-  subject: string;
-  dateSent: string;
-  status: string;
-}[] = [];
+
+const PAGE_SIZE = 20;
+const TABS: SupportTab[] = ['all', 'pending', 'answered'];
 
 const HelpSupport = () => {
-  const { t } = useTranslation('support');
+  const { t, i18n } = useTranslation('support');
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<'all' | 'answered' | 'pending'>('all');
+  const [requests, setRequests] = useState<SupportRequest[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [activeTab, setActiveTab] = useState<SupportTab>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [page, setPage] = useState(1);
+  const locale = i18n.language === 'en' ? 'en-GB' : 'fr-FR';
 
-  const getFilteredRequests = () => {
-    let filtered = mockSupportRequests;
-
-    // Filter by tab
-    if (activeTab === 'answered') {
-      filtered = filtered.filter(request => request.status === 'Answered');
-    } else if (activeTab === 'pending') {
-      filtered = filtered.filter(request => request.status === 'Pending');
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      setRequests(await supportService.list(t('helpSupport.loadFailed')));
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setLoading(false);
     }
+  }, [t]);
 
-    // Filter by search query
-    if (searchQuery) {
-      filtered = filtered.filter(request =>
-        request.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        request.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        request.userType.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-    }
+  useEffect(() => {
+    load();
+  }, [load]);
 
-    return filtered;
-  };
-
-  const handleViewRequest = (requestId: number) => {
-    navigate(`/help-support/view/${requestId}`);
-  };
-
-  const getStatusBadge = (status: string) => {
-    if (status === 'Answered') {
-      return (
-        <span className="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
-          {t('helpSupport.status.answered')}
-        </span>
-      );
-    } else if (status === 'Pending') {
-      return (
-        <span className="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-medium">
-          {t('helpSupport.status.pending')}
-        </span>
-      );
-    }
-    return null;
-  };
-
-  const filteredRequests = getFilteredRequests();
+  const filtered = filterRequests(requests, activeTab, searchQuery);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const visible = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   return (
     <div className="min-h-screen bg-asra-dark text-white">
@@ -83,12 +59,12 @@ const HelpSupport = () => {
             </div>
             <div className="flex items-center space-x-2 text-asra-gray-400">
               <Calendar className="w-4 h-4" />
-              <span className="text-sm">{t('helpSupport.date')}</span>
+              <span className="text-sm">{new Date().toLocaleDateString(locale)}</span>
             </div>
           </div>
 
           {/* Center - Page Title */}
-          <div className="flex-1 flex justify-center">
+          <div className="flex-1 flex justify-center px-4 text-center">
             <h1 className="text-2xl font-bold text-white">{t('helpSupport.title')}</h1>
           </div>
 
@@ -100,7 +76,7 @@ const HelpSupport = () => {
                 type="text"
                 placeholder={t('helpSupport.searchPlaceholder')}
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
                 className="w-64 px-4 py-2 pl-10 bg-asra-gray-800 border border-asra-gray-700 rounded-lg text-white placeholder:text-asra-gray-400 focus:outline-none focus:border-asra-red"
               />
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-asra-gray-400" />
@@ -125,36 +101,19 @@ const HelpSupport = () => {
       <div className="p-6">
         {/* Filter Tabs */}
         <div className="flex space-x-8 mb-6">
-          <button
-            onClick={() => setActiveTab('all')}
-            className={`pb-2 text-lg font-medium transition-colors ${
-              activeTab === 'all'
-                ? 'text-white border-b-2 border-asra-red'
-                : 'text-asra-gray-400 hover:text-white'
-            }`}
-          >
-            {t('helpSupport.tabs.all')}
-          </button>
-          <button
-            onClick={() => setActiveTab('answered')}
-            className={`pb-2 text-lg font-medium transition-colors ${
-              activeTab === 'answered'
-                ? 'text-white border-b-2 border-asra-red'
-                : 'text-asra-gray-400 hover:text-white'
-            }`}
-          >
-            {t('helpSupport.tabs.answered')}
-          </button>
-          <button
-            onClick={() => setActiveTab('pending')}
-            className={`pb-2 text-lg font-medium transition-colors ${
-              activeTab === 'pending'
-                ? 'text-white border-b-2 border-asra-red'
-                : 'text-asra-gray-400 hover:text-white'
-            }`}
-          >
-            {t('helpSupport.tabs.pending')}
-          </button>
+          {TABS.map((tab) => (
+            <button
+              key={tab}
+              onClick={() => { setActiveTab(tab); setPage(1); }}
+              className={`pb-2 text-lg font-medium transition-colors ${
+                activeTab === tab
+                  ? 'text-white border-b-2 border-asra-red'
+                  : 'text-asra-gray-400 hover:text-white'
+              }`}
+            >
+              {t(`helpSupport.tabs.${tab}`)}{!loading && !error && ` (${filterRequests(requests, tab, '').length})`}
+            </button>
+          ))}
         </div>
 
         {/* Support Requests Table */}
@@ -163,29 +122,31 @@ const HelpSupport = () => {
             <table className="w-full">
               <thead className="bg-asra-gray-800">
                 <tr>
-                  <th className="px-6 py-4 text-left text-sm font-medium text-asra-gray-300">{t('helpSupport.table.number')}</th>
-                  <th className="px-6 py-4 text-left text-sm font-medium text-asra-gray-300">{t('helpSupport.table.userType')}</th>
-                  <th className="px-6 py-4 text-left text-sm font-medium text-asra-gray-300">{t('helpSupport.table.name')}</th>
-                  <th className="px-6 py-4 text-left text-sm font-medium text-asra-gray-300">{t('helpSupport.table.subject')}</th>
-                  <th className="px-6 py-4 text-left text-sm font-medium text-asra-gray-300">{t('helpSupport.table.dateSent')}</th>
-                  <th className="px-6 py-4 text-left text-sm font-medium text-asra-gray-300">{t('helpSupport.table.status')}</th>
-                  <th className="px-6 py-4 text-left text-sm font-medium text-asra-gray-300">{t('helpSupport.table.action')}</th>
+                  <th className="px-4 py-3 text-left text-sm font-medium text-asra-gray-300">{t('helpSupport.table.name')}</th>
+                  <th className="px-4 py-3 text-left text-sm font-medium text-asra-gray-300">{t('helpSupport.table.subject')}</th>
+                  <th className="px-4 py-3 text-left text-sm font-medium text-asra-gray-300">{t('helpSupport.table.dateSent')}</th>
+                  <th className="px-4 py-3 text-left text-sm font-medium text-asra-gray-300">{t('helpSupport.table.status')}</th>
+                  <th className="px-4 py-3 text-left text-sm font-medium text-asra-gray-300">{t('helpSupport.table.action')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-asra-gray-700">
-                {filteredRequests.map((request) => (
-                  <tr key={request.id} className="hover:bg-asra-gray-800 transition-colors">
-                    <td className="px-6 py-4 text-sm text-white">{request.sn}</td>
-                    <td className="px-6 py-4 text-sm text-white">{request.userType}</td>
-                    <td className="px-6 py-4 text-sm text-white font-medium">{request.name}</td>
-                    <td className="px-6 py-4 text-sm text-white">{request.subject}</td>
-                    <td className="px-6 py-4 text-sm text-asra-gray-400">{request.dateSent}</td>
-                    <td className="px-6 py-4">
-                      {getStatusBadge(request.status)}
+                {visible.map((request) => (
+                  <tr key={request._id} className="hover:bg-asra-gray-800 transition-colors">
+                    <td className="px-4 py-3 text-sm text-white font-medium">
+                      {request.username || request.userEmail}
+                      {request.username && <div className="text-asra-gray-400 font-normal">{request.userEmail}</div>}
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-4 py-3 text-sm text-white break-words max-w-xs">
+                      {request.subject}
+                      <div className="text-asra-gray-400 text-xs">{request.ticketId}</div>
+                    </td>
+                    <td className="px-4 py-3 text-sm text-asra-gray-400 whitespace-nowrap">
+                      {new Date(request.createdAt).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' })}
+                    </td>
+                    <td className="px-4 py-3"><SupportStatusBadge status={request.status} /></td>
+                    <td className="px-4 py-3">
                       <button
-                        onClick={() => handleViewRequest(request.id)}
+                        onClick={() => navigate(`/help-support/view/${request._id}`)}
                         className="bg-asra-red hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center space-x-2"
                       >
                         <Eye className="w-4 h-4" />
@@ -194,10 +155,17 @@ const HelpSupport = () => {
                     </td>
                   </tr>
                 ))}
-                {filteredRequests.length === 0 && (
+                {visible.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="px-6 py-12 text-center text-sm text-asra-gray-400">
-                      {t('helpSupport.emptyState')}
+                    <td colSpan={5} className="px-6 py-12 text-center text-sm text-asra-gray-400">
+                      {loading
+                        ? t('helpSupport.loading')
+                        : error || t(requests.length === 0 ? 'helpSupport.emptyState' : 'helpSupport.noMatch')}
+                      {!loading && error && (
+                        <button onClick={load} className="block mx-auto mt-4 text-white underline">
+                          {t('helpSupport.retry')}
+                        </button>
+                      )}
                     </td>
                   </tr>
                 )}
@@ -209,15 +177,15 @@ const HelpSupport = () => {
         {/* Pagination */}
         <div className="flex items-center justify-between mt-6">
           <div className="flex space-x-2">
-            <button className="bg-asra-red hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+            <button onClick={() => setPage(currentPage - 1)} disabled={currentPage <= 1} className="bg-asra-red hover:bg-red-600 disabled:opacity-40 disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
               {t('helpSupport.pagination.previous')}
             </button>
-            <button className="bg-asra-red hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+            <button onClick={() => setPage(currentPage + 1)} disabled={currentPage >= totalPages} className="bg-asra-red hover:bg-red-600 disabled:opacity-40 disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
               {t('helpSupport.pagination.next')}
             </button>
           </div>
           <div className="text-asra-gray-400 text-sm">
-            {t('helpSupport.pagination.page')}
+            {t('helpSupport.pagination.page', { page: currentPage, total: totalPages })}
           </div>
         </div>
       </div>
