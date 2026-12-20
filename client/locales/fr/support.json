@@ -49,11 +49,22 @@
     },
     "messageTitle": "Message",
     "replyTitle": "Réponse",
-    "replyButton": "Répondre par e-mail",
-    "replyHint": "Votre messagerie s'ouvre avec l'adresse et le sujet déjà remplis. Quand la réponse est envoyée, changez l'état de la demande.",
+    "replyButton": "Ouvrir dans ma messagerie",
+    "replyHint": "L'utilisateur reçoit votre réponse par e-mail. S'il répond, son message arrive dans la boîte e-mail du support.",
     "replyGreeting": "Bonjour {{name}},",
     "statusTitle": "État de la demande",
     "statusSaved": "État enregistré.",
-    "saveFailed": "L'état n'a pas pu être enregistré."
+    "saveFailed": "L'état n'a pas pu être enregistré.",
+    "replyPlaceholder": "Écrivez votre réponse ici",
+    "sendButton": "Envoyer la réponse",
+    "sending": "Envoi…",
+    "replySent": "Réponse envoyée.",
+    "replyFailed": "La réponse n'est pas confirmée. Regardez l'historique avant de recommencer.",
+    "historyTitle": "Historique des réponses",
+    "delivery": {
+      "sending": "Envoi non confirmé",
+      "sent": "Envoyée",
+      "failed": "Non envoyée"
+    }
   }
 }

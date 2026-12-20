@@ -49,11 +49,22 @@
     },
     "messageTitle": "Message",
     "replyTitle": "Reply",
-    "replyButton": "Reply by email",
-    "replyHint": "Your mail app opens with the address and subject filled in. Once the reply is sent, change the request status.",
+    "replyButton": "Open in my mail app",
+    "replyHint": "The user receives your reply by email. If they answer, their message arrives in the support mailbox.",
     "replyGreeting": "Hello {{name}},",
     "statusTitle": "Request status",
     "statusSaved": "Status saved.",
-    "saveFailed": "The status could not be saved."
+    "saveFailed": "The status could not be saved.",
+    "replyPlaceholder": "Write your reply here",
+    "sendButton": "Send reply",
+    "sending": "Sending…",
+    "replySent": "Reply sent.",
+    "replyFailed": "The reply is not confirmed. Check the history before trying again.",
+    "historyTitle": "Reply history",
+    "delivery": {
+      "sending": "Not confirmed",
+      "sent": "Sent",
+      "failed": "Not sent"
+    }
   }
 }
