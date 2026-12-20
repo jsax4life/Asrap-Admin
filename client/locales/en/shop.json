@@ -49,8 +49,6 @@
     "todo": {
       "receive": "Receive the supplier order",
       "receiveText": "194 items to count and split: 10 outlets and 2 outlets' worth of online stock.",
-      "prices": "Align subscription prices",
-      "pricesText": "The tier document and the server do not show the same prices (Catalogue tab).",
       "rules": "Set the artist rules",
       "rulesText": "Commission, return period, payout frequency: proposals pending.",
       "delivery": "Set delivery",
