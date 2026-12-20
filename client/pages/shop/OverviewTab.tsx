@@ -7,7 +7,6 @@ import { ORDER_REFERENCES, ORDER_SPLIT, ORDER_TOTAL } from './reference';
 
 const TODO: [string, BadgeTone, string][] = [
   ['receive', 'orange', 'todo'],
-  ['prices', 'red', 'gap'],
   ['rules', 'neutral', 'proposal'],
   ['delivery', 'neutral', 'decide'],
 ];
