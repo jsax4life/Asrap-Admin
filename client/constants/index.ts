@@ -421,6 +421,10 @@ export const API_ENDPOINTS = {
     ADD_SONGS: "/admin/playlists/:playlistId/songs",
     REMOVE_SONG: "/admin/playlists/:playlistId/songs/:songId",
   },
+  SUPPORT: {
+    LIST: "/admin/support/requests",
+    DETAIL: "/admin/support/requests/:ticketId",
+  },
   LANDING_STATS: "/settings/landing-stats",
   MODERATION: {
     QUEUE: "/admin/moderation/:queue",

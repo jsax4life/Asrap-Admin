@@ -1,22 +1,21 @@
 {
   "helpSupport": {
     "brand": "Asrapa",
-    "date": "Date : 03/02/2023",
     "title": "Aide et assistance",
     "searchPlaceholder": "Rechercher",
     "defaultUserName": "Administrateur système",
     "tabs": {
-      "all": "Tous",
-      "answered": "Répondu",
-      "pending": "En attente"
+      "all": "Toutes",
+      "pending": "À traiter",
+      "answered": "Traitées"
     },
     "status": {
-      "answered": "Répondu",
-      "pending": "En attente"
+      "open": "Nouvelle",
+      "in_progress": "En cours",
+      "resolved": "Résolue",
+      "closed": "Fermée"
     },
     "table": {
-      "number": "N°",
-      "userType": "Type d'utilisateur",
       "name": "Nom",
       "subject": "Sujet",
       "dateSent": "Date d'envoi",
@@ -28,25 +27,33 @@
     "pagination": {
       "previous": "Précédent",
       "next": "Suivant",
-      "page": "Page 1"
-    }
+      "page": "Page {{page}} sur {{total}}"
+    },
+    "loading": "Chargement des demandes…",
+    "retry": "Réessayer",
+    "noMatch": "Aucune demande ne correspond.",
+    "loadFailed": "Impossible de charger les demandes."
   },
   "viewSupportRequest": {
-    "backButton": "Retour à l'aide et assistance",
+    "backButton": "Retour aux demandes",
     "title": "Aide et assistance",
     "defaultUserName": "Administrateur système",
     "labels": {
+      "ticket": "Numéro",
       "userName": "Nom de l'utilisateur",
-      "userType": "Type d'utilisateur",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "category": "Catégorie",
       "subject": "Sujet",
       "dateSent": "Date d'envoi"
     },
     "messageTitle": "Message",
     "replyTitle": "Réponse",
-    "replyPlaceholder": "Votre message ici",
-    "sendButton": "Envoyer",
-    "resolveButton": "Résolu",
-    "replySentAlert": "Réponse envoyée !",
-    "resolvedAlert": "Demande marquée comme résolue !"
+    "replyButton": "Répondre par e-mail",
+    "replyHint": "Votre messagerie s'ouvre avec l'adresse et le sujet déjà remplis. Quand la réponse est envoyée, changez l'état de la demande.",
+    "replyGreeting": "Bonjour {{name}},",
+    "statusTitle": "État de la demande",
+    "statusSaved": "État enregistré.",
+    "saveFailed": "L'état n'a pas pu être enregistré."
   }
 }
