@@ -83,6 +83,20 @@
       "deactivated": "\"{{name}}\" désactivé",
       "reactivated": "\"{{name}}\" réactivé",
       "deleted": "\"{{name}}\" supprimé définitivement"
+    },
+    "contacts": {
+      "button": "Copier les contacts",
+      "title": "Copier les contacts des artistes",
+      "description": "Tous les artistes actifs, en une fois. Collez ensuite où vous voulez.",
+      "progress": "Chargement : {{loaded}} artistes sur {{total}}",
+      "failed": "Impossible de charger les contacts. Fermez cette fenêtre et réessayez.",
+      "copyEmails": "Copier tous les e-mails ({{total}})",
+      "copyNumbers": "Copier tous les numéros WhatsApp ({{total}})",
+      "emailsCopied": "{{total}} e-mails copiés",
+      "numbersCopied": "{{total}} numéros copiés",
+      "onlyWithoutNumber": "E-mails des artistes sans numéro WhatsApp seulement",
+      "manual": "La copie automatique a été refusée. Sélectionnez ce texte et copiez-le :",
+      "privacy": "Pour un e-mail groupé, collez les adresses en copie cachée (Cci)."
     }
   },
   "detail": {

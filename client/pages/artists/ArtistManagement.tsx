@@ -1,10 +1,11 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Calendar, User, ChevronLeft, ChevronRight, Loader2, Ban, RotateCcw, Trash2, MessageCircle } from 'lucide-react';
+import { Search, Calendar, User, ChevronLeft, ChevronRight, Loader2, Ban, RotateCcw, Trash2, MessageCircle, Copy } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import { artistService, type ArtistItem } from '@/services/artistService';
 import { useAuth } from '@/hooks/useAuth';
+import { CopyContactsDialog } from './CopyContactsDialog';
 import { LanguageToggle } from '@/components/common/LanguageToggle';
 import {
   AlertDialog,
@@ -49,6 +50,7 @@ const ArtistManagement = () => {
   const [debounceId, setDebounceId] = useState<number | undefined>(undefined);
   const [actionTarget, setActionTarget] = useState<{ artist: ArtistItem; action: ArtistAction } | null>(null);
   const [actionLoading, setActionLoading] = useState(false);
+  const [contactsOpen, setContactsOpen] = useState(false);
   const navigate = useNavigate();
 
   const handleArtistClick = (artistId: string) => {
@@ -260,6 +262,15 @@ const ArtistManagement = () => {
             {!loading && !error && (
               <span className="text-asra-gray-400 text-sm">{t('management.filters.resultsCount', { count: totalResults.toLocaleString() })}</span>
             )}
+            <button
+              type="button"
+              onClick={() => setContactsOpen(true)}
+              className="ml-auto inline-flex items-center gap-2 rounded-lg bg-asra-red px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-600"
+            >
+              <Copy className="h-4 w-4" />
+              {t('management.contacts.button')}
+            </button>
+            <CopyContactsDialog open={contactsOpen} onOpenChange={setContactsOpen} />
           </div>
         )}
 
