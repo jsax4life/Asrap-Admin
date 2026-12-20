@@ -71,11 +71,11 @@
     "search": "Rechercher une référence",
     "columns": { "product": "Produit", "price": "Prix conseillé", "asrashop": "Cession AsraShop", "asraexperience": "Cession AsraExperience", "ordered": "Commandés", "state": "État" },
     "types": { "phone": "Téléphone", "accessory": "Accessoire", "subscription": "Abonnement" },
-    "states": { "ordered": "En commande", "offKit": "Hors kit", "priceGap": "Écart de prix", "missing": "Absent du serveur" },
+    "states": { "ordered": "En commande", "offKit": "Hors kit", "priceGap": "Écart de prix", "missing": "Absent du serveur", "onServer": "Prix en place" },
     "serverPrice": "Serveur : {{price}}",
     "empty": "Aucun produit ne correspond.",
-    "gapTitle": "Écart à régler sur les abonnements.",
-    "gapText": "Le document des paliers fixe Premium à 3 000 FCFA, Famille à 5 000 FCFA et Moins de 26 ans à 1 500 FCFA. Le serveur et cette administration utilisent Premium à 1 500 FCFA et Famille à 3 500 FCFA, sans formule Moins de 26 ans. Un seul tarif doit être retenu avant l'ouverture.",
+    "gapTitle": "Tarifs des abonnements alignés.",
+    "gapText": "Premium à 3 000 FCFA, Famille à 5 000 FCFA et Jeunes (moins de 26 ans) à 1 500 FCFA, chez les revendeurs comme chez les agents.",
     "source": "Référence : document des paliers et bon de commande du 26/10/2026 (prix d'Abidjan, à vérifier à N'Djamena). « — » : prix non fixé. Le Nokia 5310 figure dans le bon de commande mais dans aucun kit revendeur."
   },
   "artists": {

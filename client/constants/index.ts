@@ -254,8 +254,8 @@ export const SUBSCRIPTION_PLANS: Record<
   { label: string; price: number; clientTypes: string[] }
 > = {
   free: { label: "Gratuit", price: 0, clientTypes: ["user"] },
-  premium: { label: "Premium (Auditeur)", price: 1500, clientTypes: ["user"] },
-  family: { label: "Formule Famille", price: 3500, clientTypes: ["user"] },
+  premium: { label: "Premium (Auditeur)", price: 3000, clientTypes: ["user"] },
+  family: { label: "Formule Famille", price: 5000, clientTypes: ["user"] },
   artist_pro: { label: "Artiste Pro", price: 5000, clientTypes: ["artist"] },
   advertiser_starter: {
     label: "Annonceur Starter",
