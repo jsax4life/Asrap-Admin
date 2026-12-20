@@ -12,7 +12,6 @@ export function CopyContactsDialog({ open, onOpenChange }: { open: boolean; onOp
   const [contacts, setContacts] = useState<ArtistContact[] | null>(null);
   const [progress, setProgress] = useState({ loaded: 0, total: 0 });
   const [failed, setFailed] = useState(false);
-  const [onlyWithoutNumber, setOnlyWithoutNumber] = useState(false);
   const [manualText, setManualText] = useState<string | null>(null);
 
   useEffect(() => {
@@ -20,7 +19,6 @@ export function CopyContactsDialog({ open, onOpenChange }: { open: boolean; onOp
     let cancelled = false;
     setContacts(null);
     setFailed(false);
-    setOnlyWithoutNumber(false);
     setManualText(null);
     setProgress({ loaded: 0, total: 0 });
     fetchArtistContacts(
@@ -33,10 +31,7 @@ export function CopyContactsDialog({ open, onOpenChange }: { open: boolean; onOp
     return () => { cancelled = true; };
   }, [open]);
 
-  const emails = useMemo(
-    () => emailsOf((contacts ?? []).filter((c) => !onlyWithoutNumber || !c.whatsappNumber)),
-    [contacts, onlyWithoutNumber],
-  );
+  const emails = useMemo(() => emailsOf(contacts ?? []), [contacts]);
   const numbers = useMemo(() => numbersOf(contacts ?? []), [contacts]);
 
   const copy = async (text: string, message: string) => {
@@ -70,26 +65,15 @@ export function CopyContactsDialog({ open, onOpenChange }: { open: boolean; onOp
           </p>
         ) : (
           <div className="space-y-4">
-            <div className="space-y-2">
-              <button
-                type="button"
-                disabled={!emails.length}
-                onClick={() => copy(emails.join(', '), t('management.contacts.emailsCopied', { total: emails.length }))}
-                className={buttonClass}
-              >
-                <span className="flex items-center gap-2"><Mail className="h-4 w-4" />{t('management.contacts.copyEmails', { total: emails.length })}</span>
-                <Copy className="h-4 w-4" />
-              </button>
-              <label className="flex cursor-pointer items-center gap-2 text-sm text-asra-gray-7">
-                <input
-                  type="checkbox"
-                  checked={onlyWithoutNumber}
-                  onChange={(event) => setOnlyWithoutNumber(event.target.checked)}
-                  className="h-4 w-4 accent-asra-red"
-                />
-                {t('management.contacts.onlyWithoutNumber')}
-              </label>
-            </div>
+            <button
+              type="button"
+              disabled={!emails.length}
+              onClick={() => copy(emails.join(', '), t('management.contacts.emailsCopied', { total: emails.length }))}
+              className={buttonClass}
+            >
+              <span className="flex items-center gap-2"><Mail className="h-4 w-4" />{t('management.contacts.copyEmails', { total: emails.length })}</span>
+              <Copy className="h-4 w-4" />
+            </button>
             <button
               type="button"
               disabled={!numbers.length}
@@ -105,6 +89,7 @@ export function CopyContactsDialog({ open, onOpenChange }: { open: boolean; onOp
                 <textarea readOnly value={manualText} onFocus={(event) => event.target.select()} rows={4} className="w-full rounded-lg bg-asra-gray-2 p-2 text-white" />
               </label>
             )}
+            {!numbers.length && <p className="text-sm text-asra-gray-7">{t('management.contacts.noNumbers')}</p>}
             <p className="text-xs text-asra-gray-7">{t('management.contacts.privacy')}</p>
           </div>
         )}

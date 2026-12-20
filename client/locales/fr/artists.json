@@ -94,7 +94,7 @@
       "copyNumbers": "Copier tous les numéros WhatsApp ({{total}})",
       "emailsCopied": "{{total}} e-mails copiés",
       "numbersCopied": "{{total}} numéros copiés",
-      "onlyWithoutNumber": "E-mails des artistes sans numéro WhatsApp seulement",
+      "noNumbers": "Aucun artiste n'a encore ajouté son numéro dans ses Paramètres.",
       "manual": "La copie automatique a été refusée. Sélectionnez ce texte et copiez-le :",
       "privacy": "Pour un e-mail groupé, collez les adresses en copie cachée (Cci)."
     }
