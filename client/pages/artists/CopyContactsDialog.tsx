@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Copy, Loader2, Mail, MessageCircle } from 'lucide-react';
+import { Copy, Loader2, Mail, MessageCircle, Table } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { artistService } from '@/services/artistService';
-import { emailsOf, fetchArtistContacts, numbersOf, type ArtistContact } from '@/lib/artistContacts';
+import { emailsOf, fetchArtistContacts, numbersOf, tableOf, type ArtistContact } from '@/lib/artistContacts';
 
 /** Copie en une fois les e-mails ou les numéros WhatsApp de tous les artistes actifs. */
 export function CopyContactsDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
@@ -83,6 +83,21 @@ export function CopyContactsDialog({ open, onOpenChange }: { open: boolean; onOp
               <span className="flex items-center gap-2"><MessageCircle className="h-4 w-4" />{t('management.contacts.copyNumbers', { total: numbers.length })}</span>
               <Copy className="h-4 w-4" />
             </button>
+            <button
+              type="button"
+              disabled={!contacts.length}
+              onClick={() => copy(
+                tableOf(contacts, [
+                  t('management.table.artistName'), t('management.contacts.fullName'), t('management.contacts.email'), t('management.table.whatsapp'),
+                ]),
+                t('management.contacts.listCopied', { total: contacts.length }),
+              )}
+              className={buttonClass}
+            >
+              <span className="flex items-center gap-2"><Table className="h-4 w-4" />{t('management.contacts.copyList', { total: contacts.length })}</span>
+              <Copy className="h-4 w-4" />
+            </button>
+            <p className="text-xs text-asra-gray-7">{t('management.contacts.listHint')}</p>
             {manualText !== null && (
               <label className="block space-y-1 text-sm text-asra-gray-7">
                 {t('management.contacts.manual')}

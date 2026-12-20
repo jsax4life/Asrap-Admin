@@ -94,6 +94,11 @@
       "copyNumbers": "Copy all WhatsApp numbers ({{total}})",
       "emailsCopied": "{{total}} emails copied",
       "numbersCopied": "{{total}} numbers copied",
+      "copyList": "Copy the full list ({{total}})",
+      "listCopied": "{{total}} artists copied",
+      "listHint": "Full list: name, email and number of each artist, ready to paste into Excel.",
+      "fullName": "Full name",
+      "email": "Email",
       "noNumbers": "No artist has added their number in Settings yet.",
       "manual": "Automatic copy was refused. Select this text and copy it:",
       "privacy": "For a group email, paste the addresses in Bcc."
