@@ -33,6 +33,8 @@
     "table": {
       "artistId": "Id Artiste",
       "artistName": "Nom de l'artiste",
+      "whatsapp": "WhatsApp",
+      "whatsappMissing": "Non renseigné",
       "status": "Statut",
       "artistType": "Type",
       "artistTypeIndependent": "Indépendant",

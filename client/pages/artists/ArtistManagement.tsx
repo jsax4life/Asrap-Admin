@@ -139,7 +139,7 @@ const ArtistManagement = () => {
             </div>
             <div className="flex items-center space-x-2 text-asra-gray-400">
               <Calendar className="w-4 h-4" />
-              <span className="text-sm">03/02/2023</span>
+              <span className="text-sm">{new Date().toLocaleDateString('fr-FR')}</span>
             </div>
           </div>
 
@@ -278,6 +278,9 @@ const ArtistManagement = () => {
                         {t('management.table.artistName')}
                       </th>
                       <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider">
+                        {t('management.table.whatsapp')}
+                      </th>
+                      <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider">
                         {t('management.table.status')}
                       </th>
                       <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider">
@@ -312,7 +315,7 @@ const ArtistManagement = () => {
                       </th>
                     </>
                   )}
-                  <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider whitespace-nowrap sticky right-0 bg-asra-gray-800">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider whitespace-nowrap sticky right-0 bg-background">
                     {t('management.table.actions')}
                   </th>
                 </tr>
@@ -321,7 +324,7 @@ const ArtistManagement = () => {
                 {activeTab === 'artists' ? (
                   artists.length === 0 && !loading ? (
                     <tr>
-                      <td colSpan={8} className="px-6 py-12 text-center text-asra-gray-400 text-sm">
+                      <td colSpan={9} className="px-6 py-12 text-center text-asra-gray-400 text-sm">
                         {statusFilter === 'active' ? t('management.table.noArtistsActive') : t('management.table.noArtistsDeactivated')}
                       </td>
                     </tr>
@@ -352,20 +355,23 @@ const ArtistManagement = () => {
                               <span className="text-xs text-asra-gray-400 block">{artist.fullName}</span>
                             )}
                             <span className="text-xs text-asra-gray-6">{artist.email}</span>
-                            {artist.whatsappNumber && (
-                              <a
-                                href={`https://wa.me/${artist.whatsappNumber.replace(/[^\d]/g, '')}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={(e) => e.stopPropagation()}
-                                className="flex items-center gap-1 text-xs text-green-400 hover:text-green-300 transition-colors"
-                              >
-                                <MessageCircle className="w-3 h-3" />
-                                {artist.whatsappNumber}
-                              </a>
-                            )}
                           </div>
                         </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm">
+                        {artist.whatsappNumber ? (
+                          <a
+                            href={`https://wa.me/${artist.whatsappNumber.replace(/[^\d]/g, '')}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-green-400 hover:text-green-300 transition-colors"
+                          >
+                            <MessageCircle className="w-4 h-4" />
+                            {artist.whatsappNumber}
+                          </a>
+                        ) : (
+                          <span className="text-xs text-asra-gray-6">{t('management.table.whatsappMissing')}</span>
+                        )}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span className={`text-xs px-2 py-1 rounded-full ${
@@ -398,7 +404,7 @@ const ArtistManagement = () => {
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-asra-gray-300">
                         {formatNumber(artist.songCount || 0)}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap sticky right-0 bg-asra-gray-900 group-hover:bg-asra-gray-800">
+                      <td className="px-6 py-4 whitespace-nowrap sticky right-0 bg-background">
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => handleArtistClick(artist._id)}
