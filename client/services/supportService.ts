@@ -5,6 +5,14 @@ import { API_ENDPOINTS } from '@/constants';
 export const SUPPORT_STATUSES = ['open', 'in_progress', 'resolved', 'closed'] as const;
 export type SupportStatus = (typeof SUPPORT_STATUSES)[number];
 
+export interface SupportReply {
+  _id: string;
+  message: string;
+  adminName?: string;
+  delivery: 'sending' | 'sent' | 'failed';
+  createdAt: string;
+}
+
 export interface SupportRequest {
   _id: string;
   ticketId: string;
@@ -16,6 +24,7 @@ export interface SupportRequest {
   message: string;
   status: SupportStatus;
   createdAt: string;
+  replies?: SupportReply[];
 }
 
 interface ListResponse {
@@ -56,6 +65,8 @@ function toError(error: unknown, fallback: string): Error {
   return new Error(message || fallback);
 }
 
+export const MAX_REPLY_LENGTH = 5000;
+
 // L'identifiant interne (_id) fonctionne avec toutes les versions du serveur.
 const detailUrl = (id: string) => API_ENDPOINTS.SUPPORT.DETAIL.replace(':ticketId', encodeURIComponent(id));
 
@@ -84,6 +95,18 @@ export const supportService = {
       return response.data.request;
     } catch (error) {
       throw toError(error, fallback);
+    }
+  },
+
+  /** Le serveur envoie l'e-mail lui-même : on lui laisse plus de temps. */
+  async reply(id: string, message: string, fallback: string): Promise<SupportRequest> {
+    try {
+      const url = API_ENDPOINTS.SUPPORT.REPLIES.replace(':ticketId', encodeURIComponent(id));
+      const response = (await apiClient.post(url, { message }, { timeout: 45000 })) as unknown as DetailResponse;
+      if (!response.data?.request) throw new Error(fallback);
+      return response.data.request;
+    } catch {
+      throw new Error(fallback);
     }
   },
 

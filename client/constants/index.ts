@@ -424,6 +424,7 @@ export const API_ENDPOINTS = {
   SUPPORT: {
     LIST: "/admin/support/requests",
     DETAIL: "/admin/support/requests/:ticketId",
+    REPLIES: "/admin/support/requests/:ticketId/replies",
   },
   LANDING_STATS: "/settings/landing-stats",
   MODERATION: {
