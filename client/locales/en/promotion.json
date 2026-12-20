@@ -1,58 +1,81 @@
 {
-  "header": {
-    "title": "Promotion management",
-    "date": "Date: 03/02/2023",
-    "searchPlaceholder": "Search campaigns...",
-    "defaultAdminName": "System Administrator"
-  },
-  "actions": {
-    "createCampaign": "Create a campaign"
-  },
-  "filters": {
-    "allStatuses": "All statuses",
-    "allTypes": "All types",
-    "sortByDate": "Sort by date",
-    "sortByName": "Sort by name",
-    "sortByBudget": "Sort by budget",
-    "sortByReach": "Sort by reach",
-    "eventPromotion": "Event promotion",
-    "artistPromotion": "Artist promotion",
-    "albumPromotion": "Album promotion",
-    "seasonalPromotion": "Seasonal promotion"
+  "title": "Promotions",
+  "intro": "These announcements appear as a banner on the listener app's home screen.",
+  "defaultAdminName": "Administrator",
+  "create": "New promotion",
+  "loading": "Loading…",
+  "retry": "Try again",
+  "empty": "No promotions yet.",
+  "emptyFilter": "No promotions in this category.",
+  "loadFailed": "Promotions could not be loaded. Check your connection and try again.",
+  "notReady": "Promotion management is not enabled on the server yet.",
+  "tabs": {
+    "all": "All",
+    "live": "Live",
+    "scheduled": "Scheduled",
+    "paused": "Paused",
+    "ended": "Ended"
   },
   "status": {
-    "active": "Active",
+    "live": "Live",
+    "scheduled": "Scheduled",
     "paused": "Paused",
-    "completed": "Completed",
-    "draft": "Draft"
+    "ended": "Ended"
   },
-  "stats": {
-    "totalCampaigns": "Total campaigns",
-    "activeCampaigns": "Active campaigns",
-    "totalBudget": "Total budget",
-    "totalReach": "Total reach"
+  "types": {
+    "Event Promotion": "Event",
+    "Artist Promotion": "Artist",
+    "Song Promotion": "Song",
+    "Album Promotion": "Album"
   },
   "card": {
-    "budget": "Budget",
-    "spent": "Spent",
-    "reach": "Reach",
-    "engagement": "Engagement",
-    "platforms": "Platforms",
+    "period": "From {{start}} to {{end}}",
+    "views": "Views",
+    "noImage": "No image",
+    "edit": "Edit",
     "pause": "Pause",
-    "resume": "Resume"
+    "resume": "Put back online",
+    "delete": "Delete"
   },
-  "table": {
-    "campaign": "Campaign",
+  "form": {
+    "createTitle": "New promotion",
+    "editTitle": "Edit promotion",
+    "title": "Title shown on the banner",
+    "description": "Description",
     "type": "Type",
-    "status": "Status",
-    "budget": "Budget",
-    "reach": "Reach",
-    "engagement": "Engagement",
-    "actions": "Actions"
+    "startDate": "First day",
+    "endDate": "Last day",
+    "link": "Link opened when the banner is tapped",
+    "linkHint": "The link must start with https://",
+    "image": "Banner image",
+    "imageHint": "Wide image (for example 1200 × 400), 5 MB at most.",
+    "cancel": "Cancel",
+    "publish": "Publish",
+    "save": "Save",
+    "saving": "Sending…"
   },
-  "emptyState": {
-    "title": "No campaign found",
-    "filtered": "Try adjusting your filters to see more results.",
-    "notFiltered": "Start by creating your first promotion campaign."
-  }
+  "errors": {
+    "title": "Enter a title.",
+    "description": "Enter a description.",
+    "dates": "Choose a first and a last day.",
+    "order": "The last day must be after the first.",
+    "link": "The link must start with https://",
+    "image": "Choose an image.",
+    "imageType": "This file is not an image.",
+    "imageSize": "The image is larger than 5 MB."
+  },
+  "delete": {
+    "title": "Delete this promotion?",
+    "body": "“{{title}}” will disappear from the app and from this list. This cannot be undone.",
+    "cancel": "Cancel",
+    "confirm": "Delete"
+  },
+  "done": {
+    "created": "Promotion published",
+    "updated": "Promotion saved",
+    "paused": "Promotion paused",
+    "resumed": "Promotion back online",
+    "deleted": "Promotion deleted"
+  },
+  "saveFailed": "Saving failed. Please try again."
 }
