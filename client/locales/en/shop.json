@@ -71,11 +71,11 @@
     "search": "Search a reference",
     "columns": { "product": "Product", "price": "Recommended price", "asrashop": "AsraShop price", "asraexperience": "AsraExperience price", "ordered": "Ordered", "state": "State" },
     "types": { "phone": "Phone", "accessory": "Accessory", "subscription": "Subscription" },
-    "states": { "ordered": "On order", "offKit": "Not in a kit", "priceGap": "Price gap", "missing": "Missing on server" },
+    "states": { "ordered": "On order", "offKit": "Not in a kit", "priceGap": "Price gap", "missing": "Missing on server", "onServer": "Price in place" },
     "serverPrice": "Server: {{price}}",
     "empty": "No matching product.",
-    "gapTitle": "Subscription prices to align.",
-    "gapText": "The tier document sets Premium at 3,000 FCFA, Family at 5,000 FCFA and Under 26 at 1,500 FCFA. The server and this admin use Premium at 1,500 FCFA and Family at 3,500 FCFA, with no Under 26 plan. One price list must be chosen before opening.",
+    "gapTitle": "Subscription prices aligned.",
+    "gapText": "Premium at 3,000 FCFA, Family at 5,000 FCFA and Youth (under 26) at 1,500 FCFA, for resellers and agents alike.",
     "source": "Reference: tier document and purchase order of 26/10/2026 (Abidjan prices, to be checked in N'Djamena). « — »: price not set. The Nokia 5310 is in the purchase order but in no reseller kit."
   },
   "artists": {
