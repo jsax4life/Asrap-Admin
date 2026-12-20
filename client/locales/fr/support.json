@@ -1,22 +1,21 @@
 {
   "helpSupport": {
     "brand": "Asrapa",
-    "date": "Date : 03/02/2023",
     "title": "Aide et assistance",
     "searchPlaceholder": "Rechercher",
     "defaultUserName": "Administrateur système",
     "tabs": {
-      "all": "Tous",
-      "answered": "Répondu",
-      "pending": "En attente"
+      "all": "Toutes",
+      "pending": "À traiter",
+      "answered": "Traitées"
     },
     "status": {
-      "answered": "Répondu",
-      "pending": "En attente"
+      "open": "Nouvelle",
+      "in_progress": "En cours",
+      "resolved": "Résolue",
+      "closed": "Fermée"
     },
     "table": {
-      "number": "N°",
-      "userType": "Type d'utilisateur",
       "name": "Nom",
       "subject": "Sujet",
       "dateSent": "Date d'envoi",
@@ -28,25 +27,44 @@
     "pagination": {
       "previous": "Précédent",
       "next": "Suivant",
-      "page": "Page 1"
-    }
+      "page": "Page {{page}} sur {{total}}"
+    },
+    "loading": "Chargement des demandes…",
+    "retry": "Réessayer",
+    "noMatch": "Aucune demande ne correspond.",
+    "loadFailed": "Impossible de charger les demandes."
   },
   "viewSupportRequest": {
-    "backButton": "Retour à l'aide et assistance",
+    "backButton": "Retour aux demandes",
     "title": "Aide et assistance",
     "defaultUserName": "Administrateur système",
     "labels": {
+      "ticket": "Numéro",
       "userName": "Nom de l'utilisateur",
-      "userType": "Type d'utilisateur",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "category": "Catégorie",
       "subject": "Sujet",
       "dateSent": "Date d'envoi"
     },
     "messageTitle": "Message",
     "replyTitle": "Réponse",
-    "replyPlaceholder": "Votre message ici",
-    "sendButton": "Envoyer",
-    "resolveButton": "Résolu",
-    "replySentAlert": "Réponse envoyée !",
-    "resolvedAlert": "Demande marquée comme résolue !"
+    "replyButton": "Ouvrir dans ma messagerie",
+    "replyHint": "L'utilisateur reçoit votre réponse par e-mail. S'il répond, son message arrive dans la boîte e-mail du support.",
+    "replyGreeting": "Bonjour {{name}},",
+    "statusTitle": "État de la demande",
+    "statusSaved": "État enregistré.",
+    "saveFailed": "L'état n'a pas pu être enregistré.",
+    "replyPlaceholder": "Écrivez votre réponse ici",
+    "sendButton": "Envoyer la réponse",
+    "sending": "Envoi…",
+    "replySent": "Réponse envoyée.",
+    "replyFailed": "La réponse n'est pas confirmée. Regardez l'historique avant de recommencer.",
+    "historyTitle": "Historique des réponses",
+    "delivery": {
+      "sending": "Envoi non confirmé",
+      "sent": "Envoyée",
+      "failed": "Non envoyée"
+    }
   }
 }

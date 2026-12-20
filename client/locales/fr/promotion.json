@@ -1,58 +1,81 @@
 {
-  "header": {
-    "title": "Gestion des promotions",
-    "date": "Date : 03/02/2023",
-    "searchPlaceholder": "Rechercher des campagnes...",
-    "defaultAdminName": "Administrateur système"
-  },
-  "actions": {
-    "createCampaign": "Créer une campagne"
-  },
-  "filters": {
-    "allStatuses": "Tous les statuts",
-    "allTypes": "Tous les types",
-    "sortByDate": "Trier par date",
-    "sortByName": "Trier par nom",
-    "sortByBudget": "Trier par budget",
-    "sortByReach": "Trier par portée",
-    "eventPromotion": "Promotion d'événement",
-    "artistPromotion": "Promotion d'artiste",
-    "albumPromotion": "Promotion d'album",
-    "seasonalPromotion": "Promotion saisonnière"
+  "title": "Promotions",
+  "intro": "Ces annonces s'affichent en bannière sur l'accueil de l'application des auditeurs.",
+  "defaultAdminName": "Administrateur",
+  "create": "Nouvelle promotion",
+  "loading": "Chargement…",
+  "retry": "Réessayer",
+  "empty": "Aucune promotion pour le moment.",
+  "emptyFilter": "Aucune promotion dans cette catégorie.",
+  "loadFailed": "Les promotions ne se chargent pas. Vérifiez votre connexion, puis réessayez.",
+  "notReady": "La gestion des promotions n'est pas encore activée sur le serveur.",
+  "tabs": {
+    "all": "Toutes",
+    "live": "En ligne",
+    "scheduled": "Programmées",
+    "paused": "En pause",
+    "ended": "Terminées"
   },
   "status": {
-    "active": "Actif",
+    "live": "En ligne",
+    "scheduled": "Programmée",
     "paused": "En pause",
-    "completed": "Terminé",
-    "draft": "Brouillon"
+    "ended": "Terminée"
   },
-  "stats": {
-    "totalCampaigns": "Total des campagnes",
-    "activeCampaigns": "Campagnes actives",
-    "totalBudget": "Budget total",
-    "totalReach": "Portée totale"
+  "types": {
+    "Event Promotion": "Événement",
+    "Artist Promotion": "Artiste",
+    "Song Promotion": "Titre",
+    "Album Promotion": "Album"
   },
   "card": {
-    "budget": "Budget",
-    "spent": "Dépensé",
-    "reach": "Portée",
-    "engagement": "Engagement",
-    "platforms": "Plateformes",
+    "period": "Du {{start}} au {{end}}",
+    "views": "Vues",
+    "noImage": "Sans image",
+    "edit": "Modifier",
     "pause": "Mettre en pause",
-    "resume": "Reprendre"
+    "resume": "Remettre en ligne",
+    "delete": "Supprimer"
   },
-  "table": {
-    "campaign": "Campagne",
+  "form": {
+    "createTitle": "Nouvelle promotion",
+    "editTitle": "Modifier la promotion",
+    "title": "Titre affiché sur la bannière",
+    "description": "Description",
     "type": "Type",
-    "status": "Statut",
-    "budget": "Budget",
-    "reach": "Portée",
-    "engagement": "Engagement",
-    "actions": "Actions"
+    "startDate": "Premier jour",
+    "endDate": "Dernier jour",
+    "link": "Lien ouvert quand on touche la bannière",
+    "linkHint": "Le lien doit commencer par https://",
+    "image": "Image de la bannière",
+    "imageHint": "Image large (par exemple 1200 × 400), 5 Mo au maximum.",
+    "cancel": "Annuler",
+    "publish": "Publier",
+    "save": "Enregistrer",
+    "saving": "Envoi…"
   },
-  "emptyState": {
-    "title": "Aucune campagne trouvée",
-    "filtered": "Essayez d'ajuster vos filtres pour voir plus de résultats.",
-    "notFiltered": "Commencez par créer votre première campagne de promotion."
-  }
+  "errors": {
+    "title": "Écrivez un titre.",
+    "description": "Écrivez une description.",
+    "dates": "Choisissez un premier et un dernier jour.",
+    "order": "Le dernier jour doit être après le premier.",
+    "link": "Le lien doit commencer par https://",
+    "image": "Choisissez une image.",
+    "imageType": "Ce fichier n'est pas une image.",
+    "imageSize": "L'image dépasse 5 Mo."
+  },
+  "delete": {
+    "title": "Supprimer cette promotion ?",
+    "body": "« {{title}} » disparaîtra de l'application et de cette liste. Cette action ne peut pas être annulée.",
+    "cancel": "Annuler",
+    "confirm": "Supprimer"
+  },
+  "done": {
+    "created": "Promotion publiée",
+    "updated": "Promotion enregistrée",
+    "paused": "Promotion mise en pause",
+    "resumed": "Promotion remise en ligne",
+    "deleted": "Promotion supprimée"
+  },
+  "saveFailed": "L'enregistrement n'a pas marché. Réessayez."
 }

@@ -1,22 +1,21 @@
 {
   "helpSupport": {
     "brand": "Asrapa",
-    "date": "Date: 03/02/2023",
     "title": "Help & Support",
     "searchPlaceholder": "Search",
     "defaultUserName": "System Administrator",
     "tabs": {
       "all": "All",
-      "answered": "Answered",
-      "pending": "Pending"
+      "pending": "To handle",
+      "answered": "Handled"
     },
     "status": {
-      "answered": "Answered",
-      "pending": "Pending"
+      "open": "New",
+      "in_progress": "In progress",
+      "resolved": "Resolved",
+      "closed": "Closed"
     },
     "table": {
-      "number": "No.",
-      "userType": "User Type",
       "name": "Name",
       "subject": "Subject",
       "dateSent": "Date Sent",
@@ -28,25 +27,44 @@
     "pagination": {
       "previous": "Previous",
       "next": "Next",
-      "page": "Page 1"
-    }
+      "page": "Page {{page}} of {{total}}"
+    },
+    "loading": "Loading requests…",
+    "retry": "Try again",
+    "noMatch": "No matching request.",
+    "loadFailed": "Could not load the requests."
   },
   "viewSupportRequest": {
-    "backButton": "Back to Help & Support",
+    "backButton": "Back to requests",
     "title": "Help & Support",
     "defaultUserName": "System Administrator",
     "labels": {
+      "ticket": "Number",
       "userName": "User Name",
-      "userType": "User Type",
+      "email": "Email",
+      "phone": "Phone",
+      "category": "Category",
       "subject": "Subject",
       "dateSent": "Date Sent"
     },
     "messageTitle": "Message",
     "replyTitle": "Reply",
-    "replyPlaceholder": "Your message here",
-    "sendButton": "Send",
-    "resolveButton": "Resolved",
-    "replySentAlert": "Reply sent!",
-    "resolvedAlert": "Request marked as resolved!"
+    "replyButton": "Open in my mail app",
+    "replyHint": "The user receives your reply by email. If they answer, their message arrives in the support mailbox.",
+    "replyGreeting": "Hello {{name}},",
+    "statusTitle": "Request status",
+    "statusSaved": "Status saved.",
+    "saveFailed": "The status could not be saved.",
+    "replyPlaceholder": "Write your reply here",
+    "sendButton": "Send reply",
+    "sending": "Sending…",
+    "replySent": "Reply sent.",
+    "replyFailed": "The reply is not confirmed. Check the history before trying again.",
+    "historyTitle": "Reply history",
+    "delivery": {
+      "sending": "Not confirmed",
+      "sent": "Sent",
+      "failed": "Not sent"
+    }
   }
 }
