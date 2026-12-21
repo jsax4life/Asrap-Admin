@@ -37,6 +37,7 @@
     "rounding": "Reste des arrondis (gardé par AsraPa)",
     "carriedPoolOut": "Reporté au mois suivant",
     "retained": "Gardé par AsraPa (aucune écoute)",
+    "sharedCommonPot": "Pot commun (abonnés sans écoute)",
     "packs": "Packs ({{count}} ventes) : part des artistes",
     "toPay": "Total à verser ce mois-ci"
   },
@@ -96,7 +97,7 @@
     "poolMode": { "label": "Q1 : répartition", "global": "Pool global (tous les abonnés ensemble)", "per_user": "Par auditeur (chaque abonné paie ce qu'il écoute)" },
     "vatOrder": { "label": "Q5 : ordre de calcul (offre Jeunes)", "vat_then_commission": "TVA d'abord, puis commission", "commission_then_vat": "Commission d'abord, puis TVA" },
     "proration": { "label": "Q11 : abonnement commencé en cours de mois", "days": "Au prorata des jours", "full_month": "Mois entier" },
-    "emptyPool": { "label": "Q12 : argent d'un mois sans écoute", "carry": "Reporté au mois suivant", "asrapa": "Gardé par AsraPa" },
+    "emptyPool": { "label": "Q12 : part des abonnés sans écoute", "shared": "Pot commun partagé entre tous les artistes", "carry": "Reporté au mois suivant", "asrapa": "Gardé par AsraPa" },
     "save": "Enregistrer les règles",
     "saved": "Règles enregistrées",
     "invalidNumber": "Un nombre n'est pas valide.",

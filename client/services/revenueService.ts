@@ -28,7 +28,7 @@ export interface RevenueRules {
   gatewayFeeBp: number | null;
   vatOrder: 'vat_then_commission' | 'commission_then_vat' | null;
   proration: 'days' | 'full_month' | null;
-  emptyPool: 'carry' | 'asrapa' | null;
+  emptyPool: 'shared' | 'carry' | 'asrapa' | null;
 }
 
 export interface RulesState {
@@ -57,6 +57,7 @@ export interface RevenueSummary {
   unassignedPerUser: number;
   carriedPoolOut: number;
   retainedByAsrapa: number;
+  sharedCommonPot?: number;
   packSales: number;
   packsArtistTotal: number;
   packsDistributed: number;

@@ -37,6 +37,7 @@
     "rounding": "Rounding remainder (kept by AsraPa)",
     "carriedPoolOut": "Carried over to next month",
     "retained": "Kept by AsraPa (no plays)",
+    "sharedCommonPot": "Common pot (subscribers with no plays)",
     "packs": "Packs ({{count}} sales): artists' share",
     "toPay": "Total to pay this month"
   },
@@ -96,7 +97,7 @@
     "poolMode": { "label": "Q1: sharing", "global": "Global pool (all subscribers together)", "per_user": "Per listener (each subscriber pays for what they hear)" },
     "vatOrder": { "label": "Q5: order (Youth plan)", "vat_then_commission": "VAT first, then commission", "commission_then_vat": "Commission first, then VAT" },
     "proration": { "label": "Q11: subscription started mid-month", "days": "Pro rata of days", "full_month": "Whole month" },
-    "emptyPool": { "label": "Q12: money of a month with no plays", "carry": "Carried over to next month", "asrapa": "Kept by AsraPa" },
+    "emptyPool": { "label": "Q12: share of subscribers with no plays", "shared": "Common pot shared among all artists", "carry": "Carried over to next month", "asrapa": "Kept by AsraPa" },
     "save": "Save the rules",
     "saved": "Rules saved",
     "invalidNumber": "A number is not valid.",

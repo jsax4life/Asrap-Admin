@@ -189,6 +189,7 @@ export default function Revenue() {
                   ['carriedPoolIn', s?.carriedPoolIn],
                   ['distributed', s?.distributed],
                   ['rounding', s?.roundingToAsrapa],
+                  ['sharedCommonPot', s?.sharedCommonPot ?? 0],
                   ['carriedPoolOut', s?.carriedPoolOut],
                   ['retained', s?.retainedByAsrapa],
                   ['packs', s?.packsDistributed],

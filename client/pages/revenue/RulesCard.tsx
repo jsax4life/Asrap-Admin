@@ -9,7 +9,7 @@ const CHOICES = {
   poolMode: ['global', 'per_user'],
   vatOrder: ['vat_then_commission', 'commission_then_vat'],
   proration: ['days', 'full_month'],
-  emptyPool: ['carry', 'asrapa'],
+  emptyPool: ['shared', 'carry', 'asrapa'],
 } as const;
 type ChoiceField = keyof typeof CHOICES;
 
