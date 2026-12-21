@@ -32,6 +32,8 @@ import Prepaid from "./pages/prepaid/Prepaid";
 import Shop from "./pages/shop/Shop";
 import Resellers from "./pages/resellers/Resellers";
 import Revenue from "./pages/revenue/Revenue";
+import Replay from "./pages/replay/Replay";
+import RadioSpace from "./pages/radio/RadioSpace";
 import ArtistManagement from "./pages/artists/ArtistManagement";
 import ArtistDetail from "./pages/artists/ArtistDetail";
 import AlbumDetail from "./pages/artists/AlbumDetail";
@@ -61,7 +63,7 @@ import NotFound from "./pages/NotFound";
 // Components
 import { ProtectedRoute } from "@/components/common/ProtectedRoute";
 import { RoleBasedRedirect } from "@/components/common/RoleBasedRedirect";
-import { ADMIN_ROLES, AGENT_ROLES } from "@/lib/roles";
+import { ADMIN_ROLES, AGENT_ROLES, RADIO_ROLES } from "@/lib/roles";
 import { UserRole } from "@/types";
 
 // Same roles as the matching menu entries in constants/index.ts
@@ -71,6 +73,7 @@ const STUDIO_IA_ROLES: UserRole[] = ["super_admin", "admin"];
 const PREPAID_ROLES: UserRole[] = ["super_admin", "admin"];
 const SHOP_ROLES: UserRole[] = ["super_admin", "admin"];
 const RESELLER_ROLES: UserRole[] = ["super_admin"];
+const REPLAY_ROLES: UserRole[] = ["super_admin", "admin", "moderator"];
 
 // Hooks
 import { useTheme } from "@/hooks/useTheme";
@@ -232,6 +235,35 @@ const AppRoutes = () => {
             <CustomLayout>
               <Revenue />
             </CustomLayout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/replay" element={
+          <ProtectedRoute requiredRoles={REPLAY_ROLES}>
+            <CustomLayout>
+              <Replay />
+            </CustomLayout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/replay/:tab" element={
+          <ProtectedRoute requiredRoles={REPLAY_ROLES}>
+            <CustomLayout>
+              <Replay />
+            </CustomLayout>
+          </ProtectedRoute>
+        } />
+
+        {/* Replay Radio : espace des radios partenaires (sans le menu de l'administration) */}
+        <Route path="/radio" element={
+          <ProtectedRoute requiredRoles={RADIO_ROLES}>
+            <RadioSpace />
+          </ProtectedRoute>
+        } />
+
+        <Route path="/radio/:tab" element={
+          <ProtectedRoute requiredRoles={RADIO_ROLES}>
+            <RadioSpace />
           </ProtectedRoute>
         } />
 

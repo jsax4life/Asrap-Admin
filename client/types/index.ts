@@ -201,7 +201,7 @@ export interface ThemeState {
   systemTheme: boolean;
 }
 
-export type UserRole = 'super_admin' | 'admin' | 'moderator' | 'analyst' | 'payment_agent';
+export type UserRole = 'super_admin' | 'admin' | 'moderator' | 'analyst' | 'payment_agent' | 'radio_partner';
 
 export type ClientType = 'user' | 'artist' | 'advertiser';
 

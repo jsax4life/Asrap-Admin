@@ -30,6 +30,7 @@ import {
   ShoppingBag,
   Store,
   PieChart,
+  Radio,
 } from "lucide-react";
 
 export const APP_NAME = "Asrapa";
@@ -68,6 +69,7 @@ export const USER_ROLES: Record<UserRole, string> = {
   moderator: "Modérateur",
   analyst: "Analyste",
   payment_agent: "Agent de paiement",
+  radio_partner: "Radio partenaire",
 };
 
 // Menu Items Configuration
@@ -189,6 +191,14 @@ export const MENU_ITEMS: MenuItem[] = [
     icon: "PieChart",
     path: "/revenue",
     roles: ["super_admin", "admin"],
+    section: "new",
+  },
+  {
+    id: "replay",
+    label: "Replay Radio",
+    icon: "Radio",
+    path: "/replay",
+    roles: ["super_admin", "admin", "moderator"],
     section: "new",
   },
   {
@@ -334,6 +344,7 @@ export const ICON_MAP = {
   ShoppingBag,
   Store,
   PieChart,
+  Radio,
 };
 
 // Table pagination
@@ -481,6 +492,21 @@ export const API_ENDPOINTS = {
     BATCHES: "/admin/card/batches",
     BATCH_ACTION: "/admin/card/batches/:id/:action",
     SETTINGS: "/admin/card/settings",
+  },
+  REPLAY: {
+    MODERATION: "/admin/replay/moderation",
+    APPROVE: "/admin/replay/episodes/:id/approve",
+    REJECT: "/admin/replay/episodes/:id/reject",
+    STATIONS: "/admin/replay/stations",
+    STATION_ACCOUNT: "/admin/replay/stations/:id/account",
+    STATION_DEACTIVATE: "/admin/replay/stations/:id/deactivate",
+    STATION_REACTIVATE: "/admin/replay/stations/:id/reactivate",
+    REPORT_COMPLIANCE: "/admin/replay/reports/compliance",
+    REPORT_STORAGE: "/admin/replay/reports/storage",
+    RADIO_DASHBOARD: "/radio/dashboard",
+    RADIO_PROGRAMS: "/radio/programs",
+    RADIO_UPLOADS: "/radio/uploads",
+    RADIO_EPISODES: "/radio/episodes",
   },
   REVENUE: {
     RULES: "/admin/revenue/rules",

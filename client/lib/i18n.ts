@@ -22,6 +22,7 @@ import frPrepaid from '@/locales/fr/prepaid.json';
 import frShop from '@/locales/fr/shop.json';
 import frResellers from '@/locales/fr/resellers.json';
 import frRevenue from '@/locales/fr/revenue.json';
+import frReplay from '@/locales/fr/replay.json';
 
 import enCommon from '@/locales/en/common.json';
 import enAuth from '@/locales/en/auth.json';
@@ -43,6 +44,7 @@ import enPrepaid from '@/locales/en/prepaid.json';
 import enShop from '@/locales/en/shop.json';
 import enResellers from '@/locales/en/resellers.json';
 import enRevenue from '@/locales/en/revenue.json';
+import enReplay from '@/locales/en/replay.json';
 
 export const LANGUAGE_STORAGE_KEY = 'asra_admin_language';
 
@@ -80,6 +82,7 @@ i18n
         shop: frShop,
         resellers: frResellers,
         revenue: frRevenue,
+        replay: frReplay,
       },
       en: {
         common: enCommon,
@@ -102,6 +105,7 @@ i18n
         shop: enShop,
         resellers: enResellers,
         revenue: enRevenue,
+        replay: enReplay,
       },
     },
     detection: {

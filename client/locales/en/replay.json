@@ -1,0 +1,214 @@
+{
+  "eyebrow": "RADIO REPLAY",
+  "tabsLabel": "Radio Replay sections",
+  "tabs": {
+    "moderation": "Moderation",
+    "pilotage": "Management"
+  },
+  "titles": {
+    "moderation": "Moderation queue",
+    "pilotage": "AsraPa management"
+  },
+  "asides": {
+    "moderation": "All stations, oldest upload first. Nothing is published without approval.",
+    "pilotage": "Partner stations, accounts, commitment and storage."
+  },
+  "unavailable": "Radio Replay is not open on the server yet.",
+  "cancel": "Cancel",
+  "month": {
+    "previous": "Previous month",
+    "next": "Next month"
+  },
+  "status": {
+    "pending": "Pending",
+    "published": "Published",
+    "rejected": "Rejected",
+    "deleted": "Deleted",
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "deleteReason": {
+    "expired": "Deleted 6 months after broadcast",
+    "partnership_ended": "Deleted when the partnership ended",
+    "rejected": "Rejected file deleted"
+  },
+  "moderation": {
+    "count": "{{count}} pending",
+    "empty": "No show waiting. Everything is up to date.",
+    "broadcast": "Aired on {{day}}",
+    "uploaded": "Uploaded on {{date}}",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approved": "Show published in the app.",
+    "rejected": "Show rejected. The station can see the reason.",
+    "reasonTitle": "Reason (visible to the station)",
+    "reasonPlaceholder": "Tell the station what to fix…",
+    "confirmReject": "Confirm rejection",
+    "quickReasons": [
+      "Poor sound quality.",
+      "Incomplete or cut file.",
+      "Show linked to the wrong programme.",
+      "Wrong broadcast date."
+    ]
+  },
+  "stations": {
+    "title": "Partner stations",
+    "add": "Add a station",
+    "empty": "No partner station yet.",
+    "columns": [
+      "Station",
+      "Status",
+      "Partnership",
+      "Account",
+      "Commitment this month",
+      ""
+    ],
+    "since": "since {{day}}",
+    "fromTo": "from {{from}} to {{to}}",
+    "noAccount": "No account yet",
+    "accountActive": "Account active",
+    "accountBlocked": "Account blocked",
+    "accountPending": "Temporary password not changed yet",
+    "createAccount": "Create account",
+    "end": "End partnership",
+    "reactivate": "Reactivate",
+    "engagement": "{{published}} / {{target}} programmes · {{met}}/{{elapsed}} days met",
+    "confirmEnd": "End the partnership with {{name}}? The station disappears from the app at once, its account is blocked and all its shows are deleted. This cannot be undone.",
+    "ended": "Partnership ended: {{deleted}} show(s) deleted, account blocked.",
+    "endedWithErrors": "{{failures}} file(s) could not be deleted. Run « End partnership » again to retry.",
+    "confirmReactivate": "Reactivate {{name}}? The station and its account come back. Old shows do not.",
+    "reactivated": "Station reactivated."
+  },
+  "newStation": {
+    "title": "New partner station",
+    "name": "Station name",
+    "logoUrl": "Logo address (optional)",
+    "start": "Partnership start",
+    "help": "Once added, create the station's account with « Create account ».",
+    "submit": "Add station",
+    "done": "Station added."
+  },
+  "newAccount": {
+    "title": "Account for {{name}}",
+    "email": "Station e-mail",
+    "phone": "Station phone",
+    "help": "One account per station. The station changes the temporary password at its first sign-in on the admin site.",
+    "submit": "Create account",
+    "done": "Station account created."
+  },
+  "password": {
+    "title": "Account created. Send these details to the station privately.",
+    "email": "Login:",
+    "temporary": "Temporary password:",
+    "once": "This password will not be shown again. The station changes it at first sign-in.",
+    "copy": "Copy message",
+    "copied": "Message copied.",
+    "copyFailed": "Copy failed: write the details down.",
+    "close": "Close",
+    "message": "Your AsraPa Radio Replay space: https://asrap-admin.vercel.app\nLogin: {{email}}\nTemporary password: {{password}}\nYou will change it at first sign-in."
+  },
+  "compliance": {
+    "title": "« 3 programmes a day » commitment — {{month}}",
+    "help": "Different programmes published per broadcast day. A rerun counts once.",
+    "met": "{{met}} / {{elapsed}} days met",
+    "dayTitle": "{{day}}: {{count}} programme(s) published",
+    "future": "{{day}}: upcoming",
+    "legend": {
+      "three": "3 programmes or more",
+      "two": "2",
+      "one": "1",
+      "none": "none",
+      "future": "upcoming"
+    },
+    "empty": "No station for this month."
+  },
+  "storage": {
+    "title": "Storage freed — {{month}}",
+    "expired": "Deleted after 6 months",
+    "partnership_ended": "Partnership ended",
+    "rejected": "Rejected files",
+    "line": "{{episodes}} show(s) · {{size}}"
+  },
+  "purge": {
+    "title": "Automatic deletion",
+    "text": "Every night at 3 am (N'Djamena time) the server deletes the files of shows aired 6 months ago, and rejected files older than 7 days. The details are kept for reports."
+  },
+  "listens": {
+    "title": "Listens",
+    "text": "Listens per station and programme will come with the Replay tab of the listening app."
+  },
+  "errors": {
+    "apiUnavailable": "Radio Replay is not open on the server.",
+    "actionFailed": "The action failed."
+  },
+  "radio": {
+    "eyebrow": "PARTNER STATION SPACE",
+    "tabs": {
+      "tableau": "Dashboard",
+      "envoyer": "Send a show"
+    },
+    "logout": "Sign out",
+    "inactive": "Your station's partnership is not active. Please contact the AsraPa team.",
+    "kpi": {
+      "pending": "PENDING",
+      "pendingCaption": "Being checked by AsraPa",
+      "programs": "PROGRAMMES",
+      "programsCaption": "Published / commitment (3 a day)",
+      "days": "DAYS MET",
+      "daysCaption": "Days the commitment was met",
+      "rejected": "REJECTED",
+      "rejectedCaption": "Shows to fix"
+    },
+    "activity": "This month's activity",
+    "daily": "Day-by-day commitment",
+    "columns": [
+      "Show",
+      "Aired on",
+      "Sent on",
+      "Status",
+      "Deleted on",
+      "Note"
+    ],
+    "empty": "No show aired this month.",
+    "remark": {
+      "pending": "Being checked by AsraPa",
+      "published": "Live in the app",
+      "reason": "Reason:"
+    },
+    "form": {
+      "title": "Send a show",
+      "intro": "The show appears in the app once the AsraPa team approves it.",
+      "program": "Programme",
+      "choose": "Choose a programme",
+      "newProgram": "Create a new programme…",
+      "newName": "New programme name",
+      "newDescription": "Programme description (optional)",
+      "usualDays": "Usual broadcast days (indicative)",
+      "days": [
+        "M",
+        "T",
+        "W",
+        "T",
+        "F",
+        "S",
+        "S"
+      ],
+      "newHelp": "The programme is created at once, without review. Only the show is moderated.",
+      "date": "On-air date",
+      "dateHelp": "The real on-air date (up to 30 days back). The show is deleted 6 months after this date.",
+      "titleField": "Show title",
+      "titlePlaceholder": "e.g. 3 October edition",
+      "description": "Description (optional)",
+      "descriptionPlaceholder": "Guests, topics…",
+      "file": "Audio file",
+      "fileChoose": "Choose an audio file",
+      "fileHelp": "MP3, M4A or AAC — 300 MB max",
+      "fileType": "Accepted formats: MP3, M4A or AAC.",
+      "fileSize": "File too large (300 MB max).",
+      "fileUnreadable": "Could not read this audio file's length.",
+      "sending": "Uploading file: {{percent}} %",
+      "submit": "Send for review",
+      "done": "Show sent. It will appear after AsraPa approves it."
+    }
+  }
+}
