@@ -1,0 +1,214 @@
+{
+  "eyebrow": "REPLAY RADIO",
+  "tabsLabel": "Sections du Replay Radio",
+  "tabs": {
+    "moderation": "Modération",
+    "pilotage": "Pilotage"
+  },
+  "titles": {
+    "moderation": "File de modération",
+    "pilotage": "Pilotage AsraPa"
+  },
+  "asides": {
+    "moderation": "Toutes radios confondues, plus ancien envoi en premier. Rien n’est publié sans validation.",
+    "pilotage": "Radios partenaires, comptes, engagement et stockage."
+  },
+  "unavailable": "Le Replay Radio n’est pas encore ouvert sur le serveur.",
+  "cancel": "Annuler",
+  "month": {
+    "previous": "Mois précédent",
+    "next": "Mois suivant"
+  },
+  "status": {
+    "pending": "En attente",
+    "published": "Publié",
+    "rejected": "Refusé",
+    "deleted": "Supprimé",
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "deleteReason": {
+    "expired": "Supprimé 6 mois après la diffusion",
+    "partnership_ended": "Supprimé à la fin du partenariat",
+    "rejected": "Fichier refusé supprimé"
+  },
+  "moderation": {
+    "count": "{{count}} en attente",
+    "empty": "Aucune émission en attente. Tout est à jour.",
+    "broadcast": "Diffusée le {{day}}",
+    "uploaded": "Envoyée le {{date}}",
+    "approve": "Valider",
+    "reject": "Refuser",
+    "approved": "Émission publiée dans l’application.",
+    "rejected": "Émission refusée. Le motif est visible par la radio.",
+    "reasonTitle": "Motif du refus (visible par la radio)",
+    "reasonPlaceholder": "Expliquez à la radio ce qu’il faut corriger…",
+    "confirmReject": "Confirmer le refus",
+    "quickReasons": [
+      "Qualité sonore insuffisante.",
+      "Fichier incomplet ou coupé.",
+      "Émission rattachée au mauvais programme.",
+      "Date de diffusion incorrecte."
+    ]
+  },
+  "stations": {
+    "title": "Radios partenaires",
+    "add": "Ajouter une radio",
+    "empty": "Aucune radio partenaire pour l’instant.",
+    "columns": [
+      "Radio",
+      "Statut",
+      "Partenariat",
+      "Compte",
+      "Engagement du mois",
+      ""
+    ],
+    "since": "depuis le {{day}}",
+    "fromTo": "du {{from}} au {{to}}",
+    "noAccount": "Pas encore de compte",
+    "accountActive": "Compte actif",
+    "accountBlocked": "Compte bloqué",
+    "accountPending": "Mot de passe provisoire pas encore changé",
+    "createAccount": "Créer le compte",
+    "end": "Fin de partenariat",
+    "reactivate": "Réactiver",
+    "engagement": "{{published}} / {{target}} programmes · {{met}}/{{elapsed}} jours tenus",
+    "confirmEnd": "Fin de partenariat avec {{name}} ? La radio disparaît tout de suite de l’application, son compte est bloqué et toutes ses émissions sont supprimées. Cette action ne peut pas être annulée.",
+    "ended": "Partenariat terminé : {{deleted}} émission(s) supprimée(s), compte bloqué.",
+    "endedWithErrors": "{{failures}} fichier(s) n’ont pas pu être supprimés. Relancez « Fin de partenariat » pour réessayer.",
+    "confirmReactivate": "Réactiver {{name}} ? La radio et son compte reviennent. Les anciennes émissions ne reviennent pas.",
+    "reactivated": "Radio réactivée."
+  },
+  "newStation": {
+    "title": "Nouvelle radio partenaire",
+    "name": "Nom de la radio",
+    "logoUrl": "Adresse du logo (facultatif)",
+    "start": "Début du partenariat",
+    "help": "Après l’ajout, créez le compte de la radio avec le bouton « Créer le compte ».",
+    "submit": "Ajouter la radio",
+    "done": "Radio ajoutée."
+  },
+  "newAccount": {
+    "title": "Compte de {{name}}",
+    "email": "E-mail de la radio",
+    "phone": "Téléphone de la radio",
+    "help": "Un seul compte par radio. La radio changera le mot de passe provisoire à sa première connexion sur l’administration.",
+    "submit": "Créer le compte",
+    "done": "Compte de la radio créé."
+  },
+  "password": {
+    "title": "Compte créé. Transmettez ces accès à la radio (en privé, jamais dans un groupe).",
+    "email": "Identifiant :",
+    "temporary": "Mot de passe provisoire :",
+    "once": "Ce mot de passe ne sera plus affiché. La radio le changera à sa première connexion.",
+    "copy": "Copier le message",
+    "copied": "Message copié.",
+    "copyFailed": "Copie impossible : notez les accès à la main.",
+    "close": "Fermer",
+    "message": "Votre espace Replay Radio AsraPa : https://asrap-admin.vercel.app\nIdentifiant : {{email}}\nMot de passe provisoire : {{password}}\nVous devrez le changer à la première connexion."
+  },
+  "compliance": {
+    "title": "Engagement « 3 programmes par jour » — {{month}}",
+    "help": "Programmes différents publiés par jour de diffusion. Une rediffusion ne compte pas deux fois.",
+    "met": "{{met}} / {{elapsed}} jours tenus",
+    "dayTitle": "{{day}} : {{count}} programme(s) publié(s)",
+    "future": "{{day}} : à venir",
+    "legend": {
+      "three": "3 programmes ou plus",
+      "two": "2",
+      "one": "1",
+      "none": "aucun",
+      "future": "à venir"
+    },
+    "empty": "Aucune radio pour ce mois."
+  },
+  "storage": {
+    "title": "Stockage libéré — {{month}}",
+    "expired": "Suppression à 6 mois",
+    "partnership_ended": "Fin de partenariat",
+    "rejected": "Fichiers refusés",
+    "line": "{{episodes}} émission(s) · {{size}}"
+  },
+  "purge": {
+    "title": "Suppression automatique",
+    "text": "Chaque nuit à 3 h (heure de N’Djamena), le serveur supprime les fichiers des émissions diffusées il y a 6 mois, et ceux refusés depuis plus de 7 jours. Les informations restent pour les rapports."
+  },
+  "listens": {
+    "title": "Écoutes",
+    "text": "Le nombre d’écoutes par radio et par programme sera ajouté avec l’onglet Replay de l’application d’écoute."
+  },
+  "errors": {
+    "apiUnavailable": "Le Replay Radio n’est pas ouvert sur le serveur.",
+    "actionFailed": "L’action a échoué."
+  },
+  "radio": {
+    "eyebrow": "ESPACE RADIO PARTENAIRE",
+    "tabs": {
+      "tableau": "Tableau de bord",
+      "envoyer": "Envoyer une émission"
+    },
+    "logout": "Se déconnecter",
+    "inactive": "Le partenariat de votre radio n’est pas actif. Contactez l’équipe AsraPa.",
+    "kpi": {
+      "pending": "EN ATTENTE",
+      "pendingCaption": "En cours de vérification par AsraPa",
+      "programs": "PROGRAMMES",
+      "programsCaption": "Publiés / engagement (3 par jour)",
+      "days": "JOURS TENUS",
+      "daysCaption": "Jours où l’engagement est tenu",
+      "rejected": "REFUSÉES",
+      "rejectedCaption": "Émissions à corriger"
+    },
+    "activity": "Activité du mois",
+    "daily": "Engagement jour par jour",
+    "columns": [
+      "Émission",
+      "Diffusée le",
+      "Envoyée le",
+      "Statut",
+      "Supprimée le",
+      "Remarque"
+    ],
+    "empty": "Aucune émission diffusée ce mois-ci.",
+    "remark": {
+      "pending": "En cours de vérification par AsraPa",
+      "published": "En ligne dans l’application",
+      "reason": "Motif :"
+    },
+    "form": {
+      "title": "Envoyer une émission",
+      "intro": "L’émission sera visible dans l’application après validation par l’équipe AsraPa.",
+      "program": "Programme",
+      "choose": "Choisir un programme",
+      "newProgram": "Créer un nouveau programme…",
+      "newName": "Nom du nouveau programme",
+      "newDescription": "Description du programme (facultatif)",
+      "usualDays": "Jours de diffusion habituels (indicatif)",
+      "days": [
+        "L",
+        "M",
+        "M",
+        "J",
+        "V",
+        "S",
+        "D"
+      ],
+      "newHelp": "Le programme est créé tout de suite, sans validation. Seule l’émission passe en modération.",
+      "date": "Date de diffusion à l’antenne",
+      "dateHelp": "La date réelle de passage à l’antenne (jusqu’à 30 jours en arrière). L’émission sera supprimée 6 mois après cette date.",
+      "titleField": "Titre de l’émission",
+      "titlePlaceholder": "Ex. Édition du 3 octobre",
+      "description": "Description (facultatif)",
+      "descriptionPlaceholder": "Invités, sujets abordés…",
+      "file": "Fichier audio",
+      "fileChoose": "Choisir un fichier audio",
+      "fileHelp": "MP3, M4A ou AAC — 300 Mo au plus",
+      "fileType": "Format accepté : MP3, M4A ou AAC.",
+      "fileSize": "Fichier trop gros (300 Mo au plus).",
+      "fileUnreadable": "Impossible de lire la durée de ce fichier audio.",
+      "sending": "Envoi du fichier : {{percent}} %",
+      "submit": "Envoyer pour validation",
+      "done": "Émission envoyée. Elle sera visible après validation par AsraPa."
+    }
+  }
+}
