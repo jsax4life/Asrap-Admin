@@ -31,6 +31,7 @@ import Awards from "./pages/community/Awards";
 import Prepaid from "./pages/prepaid/Prepaid";
 import Shop from "./pages/shop/Shop";
 import Resellers from "./pages/resellers/Resellers";
+import Revenue from "./pages/revenue/Revenue";
 import ArtistManagement from "./pages/artists/ArtistManagement";
 import ArtistDetail from "./pages/artists/ArtistDetail";
 import AlbumDetail from "./pages/artists/AlbumDetail";
@@ -222,6 +223,14 @@ const AppRoutes = () => {
           <ProtectedRoute requiredRoles={PREPAID_ROLES}>
             <CustomLayout>
               <Prepaid />
+            </CustomLayout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/revenue" element={
+          <ProtectedRoute requiredRoles={STUDIO_IA_ROLES}>
+            <CustomLayout>
+              <Revenue />
             </CustomLayout>
           </ProtectedRoute>
         } />
