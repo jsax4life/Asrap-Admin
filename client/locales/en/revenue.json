@@ -1,0 +1,110 @@
+{
+  "eyebrow": "ARTISTS' SHARE",
+  "title": "Revenue sharing",
+  "aside": "Calculation only: nothing is paid from this page.",
+  "unavailable": "The server does not have this calculation yet. This page will work once it is live.",
+  "loading": "Calculating…",
+  "plans": { "student": "Youth (under 26)", "premium": "Premium", "family": "Family" },
+  "month": {
+    "label": "Month",
+    "preview": "Preview, with the current rules",
+    "closed": "Closed month: figures are frozen",
+    "payoutMonth": "Payout month"
+  },
+  "kpi": {
+    "subscribers": "PAYING SUBSCRIBERS",
+    "subscribersCaption": "Accounts with a paid subscription this month",
+    "pool": "ARTISTS' MONEY",
+    "poolCaption": "Artists' share of net subscription revenue",
+    "valid": "VALID PLAYS",
+    "validCaption": "30 s verified, subscriber account, within caps",
+    "streamValue": "VALUE OF ONE PLAY",
+    "streamValueCaption": "Artists' money ÷ valid plays"
+  },
+  "listens": {
+    "title": "Plays this month",
+    "total": "Recorded plays",
+    "valid": "Valid (paid)",
+    "notVerified": "Less than 30 verified seconds",
+    "free": "Free accounts (counted in statistics, 0 FCFA)",
+    "overCap": "Over the caps"
+  },
+  "money": {
+    "title": "Money this month",
+    "subscriptionPool": "Artists' share of subscriptions",
+    "carriedPoolIn": "Carried over from last month",
+    "distributed": "Paid out to artists (plays)",
+    "rounding": "Rounding remainder (kept by AsraPa)",
+    "carriedPoolOut": "Carried over to next month",
+    "retained": "Kept by AsraPa (no plays)",
+    "packs": "Packs ({{count}} sales): artists' share",
+    "toPay": "Total to pay this month"
+  },
+  "artists": {
+    "title": "Statement per artist",
+    "artist": "Artist",
+    "streams": "Valid plays",
+    "earnedStreams": "Earned from plays",
+    "packTracks": "Tracks in packs",
+    "earnedPacks": "Earned from packs",
+    "carriedIn": "Carried in",
+    "due": "Total due",
+    "toPay": "To pay",
+    "carriedOut": "Carried over",
+    "empty": "No artist to pay for this month.",
+    "note": "Paid every three months once the total due reaches the threshold. Otherwise the amount is carried over."
+  },
+  "close": {
+    "button": "Close {{month}}",
+    "confirm": "Close {{month}}? The figures will be frozen and cannot be changed. Nothing is paid.",
+    "done": "Month closed",
+    "blocked": "This month cannot be closed yet:",
+    "saveRulesFirst": "Save the rules below first."
+  },
+  "periods": {
+    "title": "Closed months",
+    "month": "Month",
+    "pool": "Artists' money",
+    "valid": "Valid plays",
+    "streamValue": "Value of one play",
+    "toPay": "To pay",
+    "empty": "No closed month yet."
+  },
+  "rules": {
+    "title": "Sharing rules",
+    "intro": "Taken from the « stream counting and revenue sharing » spreadsheet. An empty field means: not decided yet.",
+    "savedState": "Rules saved",
+    "defaultState": "Spreadsheet values, not saved yet",
+    "notDecided": "Not decided yet",
+    "artistShare": "Artists' share (plays)",
+    "vatRate": "VAT",
+    "packArtistShare": "Artists' share (packs)",
+    "payoutThreshold": "Minimum payout",
+    "payoutEveryMonths": "Pay every",
+    "months": "months",
+    "gatewayFee": "Payment fees deducted (Q4)",
+    "capPerUserSongDay": "Cap per track, per account, per day (Q3)",
+    "capPerUserDay": "Cap per account per day (Q3)",
+    "plansTitle": "Plans",
+    "plan": "Plan",
+    "price": "Price per month (FCFA)",
+    "vat": "VAT",
+    "commission": "Distributor commission (FCFA)",
+    "yes": "Yes",
+    "no": "No",
+    "decisionsTitle": "Open questions",
+    "poolMode": { "label": "Q1: sharing", "global": "Global pool (all subscribers together)", "per_user": "Per listener (each subscriber pays for what they hear)" },
+    "vatOrder": { "label": "Q5: order (Youth plan)", "vat_then_commission": "VAT first, then commission", "commission_then_vat": "Commission first, then VAT" },
+    "proration": { "label": "Q11: subscription started mid-month", "days": "Pro rata of days", "full_month": "Whole month" },
+    "emptyPool": { "label": "Q12: money of a month with no plays", "carry": "Carried over to next month", "asrapa": "Kept by AsraPa" },
+    "save": "Save the rules",
+    "saved": "Rules saved",
+    "invalidNumber": "A number is not valid.",
+    "superAdminOnly": "Only a super administrator can change these rules."
+  },
+  "errors": {
+    "loadFailed": "Could not load the data.",
+    "actionFailed": "The action failed.",
+    "apiUnavailable": "The server does not have this calculation yet."
+  }
+}

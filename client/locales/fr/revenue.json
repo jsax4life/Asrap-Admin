@@ -1,0 +1,110 @@
+{
+  "eyebrow": "PART DES ARTISTES",
+  "title": "Répartition des revenus",
+  "aside": "Calcul seulement : rien n'est versé depuis cette page.",
+  "unavailable": "Le serveur n'a pas encore ce calcul. La page s'affichera dès sa mise en ligne.",
+  "loading": "Calcul en cours…",
+  "plans": { "student": "Jeunes (moins de 26 ans)", "premium": "Premium", "family": "Famille" },
+  "month": {
+    "label": "Mois",
+    "preview": "Aperçu, avec les règles actuelles",
+    "closed": "Mois clôturé : chiffres figés",
+    "payoutMonth": "Mois de versement"
+  },
+  "kpi": {
+    "subscribers": "ABONNÉS PAYANTS",
+    "subscribersCaption": "Comptes avec un abonnement payé ce mois-ci",
+    "pool": "ARGENT DES ARTISTES",
+    "poolCaption": "Part des artistes sur le net des abonnements",
+    "valid": "ÉCOUTES VALIDES",
+    "validCaption": "30 s vérifiées, compte abonné, dans les plafonds",
+    "streamValue": "VALEUR D'UNE ÉCOUTE",
+    "streamValueCaption": "Argent des artistes ÷ écoutes valides"
+  },
+  "listens": {
+    "title": "Écoutes du mois",
+    "total": "Écoutes enregistrées",
+    "valid": "Valides (rémunérées)",
+    "notVerified": "Moins de 30 secondes vérifiées",
+    "free": "Comptes gratuits (comptées pour les statistiques, 0 FCFA)",
+    "overCap": "Au-delà des plafonds"
+  },
+  "money": {
+    "title": "Argent du mois",
+    "subscriptionPool": "Part des artistes sur les abonnements",
+    "carriedPoolIn": "Report du mois précédent",
+    "distributed": "Distribué aux artistes (écoutes)",
+    "rounding": "Reste des arrondis (gardé par AsraPa)",
+    "carriedPoolOut": "Reporté au mois suivant",
+    "retained": "Gardé par AsraPa (aucune écoute)",
+    "packs": "Packs ({{count}} ventes) : part des artistes",
+    "toPay": "Total à verser ce mois-ci"
+  },
+  "artists": {
+    "title": "Relevé par artiste",
+    "artist": "Artiste",
+    "streams": "Écoutes valides",
+    "earnedStreams": "Gains écoutes",
+    "packTracks": "Titres en packs",
+    "earnedPacks": "Gains packs",
+    "carriedIn": "Report reçu",
+    "due": "Total dû",
+    "toPay": "À verser",
+    "carriedOut": "Reporté",
+    "empty": "Aucun artiste à rémunérer pour ce mois.",
+    "note": "Versement tous les trois mois, dès que le total dû atteint le seuil. Sinon le montant est reporté."
+  },
+  "close": {
+    "button": "Clôturer {{month}}",
+    "confirm": "Clôturer {{month}} ? Les chiffres seront figés et ne pourront plus être modifiés. Rien n'est versé.",
+    "done": "Mois clôturé",
+    "blocked": "Ce mois ne peut pas encore être clôturé :",
+    "saveRulesFirst": "Enregistrez d'abord les règles ci-dessous."
+  },
+  "periods": {
+    "title": "Mois clôturés",
+    "month": "Mois",
+    "pool": "Argent des artistes",
+    "valid": "Écoutes valides",
+    "streamValue": "Valeur d'une écoute",
+    "toPay": "À verser",
+    "empty": "Aucun mois clôturé pour l'instant."
+  },
+  "rules": {
+    "title": "Règles de répartition",
+    "intro": "Reprises du tableau « Comptage des streams et répartition des revenus ». Un champ vide veut dire : pas encore décidé.",
+    "savedState": "Règles enregistrées",
+    "defaultState": "Valeurs du tableau, pas encore enregistrées",
+    "notDecided": "Pas encore décidé",
+    "artistShare": "Part des artistes (écoutes)",
+    "vatRate": "TVA",
+    "packArtistShare": "Part des artistes (packs)",
+    "payoutThreshold": "Seuil minimum de versement",
+    "payoutEveryMonths": "Versement tous les",
+    "months": "mois",
+    "gatewayFee": "Frais de paiement déduits (Q4)",
+    "capPerUserSongDay": "Plafond par titre, par compte et par jour (Q3)",
+    "capPerUserDay": "Plafond par compte et par jour (Q3)",
+    "plansTitle": "Offres",
+    "plan": "Offre",
+    "price": "Prix par mois (FCFA)",
+    "vat": "TVA",
+    "commission": "Commission distributeur (FCFA)",
+    "yes": "Oui",
+    "no": "Non",
+    "decisionsTitle": "Questions ouvertes",
+    "poolMode": { "label": "Q1 : répartition", "global": "Pool global (tous les abonnés ensemble)", "per_user": "Par auditeur (chaque abonné paie ce qu'il écoute)" },
+    "vatOrder": { "label": "Q5 : ordre de calcul (offre Jeunes)", "vat_then_commission": "TVA d'abord, puis commission", "commission_then_vat": "Commission d'abord, puis TVA" },
+    "proration": { "label": "Q11 : abonnement commencé en cours de mois", "days": "Au prorata des jours", "full_month": "Mois entier" },
+    "emptyPool": { "label": "Q12 : argent d'un mois sans écoute", "carry": "Reporté au mois suivant", "asrapa": "Gardé par AsraPa" },
+    "save": "Enregistrer les règles",
+    "saved": "Règles enregistrées",
+    "invalidNumber": "Un nombre n'est pas valide.",
+    "superAdminOnly": "Seul un super administrateur peut modifier ces règles."
+  },
+  "errors": {
+    "loadFailed": "Impossible de charger les données.",
+    "actionFailed": "L'action a échoué.",
+    "apiUnavailable": "Le serveur n'a pas encore ce calcul."
+  }
+}
