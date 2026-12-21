@@ -31,7 +31,8 @@
     "awards": "AsraPa Legend",
     "prepaid": "AsraPa prépayée",
     "shop": "Shop",
-    "resellers": "Resellers"
+    "resellers": "Resellers",
+    "revenue": "Revenue sharing"
   },
   "roles": {
     "super_admin": "Super Admin",

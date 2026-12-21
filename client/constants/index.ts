@@ -29,6 +29,7 @@ import {
   Wallet,
   ShoppingBag,
   Store,
+  PieChart,
 } from "lucide-react";
 
 export const APP_NAME = "Asrapa";
@@ -183,6 +184,14 @@ export const MENU_ITEMS: MenuItem[] = [
     section: "new",
   },
   {
+    id: "revenue",
+    label: "Répartition des revenus",
+    icon: "PieChart",
+    path: "/revenue",
+    roles: ["super_admin", "admin"],
+    section: "new",
+  },
+  {
     id: "resellers",
     label: "Revendeurs",
     icon: "Store",
@@ -324,6 +333,7 @@ export const ICON_MAP = {
   Wallet,
   ShoppingBag,
   Store,
+  PieChart,
 };
 
 // Table pagination
@@ -471,6 +481,13 @@ export const API_ENDPOINTS = {
     BATCHES: "/admin/card/batches",
     BATCH_ACTION: "/admin/card/batches/:id/:action",
     SETTINGS: "/admin/card/settings",
+  },
+  REVENUE: {
+    RULES: "/admin/revenue/rules",
+    PREVIEW: "/admin/revenue/preview",
+    PERIODS: "/admin/revenue/periods",
+    PERIOD: "/admin/revenue/periods/:month",
+    CLOSE: "/admin/revenue/periods/:month/close",
   },
   SHOP: {
     OVERVIEW: "/admin/shop/overview",
