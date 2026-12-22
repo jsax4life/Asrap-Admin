@@ -84,9 +84,7 @@ export default function SendEpisodeTab() {
     e.preventDefault();
     if (missing.length || busy || !file) return;
     const ok = await run(async () => {
-      const { audioKey, uploadUrl } = await replayService.prepareUpload(file.type, file.file.size);
-      setPercent(0);
-      await replayService.uploadFile(uploadUrl, file.file, file.type, setPercent);
+      const audioKey = await replayService.uploadAudio(file.file, file.type, setPercent);
       const body: NewEpisode = {
         title: form.title.trim(),
         description: form.description.trim(),
