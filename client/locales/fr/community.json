@@ -119,7 +119,8 @@
       "empty": "Aucun défi pour l'instant",
       "statuses": {
         "pending": "À valider",
-        "active": "En cours"
+        "active": "En cours",
+        "ended": "Terminé"
       }
     },
     "notConnected": "S'affichera ici dès que le serveur sera connecté",
@@ -207,5 +208,33 @@
       "rejected": "Refusée",
       "published": "Publiée"
     }
+  },
+  "challengeAdmin": {
+    "new": "Créer un défi",
+    "title": "Titre du défi",
+    "instructions": "Consigne (ce que les gens doivent faire)",
+    "searchSong": "Chercher un titre",
+    "song": "Titre AsraPa du défi",
+    "chooseSong": "Choisir un titre…",
+    "excerptStart": "Début de l’extrait (secondes)",
+    "excerptEnd": "Fin de l’extrait (secondes)",
+    "startDay": "Premier jour",
+    "endDay": "Dernier jour",
+    "songLength": "Le titre dure {{seconds}} s.",
+    "excerptInvalid": "Extrait non valide : 60 secondes au plus, à l’intérieur du titre.",
+    "formHelp": "Le défi est créé « À valider » : rien n’est visible dans l’application avant son lancement. Durée : 1 à 31 jours (heure du Tchad).",
+    "create": "Créer le défi",
+    "cancel": "Annuler",
+    "created": "Défi créé. Lancez-le quand vous êtes prêt.",
+    "dates": "Dates",
+    "picks_one": "{{count}} choisi",
+    "picks_other": "{{count}} choisis",
+    "launch": "Lancer",
+    "end": "Terminer",
+    "confirmLaunch": "Lancer le défi « {{title}} » ? Il apparaîtra dans l’application et les abonnés de l’artiste seront prévenus.",
+    "confirmEnd": "Terminer le défi « {{title}} » ? On ne pourra plus y participer.",
+    "launched": "Défi lancé.",
+    "ended": "Défi terminé.",
+    "help": "Pendant le défi, l’artiste du titre choisit ses Shorts préférés depuis l’application : leurs auteurs reçoivent le badge « Choisi par l’artiste »."
   }
 }

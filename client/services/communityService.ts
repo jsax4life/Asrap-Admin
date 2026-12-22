@@ -57,7 +57,25 @@ export interface CommunityChallenge {
   title: string;
   artistName: string;
   participations: number;
-  status: 'pending' | 'active';
+  status: 'pending' | 'active' | 'ended';
+  instructions?: string;
+  song?: { id: string; title: string; artistName?: string | null; duration?: number | null } | null;
+  excerptStart?: number;
+  excerptEnd?: number;
+  startsAt?: string;
+  endsAt?: string;
+  picksCount?: number;
+}
+
+export interface NewChallenge {
+  title: string;
+  instructions: string;
+  songId: string;
+  excerptStart: number;
+  excerptEnd: number;
+  /** Journées du Tchad, AAAA-MM-JJ. */
+  startDay: string;
+  endDay: string;
 }
 
 export interface TopSound {
@@ -184,6 +202,15 @@ class CommunityService {
 
   getChallenges() {
     return load<CommunityChallenge[]>(API_ENDPOINTS.COMMUNITY.CHALLENGES, 'challenges');
+  }
+
+  createChallenge(body: NewChallenge) {
+    return send('post', API_ENDPOINTS.COMMUNITY.CHALLENGES, body);
+  }
+
+  /** pending → active (lancement, prévient les abonnés de l'artiste) ; active → ended. */
+  setChallengeStatus(challengeId: string, status: 'active' | 'ended') {
+    return send('patch', `${API_ENDPOINTS.COMMUNITY.CHALLENGES}/${encodeURIComponent(challengeId)}`, { status });
   }
 
   featureChallenge(challengeId: string) {
