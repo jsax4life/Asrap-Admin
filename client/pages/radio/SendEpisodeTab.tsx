@@ -42,7 +42,7 @@ export default function SendEpisodeTab() {
   const today = chadDay();
   const [programs, setPrograms] = useState<RadioProgram[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [form, setForm] = useState({ programId: '', newName: '', newDescription: '', title: '', description: '', day: '' });
+  const [form, setForm] = useState({ programId: '', newName: '', newDescription: '', title: '', description: '', day: today });
   const [days, setDays] = useState<number[]>([]);
   const [file, setFile] = useState<{ file: File; type: string; seconds: number } | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
@@ -71,15 +71,18 @@ export default function SendEpisodeTab() {
   };
 
   const isNew = form.programId === NEW;
-  const ready =
-    (isNew ? form.newName.trim().length >= 2 : Boolean(form.programId)) &&
-    form.title.trim().length >= 2 &&
-    /^\d{4}-\d{2}-\d{2}$/.test(form.day) &&
-    Boolean(file);
+  // Ce qui manque, dit en clair : un bouton grisé sans explication bloquait les radios.
+  // (Safari affiche la date du jour en gris dans un champ de date vide.)
+  const missing = [
+    !(isNew ? form.newName.trim().length >= 2 : form.programId) && t(isNew ? 'radio.form.newName' : 'radio.form.program'),
+    !/^\d{4}-\d{2}-\d{2}$/.test(form.day) && t('radio.form.date'),
+    form.title.trim().length < 2 && t('radio.form.titleField'),
+    !file && t('radio.form.file'),
+  ].filter(Boolean);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!ready || busy || !file) return;
+    if (missing.length || busy || !file) return;
     const ok = await run(async () => {
       const { audioKey, uploadUrl } = await replayService.prepareUpload(file.type, file.file.size);
       setPercent(0);
@@ -160,7 +163,8 @@ export default function SendEpisodeTab() {
         {fileError && <span role="alert" className="text-[13px] text-[#FF8A80]">{fileError}</span>}
         {percent !== null && <span role="status" className="text-[13px] text-white">{t('radio.form.sending', { percent })}</span>}
 
-        <div><PillButton type="submit" disabled={!ready || busy}>{t('radio.form.submit')}</PillButton></div>
+        {missing.length > 0 && <span className="text-[13px] text-[#F0995A]">{t('radio.form.missing', { fields: missing.join(', ') })}</span>}
+        <div><PillButton type="submit" disabled={missing.length > 0 || busy}>{t('radio.form.submit')}</PillButton></div>
       </form>
     </Card>
   );
