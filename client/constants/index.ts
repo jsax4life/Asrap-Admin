@@ -31,6 +31,7 @@ import {
   Store,
   PieChart,
   Radio,
+  Smartphone,
 } from "lucide-react";
 
 export const APP_NAME = "Asrapa";
@@ -209,6 +210,14 @@ export const MENU_ITEMS: MenuItem[] = [
     roles: ["super_admin"],
     section: "new",
   },
+  {
+    id: "app-update",
+    label: "Annonce de mise à jour",
+    icon: "Smartphone",
+    path: "/app-update",
+    roles: ["super_admin"],
+    section: "new",
+  },
 ];
 
 // Agent App Menu Items
@@ -345,6 +354,7 @@ export const ICON_MAP = {
   Store,
   PieChart,
   Radio,
+  Smartphone,
 };
 
 // Table pagination
@@ -450,6 +460,10 @@ export const API_ENDPOINTS = {
   PROMOTIONS: {
     LIST: "/admin/promotions",
     DETAIL: "/admin/promotions/:promotionId",
+  },
+  APP_UPDATES: {
+    LIST: "/admin/app-updates",
+    STOP: "/admin/app-updates/:noticeId/stop",
   },
   LANDING_STATS: "/settings/landing-stats",
   MODERATION: {

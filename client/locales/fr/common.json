@@ -32,7 +32,8 @@
     "prepaid": "AsraPa prépayée",
     "shop": "Boutique",
     "resellers": "Revendeurs",
-    "revenue": "Répartition des revenus"
+    "revenue": "Répartition des revenus",
+    "app-update": "Annonce de mise à jour"
   },
   "roles": {
     "super_admin": "Super administrateur",
