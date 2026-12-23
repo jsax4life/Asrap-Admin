@@ -90,7 +90,7 @@ export default function CardsTab() {
             ))}
           </div>
           <form onSubmit={(e) => { e.preventDefault(); loadList(); }}>
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('cards.search')} className={`${inputClass} w-[240px]`} />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('cards.search')} className={`${inputClass} w-[300px]`} />
           </form>
         </div>
         <div className="overflow-x-auto">

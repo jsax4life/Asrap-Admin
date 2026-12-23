@@ -4,8 +4,7 @@ import { API_ENDPOINTS } from '@/constants';
 import { CommunityApiUnavailableError } from './communityService';
 
 // AsraPa prépayée (carte virtuelle prépayée, portefeuille fermé).
-// The /admin/card/* routes are written but not yet deployed on the server: a 404 means "not connected".
-// Contract: « AsraPa carte virtuelle prépayée/backend/routes/cardAdminRoutes.js ».
+// /admin/card/* answers 404 while the module is off on the server: shown as "not connected".
 
 export type RequestStatus = 'submitted' | 'under_review' | 'approved' | 'rejected' | 'cancelled';
 export type OwnerType = 'User' | 'Artist';
@@ -142,10 +141,6 @@ export interface PrepaidSettings {
   pinRequired: boolean;
   giftAmounts: number[];
   giftValidityMonths: number | null;
-  tipMin: number | null;
-  tipMax: number | null;
-  artistPlanPrices: { single: number | null; ep_album: number | null; annual: number | null };
-  promotionPrice: number | null;
 }
 
 export interface PrepaidAlert {

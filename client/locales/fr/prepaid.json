@@ -240,7 +240,7 @@
     "empty": "Aucune opération",
     "topupsTitle": "Recharges",
     "paymentsTitle": "Paiements",
-    "reverse": "Écriture inverse",
+    "reverse": "Annuler",
     "credit": "Créditer",
     "refund": "Rembourser",
     "correctionTitle": "Corriger l'opération",
@@ -282,21 +282,13 @@
       "pinMaxAttempts": "Essais de code PIN avant blocage",
       "pinRequired": "Code PIN obligatoire pour payer"
     },
-    "giftsTitle": "Cartes cadeaux et pourboires",
+    "giftsTitle": "Cartes cadeaux",
     "giftFields": {
       "giftAmounts": "Montants des cartes cadeaux (FCFA, séparés par des virgules)",
-      "giftValidityMonths": "Validité des codes cadeaux (mois)",
-      "tipMin": "Pourboire minimum (FCFA)",
-      "tipMax": "Pourboire maximum (FCFA)"
+      "giftValidityMonths": "Validité des codes cadeaux (mois)"
     },
-    "pricesTitle": "Prix en FCFA des produits artistes",
-    "priceFields": {
-      "single": "Forfait Titre",
-      "ep_album": "Forfait EP ou album",
-      "annual": "Forfait annuel",
-      "promotionPrice": "Promotion d'un titre"
-    },
-    "pricesNote": "Abonnements Premium et Famille : tarifs du serveur, non modifiables ici.",
+    "pricesTitle": "Prix des abonnements et des forfaits",
+    "pricesNote": "Abonnements des auditeurs et forfaits des artistes : ce sont les prix officiels du site. La carte les reprend seule, il n'y a rien à saisir ici.",
     "note": "Ces valeurs sont arrêtées avec le juriste avant le lancement. Tant qu'elles sont vides, aucune recharge n'est acceptée. Chaque changement est enregistré au journal.",
     "save": "Enregistrer les règles",
     "saved": "Règles enregistrées",
