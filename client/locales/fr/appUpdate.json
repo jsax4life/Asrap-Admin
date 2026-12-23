@@ -1,0 +1,49 @@
+{
+  "title": "Annonce de mise à jour",
+  "intro": "Prévenez les auditeurs qu'une nouvelle version de l'application est disponible, même quand AsraPa est fermée.",
+  "defaultAdminName": "Administrateur",
+  "loading": "Chargement…",
+  "retry": "Réessayer",
+  "loadFailed": "La page ne se charge pas. Vérifiez votre connexion, puis réessayez.",
+  "notReady": "L'annonce de mise à jour n'est pas encore activée sur le serveur.",
+  "disabled": "Les notifications sont éteintes sur le serveur. Aucune annonce ne peut partir.",
+  "phones": "Téléphones qui peuvent recevoir l'annonce",
+  "phonesHint": "Ce sont les téléphones Android dont le propriétaire a accepté les notifications.",
+  "form": {
+    "heading": "Nouvelle annonce",
+    "version": "Numéro de la version",
+    "versionHint": "Par exemple 1.0.5, comme sur Google Play.",
+    "message": "Message (facultatif)",
+    "messageDefault": "La version {{version}} d'AsraPa est disponible. Ouvrez Google Play pour faire la mise à jour.",
+    "preview": "Ce que les auditeurs verront",
+    "reminder": "Envoyez l'annonce seulement quand la version est visible sur Google Play.",
+    "quiet": "Il est entre 21 h et 8 h au Tchad : l'annonce partira à 8 h.",
+    "send": "Envoyer l'annonce",
+    "sending": "Envoi…"
+  },
+  "confirm": {
+    "title": "Envoyer l'annonce de la version {{version}} ?",
+    "body": "Elle partira vers {{count}} téléphone(s). Une notification reçue ne peut pas être reprise, et chaque version ne s'annonce qu'une fois.",
+    "cancel": "Annuler",
+    "confirm": "Envoyer"
+  },
+  "history": {
+    "heading": "Annonces envoyées",
+    "empty": "Aucune annonce pour le moment.",
+    "version": "Version {{version}}",
+    "sent": "Envoyées : {{count}}",
+    "failed": "Non envoyées : {{count}}",
+    "stop": "Arrêter l'envoi"
+  },
+  "status": {
+    "pending": "En cours",
+    "done": "Terminée",
+    "stopped": "Arrêtée"
+  },
+  "done": {
+    "created": "Annonce enregistrée. L'envoi commence dans les deux minutes.",
+    "createdQuiet": "Annonce enregistrée. Elle partira à 8 h.",
+    "stopped": "Envoi arrêté"
+  },
+  "saveFailed": "L'action n'a pas marché. Réessayez."
+}

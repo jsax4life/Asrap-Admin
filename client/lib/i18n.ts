@@ -23,6 +23,7 @@ import frShop from '@/locales/fr/shop.json';
 import frResellers from '@/locales/fr/resellers.json';
 import frRevenue from '@/locales/fr/revenue.json';
 import frReplay from '@/locales/fr/replay.json';
+import frAppUpdate from '@/locales/fr/appUpdate.json';
 
 import enCommon from '@/locales/en/common.json';
 import enAuth from '@/locales/en/auth.json';
@@ -45,6 +46,7 @@ import enShop from '@/locales/en/shop.json';
 import enResellers from '@/locales/en/resellers.json';
 import enRevenue from '@/locales/en/revenue.json';
 import enReplay from '@/locales/en/replay.json';
+import enAppUpdate from '@/locales/en/appUpdate.json';
 
 export const LANGUAGE_STORAGE_KEY = 'asra_admin_language';
 
@@ -57,7 +59,7 @@ i18n
     ns: [
       'common', 'auth', 'settings', 'dashboard', 'analytics', 'genres',
       'payments', 'promotion', 'artists', 'admin', 'agent', 'musicUpload',
-      'playlist', 'support', 'community', 'awards', 'prepaid', 'shop', 'resellers', 'revenue',
+      'playlist', 'support', 'community', 'awards', 'prepaid', 'shop', 'resellers', 'revenue', 'appUpdate',
     ],
     defaultNS: 'common',
     resources: {
@@ -83,6 +85,7 @@ i18n
         resellers: frResellers,
         revenue: frRevenue,
         replay: frReplay,
+        appUpdate: frAppUpdate,
       },
       en: {
         common: enCommon,
@@ -106,6 +109,7 @@ i18n
         resellers: enResellers,
         revenue: enRevenue,
         replay: enReplay,
+        appUpdate: enAppUpdate,
       },
     },
     detection: {
