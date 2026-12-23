@@ -1,0 +1,49 @@
+{
+  "title": "Update announcement",
+  "intro": "Tell listeners that a new version of the app is available, even when AsraPa is closed.",
+  "defaultAdminName": "Administrator",
+  "loading": "Loading…",
+  "retry": "Try again",
+  "loadFailed": "The page could not be loaded. Check your connection, then try again.",
+  "notReady": "Update announcements are not enabled on the server yet.",
+  "disabled": "Notifications are turned off on the server. No announcement can be sent.",
+  "phones": "Phones that can receive the announcement",
+  "phonesHint": "These are the Android phones whose owner accepted notifications.",
+  "form": {
+    "heading": "New announcement",
+    "version": "Version number",
+    "versionHint": "For example 1.0.5, as shown on Google Play.",
+    "message": "Message (optional)",
+    "messageDefault": "La version {{version}} d'AsraPa est disponible. Ouvrez Google Play pour faire la mise à jour.",
+    "preview": "What listeners will see",
+    "reminder": "Send the announcement only once the version is visible on Google Play.",
+    "quiet": "It is between 9 pm and 8 am in Chad: the announcement will leave at 8 am.",
+    "send": "Send the announcement",
+    "sending": "Sending…"
+  },
+  "confirm": {
+    "title": "Send the announcement for version {{version}}?",
+    "body": "It will go to {{count}} phone(s). A received notification cannot be taken back, and each version can be announced only once.",
+    "cancel": "Cancel",
+    "confirm": "Send"
+  },
+  "history": {
+    "heading": "Sent announcements",
+    "empty": "No announcement yet.",
+    "version": "Version {{version}}",
+    "sent": "Sent: {{count}}",
+    "failed": "Not sent: {{count}}",
+    "stop": "Stop sending"
+  },
+  "status": {
+    "pending": "In progress",
+    "done": "Finished",
+    "stopped": "Stopped"
+  },
+  "done": {
+    "created": "Announcement saved. Sending starts within two minutes.",
+    "createdQuiet": "Announcement saved. It will leave at 8 am.",
+    "stopped": "Sending stopped"
+  },
+  "saveFailed": "That did not work. Please try again."
+}

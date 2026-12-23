@@ -46,6 +46,7 @@ import EditUser from "./pages/admin/EditUser";
 import HelpSupport from "./pages/support/HelpSupport";
 import ViewSupportRequest from "./pages/support/ViewSupportRequest";
 import PromotionManagement from "./pages/promotion/PromotionManagement";
+import AppUpdate from "./pages/app-update/AppUpdate";
 import Settings from "./pages/settings/Settings";
 import GenreManagement from "./pages/genres/GenreManagement";
 import AgentDashboard from "./pages/agent/AgentDashboard";
@@ -73,6 +74,7 @@ const STUDIO_IA_ROLES: UserRole[] = ["super_admin", "admin"];
 const PREPAID_ROLES: UserRole[] = ["super_admin", "admin"];
 const SHOP_ROLES: UserRole[] = ["super_admin", "admin"];
 const RESELLER_ROLES: UserRole[] = ["super_admin"];
+const APP_UPDATE_ROLES: UserRole[] = ["super_admin"];
 const REPLAY_ROLES: UserRole[] = ["super_admin", "admin", "moderator"];
 
 // Hooks
@@ -400,6 +402,14 @@ const AppRoutes = () => {
               <ProtectedRoute requiredRoles={ADMIN_ROLES}>
                 <CustomLayout>
                   <PromotionManagement />
+                </CustomLayout>
+              </ProtectedRoute>
+            } />
+
+            <Route path="/app-update" element={
+              <ProtectedRoute requiredRoles={APP_UPDATE_ROLES}>
+                <CustomLayout>
+                  <AppUpdate />
                 </CustomLayout>
               </ProtectedRoute>
             } />
