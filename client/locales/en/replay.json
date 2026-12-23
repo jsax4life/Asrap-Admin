@@ -105,7 +105,7 @@
     "copied": "Message copied.",
     "copyFailed": "Copy failed: write the details down.",
     "close": "Close",
-    "message": "Your AsraPa Radio Replay space: https://asrap-admin.vercel.app\nLogin: {{email}}\nTemporary password: {{password}}\nYou will change it at first sign-in."
+    "message": "Your AsraPa Radio Replay space: https://artists.asrapa.com/radio\nLogin: {{email}}\nTemporary password: {{password}}\nYou will change it at first sign-in."
   },
   "compliance": {
     "title": "« 3 programmes a day » commitment — {{month}}",
@@ -207,6 +207,7 @@
       "fileSize": "File too large (300 MB max).",
       "fileUnreadable": "Could not read this audio file's length.",
       "sending": "Uploading file: {{percent}} %",
+      "missing": "Still missing: {{fields}}",
       "submit": "Send for review",
       "done": "Show sent. It will appear after AsraPa approves it."
     }
