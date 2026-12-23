@@ -33,6 +33,7 @@ import Shop from "./pages/shop/Shop";
 import Resellers from "./pages/resellers/Resellers";
 import Revenue from "./pages/revenue/Revenue";
 import Replay from "./pages/replay/Replay";
+import Podcasts from "./pages/podcasts/Podcasts";
 import RadioSpace from "./pages/radio/RadioSpace";
 import ArtistManagement from "./pages/artists/ArtistManagement";
 import ArtistDetail from "./pages/artists/ArtistDetail";
@@ -76,6 +77,7 @@ const SHOP_ROLES: UserRole[] = ["super_admin", "admin"];
 const RESELLER_ROLES: UserRole[] = ["super_admin"];
 const APP_UPDATE_ROLES: UserRole[] = ["super_admin"];
 const REPLAY_ROLES: UserRole[] = ["super_admin", "admin", "moderator"];
+const PODCAST_ROLES: UserRole[] = ["super_admin", "admin", "moderator"];
 
 // Hooks
 import { useTheme } from "@/hooks/useTheme";
@@ -252,6 +254,22 @@ const AppRoutes = () => {
           <ProtectedRoute requiredRoles={REPLAY_ROLES}>
             <CustomLayout>
               <Replay />
+            </CustomLayout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/podcasts" element={
+          <ProtectedRoute requiredRoles={PODCAST_ROLES}>
+            <CustomLayout>
+              <Podcasts />
+            </CustomLayout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/podcasts/:tab" element={
+          <ProtectedRoute requiredRoles={PODCAST_ROLES}>
+            <CustomLayout>
+              <Podcasts />
             </CustomLayout>
           </ProtectedRoute>
         } />

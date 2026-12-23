@@ -31,6 +31,7 @@ import {
   Store,
   PieChart,
   Radio,
+  Podcast,
   Smartphone,
 } from "lucide-react";
 
@@ -203,6 +204,14 @@ export const MENU_ITEMS: MenuItem[] = [
     section: "new",
   },
   {
+    id: "podcasts",
+    label: "Podcasts et sketchs",
+    icon: "Podcast",
+    path: "/podcasts",
+    roles: ["super_admin", "admin", "moderator"],
+    section: "new",
+  },
+  {
     id: "resellers",
     label: "Revendeurs",
     icon: "Store",
@@ -354,6 +363,7 @@ export const ICON_MAP = {
   Store,
   PieChart,
   Radio,
+  Podcast,
   Smartphone,
 };
 
@@ -506,6 +516,15 @@ export const API_ENDPOINTS = {
     BATCHES: "/admin/card/batches",
     BATCH_ACTION: "/admin/card/batches/:id/:action",
     SETTINGS: "/admin/card/settings",
+  },
+  PODCASTS: {
+    MODERATION: "/admin/podcasts/moderation",
+    APPROVE: "/admin/podcasts/episodes/:id/approve",
+    REJECT: "/admin/podcasts/episodes/:id/reject",
+    REPORTS: "/admin/podcasts/reports",
+    KEEP: "/admin/podcasts/episodes/:id/keep",
+    SHOWS: "/admin/podcasts/shows",
+    SHOW: "/admin/podcasts/shows/:id",
   },
   REPLAY: {
     MODERATION: "/admin/replay/moderation",

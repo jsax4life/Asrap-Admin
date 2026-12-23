@@ -1,0 +1,101 @@
+{
+  "eyebrow": "PODCASTS AND SKETCHES",
+  "tabsLabel": "Podcast sections",
+  "tabs": {
+    "moderation": "To review",
+    "signalements": "Reports",
+    "emissions": "Shows"
+  },
+  "titles": {
+    "moderation": "Episodes to review",
+    "signalements": "Reported episodes",
+    "emissions": "All shows"
+  },
+  "asides": {
+    "moderation": "Oldest first. Nothing is published without your approval.",
+    "signalements": "Reported by listeners. Listen before you decide.",
+    "emissions": "Hide a show or correct its category."
+  },
+  "unavailable": "Podcasts are not open on the server yet.",
+  "cancel": "Cancel",
+  "retry": "Try again",
+  "loadError": "Could not load. Check your connection.",
+  "kind": {
+    "podcast": "Podcast",
+    "sketch": "Sketch"
+  },
+  "by": "by {{name}}",
+  "sent": "Sent on {{date}}",
+  "published": "Published on {{date}}",
+  "plays_one": "{{count}} play",
+  "plays_other": "{{count}} plays",
+  "noAudio": "Audio file unavailable.",
+  "showHidden": "Hidden show: even if approved, the episode will not be visible.",
+  "moderation": {
+    "count": "{{count}} pending",
+    "empty": "No episode waiting. Everything is up to date.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approved": "Episode published. The show’s followers are notified.",
+    "rejected": "Episode rejected. The creator can see the reason."
+  },
+  "reports": {
+    "count_one": "{{count}} reported episode",
+    "count_other": "{{count}} reported episodes",
+    "empty": "No reports to handle.",
+    "number_one": "{{count}} report",
+    "number_other": "{{count}} reports",
+    "last": "Latest on {{date}}",
+    "keep": "Keep the episode",
+    "kept": "Episode kept. Its reports are closed.",
+    "withdraw": "Withdraw",
+    "withdrawn": "Episode removed from the app. The creator can see the reason.",
+    "reasons": {
+      "inappropriate": "Shocking content",
+      "violence": "Violence",
+      "harassment": "Harassment",
+      "copyright": "Copyright",
+      "spam": "Advertising or scam",
+      "other": "Other"
+    }
+  },
+  "reason": {
+    "title": "Reason (visible to the creator)",
+    "placeholder": "Tell the creator what to fix…",
+    "confirmReject": "Confirm rejection",
+    "confirmWithdraw": "Confirm withdrawal",
+    "quick": [
+      "Hard to hear.",
+      "Incomplete or cut file.",
+      "Insulting or violent words.",
+      "Music used without permission.",
+      "Title does not match the content."
+    ]
+  },
+  "shows": {
+    "all": "All",
+    "active": "Visible",
+    "hidden": "Hidden",
+    "allCategories": "All categories",
+    "count_one": "{{count}} show",
+    "count_other": "{{count}} shows",
+    "empty": "No show here.",
+    "episodes_one": "{{count}} published episode",
+    "episodes_other": "{{count}} published episodes",
+    "category": "Category",
+    "categorySaved": "Category saved.",
+    "sketchCategory": "Sketches stay in their category.",
+    "hide": "Hide",
+    "show": "Restore",
+    "hiddenDone": "Show hidden in the app.",
+    "shownDone": "Show visible again.",
+    "badgeHidden": "Hidden",
+    "badgeOwner": "Creator’s account blocked",
+    "more": "Show more",
+    "confirmHide": "Hide “{{title}}”? The show and all its episodes disappear from the app. You can restore it later."
+  },
+  "errors": {
+    "apiUnavailable": "Podcasts are not open on the server.",
+    "actionFailed": "The action failed."
+  }
+}
