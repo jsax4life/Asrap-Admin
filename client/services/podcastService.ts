@@ -43,6 +43,13 @@ export interface PodcastEpisode {
   show: PodcastShow;
 }
 
+/** Paiement confirmé par l'intégrateur mobile money, demandé et sans réponse, ou pas encore fait. */
+export type EpisodePayment = { status: 'received'; reference: string; amount: number } | { status: 'processing' | 'due' };
+
+export interface PendingEpisode extends PodcastEpisode {
+  payment: EpisodePayment;
+}
+
 export interface ReportedEpisode extends PodcastEpisode {
   reports: { count: number; reasons: ReportReason[]; lastAt: string };
 }
@@ -92,8 +99,10 @@ const P = API_ENDPOINTS.PODCASTS;
 const withId = (path: string, id: string) => path.replace(':id', encodeURIComponent(id));
 
 export const podcastService = {
-  moderationQueue: () => get<{ episodes: PodcastEpisode[] }>(P.MODERATION),
+  moderationQueue: () => get<{ episodes: PendingEpisode[] }>(P.MODERATION),
   approve: (id: string) => send<{ episode: PodcastEpisode }>('post', withId(P.APPROVE, id), {}),
+  /** Secours : l'équipe a vu le paiement chez l'intégrateur, mais il n'est pas arrivé ici. */
+  confirmPayment: (id: string, reference: string) => send<{ payment: EpisodePayment }>('post', withId(P.PAYMENT, id), { reference }),
   /** Refuse un épisode en attente ou retire un épisode publié. Le créateur voit le motif. */
   reject: (id: string, reason: string) => send<{ episode: PodcastEpisode }>('post', withId(P.REJECT, id), { reason }),
   reports: () => get<{ episodes: ReportedEpisode[] }>(P.REPORTS),

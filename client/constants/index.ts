@@ -525,6 +525,16 @@ export const API_ENDPOINTS = {
     KEEP: "/admin/podcasts/episodes/:id/keep",
     SHOWS: "/admin/podcasts/shows",
     SHOW: "/admin/podcasts/shows/:id",
+    PAYMENT: "/admin/podcasts/episodes/:id/payment",
+  },
+  ACCOUNTING: {
+    OVERVIEW: "/admin/accounting",
+    YEAR: "/admin/accounting/year",
+    ENTRIES: "/admin/accounting/entries",
+    ARTIST_PAYOUTS: "/admin/accounting/artist-payouts",
+    AGENT_PAYMENTS: "/admin/accounting/agent-payments",
+    PAYOUTS: "/admin/accounting/payouts",
+    CANCEL_PAYOUT: "/admin/accounting/payouts/:id/cancel",
   },
   REPLAY: {
     MODERATION: "/admin/replay/moderation",

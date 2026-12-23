@@ -12,7 +12,7 @@
     "emissions": "Toutes les émissions"
   },
   "asides": {
-    "moderation": "Le plus ancien envoi en premier. Rien n’est publié sans votre accord.",
+    "moderation": "Les épisodes payés en premier. Rien n’est publié sans votre accord.",
     "signalements": "Signalés par les auditeurs. Écoutez avant de décider.",
     "emissions": "Masquer une émission ou corriger sa catégorie."
   },
@@ -38,6 +38,17 @@
     "reject": "Refuser",
     "approved": "Épisode publié. Les abonnés de l’émission sont prévenus.",
     "rejected": "Épisode refusé. Le créateur voit le motif."
+  },
+  "payment": {
+    "received": "Payé : {{amount}} FCFA · {{reference}}",
+    "processing": "Paiement en cours chez l’intégrateur",
+    "due": "Pas encore payé",
+    "waiting": "L’épisode pourra être accepté quand l’intégrateur aura confirmé le paiement.",
+    "confirm": "Confirmer un paiement",
+    "help": "À utiliser seulement si le paiement est visible chez l’intégrateur et qu’il n’est pas arrivé ici.",
+    "reference": "Référence du paiement chez l’intégrateur",
+    "save": "Confirmer le paiement",
+    "done": "Paiement confirmé."
   },
   "reports": {
     "count_one": "{{count}} épisode signalé",

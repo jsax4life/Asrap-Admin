@@ -7,7 +7,7 @@ import { CommunityApiUnavailableError } from './communityService';
 const api = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn(), patch: vi.fn() }));
 vi.mock('./apiClient', () => ({ apiClient: api }));
 vi.mock('@/constants', () => ({
-  API_ENDPOINTS: { PODCASTS: { MODERATION: '/m', APPROVE: '/e/:id/approve', REJECT: '/e/:id/reject', REPORTS: '/r', KEEP: '/e/:id/keep', SHOWS: '/s', SHOW: '/s/:id' } },
+  API_ENDPOINTS: { PODCASTS: { MODERATION: '/m', APPROVE: '/e/:id/approve', REJECT: '/e/:id/reject', REPORTS: '/r', KEEP: '/e/:id/keep', SHOWS: '/s', SHOW: '/s/:id', PAYMENT: '/e/:id/payment' }, ACCOUNTING: {} },
 }));
 import { MODULE_OFF, podcastService } from './podcastService';
 

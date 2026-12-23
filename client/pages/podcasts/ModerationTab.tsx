@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, PillButton } from '@/components/community/CommunityUI';
 import { podcastService } from '@/services/podcastService';
+import PaymentRow from './PaymentRow';
 import { usePodcastRun } from './usePodcastRun';
 import { EpisodeCard, LoadNotice, ReasonForm, useLoaded } from './shared';
 
@@ -24,7 +25,7 @@ export default function ModerationTab() {
       <b className="text-white">{t('moderation.count', { count: data.episodes.length })}</b>
       {data.episodes.length === 0 && <span className="text-[13px] text-[#C4C4C4]">{t('moderation.empty')}</span>}
       {data.episodes.map((e) => (
-        <EpisodeCard key={e.id} episode={e}>
+        <EpisodeCard key={e.id} episode={e} badges={<PaymentRow episode={e} busy={busy} onConfirm={(reference) => act(() => podcastService.confirmPayment(e.id, reference), t('payment.done'))} />}>
           {rejecting === e.id ? (
             <ReasonForm
               confirm={t('reason.confirmReject')}
@@ -34,7 +35,7 @@ export default function ModerationTab() {
             />
           ) : (
             <div className="flex flex-wrap gap-2.5">
-              <PillButton size="sm" disabled={busy || !e.audioUrl} onClick={() => act(() => podcastService.approve(e.id), t('moderation.approved'))}>
+              <PillButton size="sm" disabled={busy || !e.audioUrl || e.payment.status !== 'received'} onClick={() => act(() => podcastService.approve(e.id), t('moderation.approved'))}>
                 {t('moderation.approve')}
               </PillButton>
               <PillButton size="sm" variant="outline" disabled={busy} onClick={() => setRejecting(e.id)}>{t('moderation.reject')}</PillButton>

@@ -17,7 +17,10 @@
     "outstandingBalances": "Soldes impayés",
     "earningsFromArtists": "Revenus des artistes",
     "totalPayoutsToArtists": "Total des versements aux artistes",
-    "subscriptionFromAgents": "Abonnements via les agents"
+    "subscriptionFromAgents": "Abonnements via les agents",
+    "inYear": "En {{year}}",
+    "outstandingHelp": "À recevoir de l’intégrateur mobile money",
+    "fromArtistsHelp": "Sorties et épisodes payés en {{year}}"
   },
   "months": {
     "january": "Janvier",
@@ -105,5 +108,72 @@
     "previous": "Précédent",
     "next": "Suivant",
     "page": "Page {{page}}"
+  },
+  "month": "Mois",
+  "year": "Année",
+  "fee": "Frais",
+  "loading": "Chargement…",
+  "download": "Télécharger pour Excel",
+  "loadError": "Chargement impossible. Vérifiez votre connexion.",
+  "retry": "Réessayer",
+  "status": {
+    "completed": "Payé",
+    "byTeam": "Confirmé par l’équipe",
+    "sent": "Envoyé",
+    "pending": "En attente",
+    "failed": "Échoué"
+  },
+  "methods": {
+    "cash": "espèces",
+    "mobile_money": "mobile money",
+    "bank_transfer": "virement",
+    "card": "carte"
+  },
+  "types": {
+    "all": "Tout",
+    "listener": "Abonnements",
+    "artist": "Artistes",
+    "podcast": "Podcasts et sketchs"
+  },
+  "plans": {
+    "premium": "Abonnement Premium",
+    "family": "Abonnement Famille",
+    "student": "Abonnement Étudiant",
+    "single": "Single",
+    "ep": "EP",
+    "album": "Album",
+    "ep_album": "EP ou album",
+    "annual": "Formule annuelle",
+    "podcast_episode": "Épisode",
+    "artist_pro": "Artiste Pro",
+    "advertiser_starter": "Annonceur Starter",
+    "advertiser_pro": "Annonceur Pro",
+    "free": "Gratuit"
+  },
+  "integrator": {
+    "title": "Intégrateur mobile money",
+    "intro": "Les clients paient l’intégrateur, qui reverse ensuite à AsraPa. Notez ici chaque reversement reçu pour voir ce qu’il reste à recevoir.",
+    "collected": "Encaissé ce mois",
+    "fees": "Frais annoncés ce mois",
+    "paidOut": "Reversé à AsraPa ce mois",
+    "remaining": "Reste à recevoir depuis le début, frais compris",
+    "payouts": "Reversements reçus ce mois",
+    "uncertain_one": "{{count}} paiement attend une réponse de l’intégrateur depuis plus d’une heure.",
+    "uncertain_other": "{{count}} paiements attendent une réponse de l’intégrateur depuis plus d’une heure.",
+    "failed": "L’action a échoué.",
+    "none": "Aucun reversement noté ce mois-ci.",
+    "amount": "Montant reçu (FCFA)",
+    "badAmount": "Montant non valide.",
+    "reference": "Référence",
+    "receivedOn": "Reçu le",
+    "note": "Note (facultatif)",
+    "save": "Noter le reversement",
+    "saved": "Reversement noté.",
+    "cancel": "Annuler",
+    "confirmCancel": "Oui, annuler ce reversement",
+    "keep": "Non, le garder",
+    "cancelled": "Annulé",
+    "cancelDone": "Reversement annulé.",
+    "superOnly": "Seul le super administrateur note les reversements."
   }
 }

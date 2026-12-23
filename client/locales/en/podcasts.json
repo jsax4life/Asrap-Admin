@@ -12,7 +12,7 @@
     "emissions": "All shows"
   },
   "asides": {
-    "moderation": "Oldest first. Nothing is published without your approval.",
+    "moderation": "Paid episodes first. Nothing goes live without your approval.",
     "signalements": "Reported by listeners. Listen before you decide.",
     "emissions": "Hide a show or correct its category."
   },
@@ -38,6 +38,17 @@
     "reject": "Reject",
     "approved": "Episode published. The show’s followers are notified.",
     "rejected": "Episode rejected. The creator can see the reason."
+  },
+  "payment": {
+    "received": "Paid: {{amount}} FCFA · {{reference}}",
+    "processing": "Payment in progress at the integrator",
+    "due": "Not paid yet",
+    "waiting": "The episode can be accepted once the integrator confirms the payment.",
+    "confirm": "Confirm a payment",
+    "help": "Use this only if the payment shows at the integrator but has not arrived here.",
+    "reference": "Payment reference at the integrator",
+    "save": "Confirm the payment",
+    "done": "Payment confirmed."
   },
   "reports": {
     "count_one": "{{count}} reported episode",

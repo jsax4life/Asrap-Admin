@@ -17,7 +17,10 @@
     "outstandingBalances": "Outstanding balances",
     "earningsFromArtists": "Earnings from artists",
     "totalPayoutsToArtists": "Total payouts to artists",
-    "subscriptionFromAgents": "Subscriptions via agents"
+    "subscriptionFromAgents": "Subscriptions via agents",
+    "inYear": "In {{year}}",
+    "outstandingHelp": "To receive from the mobile money integrator",
+    "fromArtistsHelp": "Releases and episodes paid in {{year}}"
   },
   "months": {
     "january": "January",
@@ -105,5 +108,72 @@
     "previous": "Previous",
     "next": "Next",
     "page": "Page {{page}}"
+  },
+  "month": "Month",
+  "year": "Year",
+  "fee": "Fees",
+  "loading": "Loading…",
+  "download": "Download for Excel",
+  "loadError": "Could not load. Check your connection.",
+  "retry": "Try again",
+  "status": {
+    "completed": "Paid",
+    "byTeam": "Confirmed by the team",
+    "sent": "Sent",
+    "pending": "Pending",
+    "failed": "Failed"
+  },
+  "methods": {
+    "cash": "cash",
+    "mobile_money": "mobile money",
+    "bank_transfer": "bank transfer",
+    "card": "card"
+  },
+  "types": {
+    "all": "All",
+    "listener": "Subscriptions",
+    "artist": "Artists",
+    "podcast": "Podcasts and sketches"
+  },
+  "plans": {
+    "premium": "Premium subscription",
+    "family": "Family subscription",
+    "student": "Student subscription",
+    "single": "Single",
+    "ep": "EP",
+    "album": "Album",
+    "ep_album": "EP or album",
+    "annual": "Yearly plan",
+    "podcast_episode": "Episode",
+    "artist_pro": "Artist Pro",
+    "advertiser_starter": "Advertiser Starter",
+    "advertiser_pro": "Advertiser Pro",
+    "free": "Free"
+  },
+  "integrator": {
+    "title": "Mobile money integrator",
+    "intro": "Customers pay the integrator, which then pays AsraPa. Record each amount received here to see what is still due.",
+    "collected": "Collected this month",
+    "fees": "Fees announced this month",
+    "paidOut": "Paid to AsraPa this month",
+    "remaining": "Still to receive since the start, fees included",
+    "payouts": "Received this month",
+    "uncertain_one": "{{count}} payment has been waiting for the integrator for over an hour.",
+    "uncertain_other": "{{count}} payments have been waiting for the integrator for over an hour.",
+    "failed": "The action failed.",
+    "none": "Nothing recorded this month.",
+    "amount": "Amount received (FCFA)",
+    "badAmount": "Invalid amount.",
+    "reference": "Reference",
+    "receivedOn": "Received on",
+    "note": "Note (optional)",
+    "save": "Record",
+    "saved": "Recorded.",
+    "cancel": "Cancel",
+    "confirmCancel": "Yes, cancel it",
+    "keep": "No, keep it",
+    "cancelled": "Cancelled",
+    "cancelDone": "Record cancelled.",
+    "superOnly": "Only the super administrator records money received."
   }
 }
