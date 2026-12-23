@@ -119,7 +119,8 @@
       "empty": "No challenges yet",
       "statuses": {
         "pending": "To review",
-        "active": "Running"
+        "active": "Running",
+        "ended": "Ended"
       }
     },
     "notConnected": "Will appear here once the server is connected",
@@ -207,5 +208,33 @@
       "rejected": "Rejected",
       "published": "Published"
     }
+  },
+  "challengeAdmin": {
+    "new": "Create a challenge",
+    "title": "Challenge title",
+    "instructions": "Instructions (what people should do)",
+    "searchSong": "Search a song",
+    "song": "AsraPa song for the challenge",
+    "chooseSong": "Choose a song…",
+    "excerptStart": "Excerpt start (seconds)",
+    "excerptEnd": "Excerpt end (seconds)",
+    "startDay": "First day",
+    "endDay": "Last day",
+    "songLength": "The song lasts {{seconds}} s.",
+    "excerptInvalid": "Invalid excerpt: 60 seconds at most, inside the song.",
+    "formHelp": "The challenge is created as \"To review\": nothing shows in the app until it is launched. Duration: 1 to 31 days (Chad time).",
+    "create": "Create the challenge",
+    "cancel": "Cancel",
+    "created": "Challenge created. Launch it when you are ready.",
+    "dates": "Dates",
+    "picks_one": "{{count}} picked",
+    "picks_other": "{{count}} picked",
+    "launch": "Launch",
+    "end": "End",
+    "confirmLaunch": "Launch the challenge \"{{title}}\"? It will appear in the app and the artist's followers will be notified.",
+    "confirmEnd": "End the challenge \"{{title}}\"? People will no longer be able to take part.",
+    "launched": "Challenge launched.",
+    "ended": "Challenge ended.",
+    "help": "During the challenge, the song's artist picks favourite Shorts in the app: their creators get the \"Picked by the artist\" badge."
   }
 }

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2, Info } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { AnalyticsMetricCard } from '@/components/analytics/AnalyticsMetricCard';
 import { FilterDropdown } from '@/components/analytics/FilterDropdown';
+import { ActivitySection } from './ActivitySection';
 import {
   analyticsService,
   AdminOverviewResponse,
@@ -89,10 +90,10 @@ export default function Analytics() {
         )}
       </div>
 
-      {/* Rankings */}
+      {/* Day by day: the period chosen here also applies to the rankings */}
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-white text-xl lg:text-2xl font-bold">{t('sections.rankings')}</h2>
+          <h2 className="text-white text-xl lg:text-2xl font-bold">{t('activity.title')}</h2>
           <FilterDropdown
             value={periodLabel(period)}
             onChange={(label) => {
@@ -102,6 +103,14 @@ export default function Analytics() {
             options={PERIODS.map((p) => t(p.key))}
           />
         </div>
+        <ActivitySection period={period} />
+      </div>
+
+      {/* Rankings */}
+      <div className="space-y-6">
+        <h2 className="text-white text-xl lg:text-2xl font-bold">
+          {t('sections.rankings')} <span className="text-asra-gray-6 text-base font-normal">· {periodLabel(period)}</span>
+        </h2>
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
           <RankingList
@@ -142,11 +151,6 @@ export default function Analytics() {
             <AnalyticsMetricCard key={metric.label} label={metric.label} value={metric.value} />
           ))}
         </div>
-      </div>
-
-      <div className="flex items-start gap-3 p-4 rounded-lg border border-asra-gray-5 bg-asra-gray-1">
-        <Info className="w-5 h-5 text-asra-red flex-shrink-0 mt-0.5" />
-        <p className="text-asra-gray-6 text-sm">{t('live.notAvailable')}</p>
       </div>
     </div>
   );

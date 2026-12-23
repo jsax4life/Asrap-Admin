@@ -48,6 +48,35 @@ export interface TopSongsResponse {
   data: TopSong[];
 }
 
+export interface ActivityDay {
+  /** 'YYYY-MM-DD', a day in Chad */
+  date: string;
+  plays: number;
+  listeners: number;
+}
+
+export interface SubscriptionCounts {
+  started: number;
+  ended: number;
+  failed: number;
+}
+
+export interface ActivityData {
+  days: number;
+  /** First play recorded in the journal: nothing is known before it. */
+  trackingSince: string | null;
+  daily: ActivityDay[];
+  listeners: { total: number; loyal: number };
+  subscriptions: { listeners: SubscriptionCounts; artists: SubscriptionCounts };
+  /** All-time totals */
+  likes: { songs: number; shorts: number };
+}
+
+export interface ActivityResponse {
+  status: string;
+  data: ActivityData;
+}
+
 class AnalyticsService {
   /**
    * Get admin overview data including revenue, totals, users, and streams
@@ -61,6 +90,14 @@ class AnalyticsService {
       console.error('Error fetching admin overview:', error);
       throw new Error(error.response?.data?.message || 'Failed to fetch admin overview');
     }
+  }
+
+  /**
+   * Daily plays, returning listeners, subscriptions and likes
+   * @param period - Time period (default: '30d')
+   */
+  async getActivity(period: string = '30d'): Promise<ActivityResponse> {
+    return (await apiClient.get<ActivityResponse>(`/analytics/admin/activity?period=${period}`)) as any;
   }
 
   /**

@@ -74,7 +74,29 @@
     "topArtists": "Artistes les plus écoutés",
     "playsUnit": "écoutes",
     "listenersUnit": "auditeurs",
-    "emptyRanking": "Aucune écoute sur cette période.",
-    "notAvailable": "Pas encore fournis par le serveur : la courbe jour par jour, les abonnements (commencés, terminés, échoués), les auditeurs fidèles et les mentions J'aime. Ils s'afficheront ici quand l'API les proposera."
+    "emptyRanking": "Aucune écoute sur cette période."
+  },
+  "activity": {
+    "title": "Jour par jour",
+    "playsPerDay": "Écoutes par jour",
+    "showTable": "Voir les chiffres en tableau",
+    "day": "Jour",
+    "playsCount_one": "{{value}} écoute",
+    "playsCount_many": "{{value}} écoutes",
+    "playsCount_other": "{{value}} écoutes",
+    "listenersCount_one": "{{value}} auditeur",
+    "listenersCount_many": "{{value}} auditeurs",
+    "listenersCount_other": "{{value}} auditeurs",
+    "since": "Les écoutes sont notées jour par jour depuis le {{date}}. Avant cette date, le détail n'existe pas.",
+    "listeners": "Auditeurs sur la période",
+    "loyal": "Auditeurs fidèles (au moins 2 jours d'écoute)",
+    "songLikes": "J'aime sur les titres (total)",
+    "shortLikes": "J'aime sur les Shorts (total)",
+    "listenerSubscriptions": "Abonnements des auditeurs",
+    "artistSubscriptions": "Abonnements des artistes",
+    "started": "Commencés",
+    "ended": "Terminés",
+    "failed": "Paiements échoués",
+    "unavailable": "Ces statistiques ne répondent pas pour le moment. Rechargez la page dans quelques minutes."
   }
 }

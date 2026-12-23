@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-hot-toast';
 import { cn } from '@/lib/utils';
@@ -10,8 +10,6 @@ import {
   CardTitle,
   KpiCard,
   PillButton,
-  StatusBadge,
-  GridTable,
   PendingNote,
   DASH,
   formatCount,
@@ -21,10 +19,10 @@ import {
   CommunityApiUnavailableError,
   LandingStats,
   CommunityStats,
-  CommunityChallenge,
   TopSound,
   CommunityCreator,
 } from '@/services/communityService';
+import { ShortsChallengesCard } from '@/components/community/ShortsChallengesCard';
 
 const CITY_FILTERS = [
   { id: 'all', city: undefined },
@@ -43,7 +41,6 @@ export default function ShortsCommunity() {
   const [platform, setPlatform] = useState<LandingStats | null>(null);
   const [platformDate, setPlatformDate] = useState<Date | null>(null);
   const [stats, setStats] = useState<CommunityStats | null>(null);
-  const [challenges, setChallenges] = useState<CommunityChallenge[] | null>(null);
   const [creators, setCreators] = useState<CommunityCreator[] | null>(null);
   const [sounds, setSounds] = useState<TopSound[] | null>(null);
   const [soundsConnected, setSoundsConnected] = useState(false);
@@ -58,14 +55,9 @@ export default function ShortsCommunity() {
       })
       .catch(() => setPlatform(null));
 
-    Promise.all([
-      communityService.getCommunityStats(),
-      communityService.getChallenges(),
-      communityService.getCreators(),
-    ])
-      .then(([s, c, cr]) => {
+    Promise.all([communityService.getCommunityStats(), communityService.getCreators()])
+      .then(([s, cr]) => {
         setStats(s.data);
-        setChallenges(c.data);
         setCreators(cr.data);
       })
       .catch((error) => toast.error(error instanceof Error ? error.message : t('errors.loadFailed')));
@@ -94,8 +86,6 @@ export default function ShortsCommunity() {
       );
     }
   };
-
-  const featuredCandidate = challenges?.find((c) => c.status === 'active') ?? challenges?.[0];
 
   const platformFigures = [
     { id: 'songs', value: platform?.songs },
@@ -152,46 +142,7 @@ export default function ShortsCommunity() {
       </section>
 
       <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(380px,100%),1fr))]">
-        <Card className="p-5 flex flex-col gap-2.5">
-          <div className="flex justify-between items-baseline">
-            <CardTitle>{t('community.challengesTitle')}</CardTitle>
-            <Link to="/moderation/defis" className="text-[13px] text-[#C4C4C4] hover:text-white">
-              {t('community.challengesToReview')}
-            </Link>
-          </div>
-          <GridTable
-            minWidth={460}
-            columns={[
-              t('community.challenges.challenge'),
-              t('community.challenges.artist'),
-              t('community.challenges.participations'),
-              t('community.challenges.status'),
-            ]}
-            isEmpty={!challenges || challenges.length === 0}
-            empty={challenges ? t('community.challenges.empty') : t('community.notConnected')}
-          >
-            {challenges?.map((c) => (
-              <div key={c._id} className="contents">
-                <span className="text-white font-bold">{c.title}</span>
-                <span className="text-[#E0E0E0]">{c.artistName}</span>
-                <span className="text-[#E0E0E0]">{formatCount(c.participations, locale)}</span>
-                <StatusBadge tone={c.status === 'pending' ? 'orange' : 'red'}>
-                  {t(`community.challenges.statuses.${c.status}`)}
-                </StatusBadge>
-              </div>
-            ))}
-          </GridTable>
-          <PillButton
-            className="self-start mt-1 h-[42px]"
-            disabled={!featuredCandidate}
-            onClick={() =>
-              featuredCandidate &&
-              runAction(() => communityService.featureChallenge(featuredCandidate._id), t('community.challengeFeatured'))
-            }
-          >
-            {t('community.featureChallenge')}
-          </PillButton>
-        </Card>
+        <ShortsChallengesCard locale={locale} />
 
         <Card className="p-5 flex flex-col gap-3">
           <div className="flex justify-between items-baseline flex-wrap gap-2">

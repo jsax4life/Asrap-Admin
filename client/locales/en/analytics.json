@@ -74,7 +74,27 @@
     "topArtists": "Most played artists",
     "playsUnit": "plays",
     "listenersUnit": "listeners",
-    "emptyRanking": "No plays in this period.",
-    "notAvailable": "Not provided by the server yet: the day-by-day curve, subscriptions (started, ended, failed), returning listeners and likes. They will appear here once the API provides them."
+    "emptyRanking": "No plays in this period."
+  },
+  "activity": {
+    "title": "Day by day",
+    "playsPerDay": "Plays per day",
+    "showTable": "View the figures as a table",
+    "day": "Day",
+    "playsCount_one": "{{value}} play",
+    "playsCount_other": "{{value}} plays",
+    "listenersCount_one": "{{value}} listener",
+    "listenersCount_other": "{{value}} listeners",
+    "since": "Plays have been recorded day by day since {{date}}. There is no daily detail before that.",
+    "listeners": "Listeners in the period",
+    "loyal": "Returning listeners (2 days or more)",
+    "songLikes": "Likes on tracks (total)",
+    "shortLikes": "Likes on Shorts (total)",
+    "listenerSubscriptions": "Listener subscriptions",
+    "artistSubscriptions": "Artist subscriptions",
+    "started": "Started",
+    "ended": "Ended",
+    "failed": "Failed payments",
+    "unavailable": "These statistics are not responding right now. Reload the page in a few minutes."
   }
 }
