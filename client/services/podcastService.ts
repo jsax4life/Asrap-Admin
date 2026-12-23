@@ -35,7 +35,8 @@ export interface PodcastEpisode {
   title: string;
   description: string;
   durationSeconds: number;
-  status: 'pending' | 'published' | 'rejected';
+  /** accepted : accepté par l'équipe, paraît dès que le créateur a payé. */
+  status: 'pending' | 'accepted' | 'published' | 'rejected';
   createdAt: string;
   publishedAt: string | null;
   plays: number;
@@ -103,7 +104,7 @@ export const podcastService = {
   approve: (id: string) => send<{ episode: PodcastEpisode }>('post', withId(P.APPROVE, id), {}),
   /** Secours : l'équipe a vu le paiement chez l'intégrateur, mais il n'est pas arrivé ici. */
   confirmPayment: (id: string, reference: string) => send<{ payment: EpisodePayment }>('post', withId(P.PAYMENT, id), { reference }),
-  /** Refuse un épisode en attente ou retire un épisode publié. Le créateur voit le motif. */
+  /** Refuse un épisode en attente ou pas encore payé, ou retire un épisode publié. Le créateur voit le motif. */
   reject: (id: string, reason: string) => send<{ episode: PodcastEpisode }>('post', withId(P.REJECT, id), { reason }),
   reports: () => get<{ episodes: ReportedEpisode[] }>(P.REPORTS),
   keep: (id: string) => send<{ reportsClosed: number }>('post', withId(P.KEEP, id), {}),

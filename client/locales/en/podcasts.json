@@ -12,7 +12,7 @@
     "emissions": "All shows"
   },
   "asides": {
-    "moderation": "Paid episodes first. Nothing goes live without your approval.",
+    "moderation": "Listen before you decide. Creators only pay for accepted episodes.",
     "signalements": "Reported by listeners. Listen before you decide.",
     "emissions": "Hide a show or correct its category."
   },
@@ -36,19 +36,21 @@
     "empty": "No episode waiting. Everything is up to date.",
     "approve": "Approve",
     "reject": "Reject",
-    "approved": "Episode published. The show’s followers are notified.",
+    "approved": "Episode accepted. It goes live once the creator has paid.",
     "rejected": "Episode rejected. The creator can see the reason."
   },
   "payment": {
-    "received": "Paid: {{amount}} FCFA · {{reference}}",
     "processing": "Payment in progress at the integrator",
     "due": "Not paid yet",
-    "waiting": "The episode can be accepted once the integrator confirms the payment.",
+    "waiting": "Each episode goes live by itself once the integrator confirms the payment. A rejected episode costs the creator nothing.",
     "confirm": "Confirm a payment",
     "help": "Use this only if the payment shows at the integrator but has not arrived here.",
     "reference": "Payment reference at the integrator",
     "save": "Confirm the payment",
-    "done": "Payment confirmed."
+    "done": "Payment confirmed. The episode is live.",
+    "title": "Accepted, waiting for payment",
+    "count_one": "{{count}} accepted episode to be paid",
+    "count_other": "{{count}} accepted episodes to be paid"
   },
   "reports": {
     "count_one": "{{count}} reported episode",

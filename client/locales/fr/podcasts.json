@@ -12,7 +12,7 @@
     "emissions": "Toutes les émissions"
   },
   "asides": {
-    "moderation": "Les épisodes payés en premier. Rien n’est publié sans votre accord.",
+    "moderation": "Écoutez avant de décider. Le créateur paie seulement un épisode accepté.",
     "signalements": "Signalés par les auditeurs. Écoutez avant de décider.",
     "emissions": "Masquer une émission ou corriger sa catégorie."
   },
@@ -36,19 +36,21 @@
     "empty": "Aucun épisode en attente. Tout est à jour.",
     "approve": "Accepter",
     "reject": "Refuser",
-    "approved": "Épisode publié. Les abonnés de l’émission sont prévenus.",
+    "approved": "Épisode accepté. Il paraîtra dès que le créateur aura payé.",
     "rejected": "Épisode refusé. Le créateur voit le motif."
   },
   "payment": {
-    "received": "Payé : {{amount}} FCFA · {{reference}}",
     "processing": "Paiement en cours chez l’intégrateur",
     "due": "Pas encore payé",
-    "waiting": "L’épisode pourra être accepté quand l’intégrateur aura confirmé le paiement.",
+    "waiting": "Chaque épisode paraît tout seul dès que l’intégrateur confirme le paiement. Un épisode refusé ne coûte rien au créateur.",
     "confirm": "Confirmer un paiement",
     "help": "À utiliser seulement si le paiement est visible chez l’intégrateur et qu’il n’est pas arrivé ici.",
     "reference": "Référence du paiement chez l’intégrateur",
     "save": "Confirmer le paiement",
-    "done": "Paiement confirmé."
+    "done": "Paiement confirmé. L’épisode est en ligne.",
+    "title": "Acceptés, en attente de paiement",
+    "count_one": "{{count}} épisode accepté, à payer",
+    "count_other": "{{count}} épisodes acceptés, à payer"
   },
   "reports": {
     "count_one": "{{count}} épisode signalé",

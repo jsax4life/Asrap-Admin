@@ -405,11 +405,8 @@ export const API_ENDPOINTS = {
     CHANGE_PASSWORD: "/admin/auth/change-password",
   },
   USERS: {
-    LIST: "/users",
-    CREATE: "/users",
-    UPDATE: "/users/:id",
-    DELETE: "/users/:id",
-    BULK_DELETE: "/users/bulk-delete",
+    LIST: "/admin/users",
+    DETAIL: "/admin/users/:id",
   },
   ARTISTS: {
     LIST: "/artists",

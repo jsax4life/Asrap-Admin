@@ -3,24 +3,19 @@ import { useTranslation } from 'react-i18next';
 import { PillButton, StatusBadge } from '@/components/community/CommunityUI';
 import { useAuth } from '@/hooks/useAuth';
 import { PendingEpisode } from '@/services/podcastService';
-import { Field, inputClass, useFormat } from '../prepaid/shared';
+import { Field, inputClass } from '../prepaid/shared';
 
-/** Paiement d'un épisode à écouter. La confirmation vient de l'intégrateur ; à défaut, un administrateur recopie sa référence. */
+/** Paiement d'un épisode accepté. La confirmation vient de l'intégrateur ; à défaut, un administrateur recopie sa référence. */
 export default function PaymentRow({ episode, busy, onConfirm }: { episode: PendingEpisode; busy: boolean; onConfirm: (reference: string) => void }) {
   const { t } = useTranslation('podcasts');
-  const f = useFormat();
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const [reference, setReference] = useState('');
   const { payment } = episode;
 
-  if (payment.status === 'received') {
-    return <div><StatusBadge tone="neutral">{t('payment.received', { amount: f.count(payment.amount), reference: payment.reference })}</StatusBadge></div>;
-  }
   return (
     <div className="flex flex-col items-start gap-2.5">
-      <StatusBadge tone="orange">{t(`payment.${payment.status}`)}</StatusBadge>
-      <span className="text-[13px] text-[#C4C4C4]">{t('payment.waiting')}</span>
+      <StatusBadge tone="orange">{t(payment.status === 'due' ? 'payment.due' : 'payment.processing')}</StatusBadge>
       {(user?.role === 'super_admin' || user?.role === 'admin') && (open ? (
         <form
           className="flex flex-col items-start gap-2.5"
