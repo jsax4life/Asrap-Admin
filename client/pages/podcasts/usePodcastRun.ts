@@ -7,11 +7,11 @@ import { CommunityApiUnavailableError } from '@/services/communityService';
 export function usePodcastRun() {
   const { t } = useTranslation('podcasts');
   const [busy, setBusy] = useState(false);
-  const run = async (action: () => Promise<unknown>, success: string) => {
+  const run = async (action: () => Promise<unknown>, success: string | (() => string)) => {
     setBusy(true);
     try {
       await action();
-      toast.success(success);
+      toast.success(typeof success === 'string' ? success : success());
       return true;
     } catch (error) {
       toast.error(

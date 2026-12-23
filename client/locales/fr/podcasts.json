@@ -12,7 +12,7 @@
     "emissions": "Toutes les émissions"
   },
   "asides": {
-    "moderation": "Écoutez avant de décider. Le créateur paie seulement un épisode accepté.",
+    "moderation": "Écoutez avant de décider. Rien n’est publié sans votre accord.",
     "signalements": "Signalés par les auditeurs. Écoutez avant de décider.",
     "emissions": "Masquer une émission ou corriger sa catégorie."
   },
@@ -37,7 +37,8 @@
     "approve": "Accepter",
     "reject": "Refuser",
     "approved": "Épisode accepté. Il paraîtra dès que le créateur aura payé.",
-    "rejected": "Épisode refusé. Le créateur voit le motif."
+    "rejected": "Épisode refusé. Le créateur voit le motif.",
+    "published": "Épisode publié. Les abonnés de l’émission sont prévenus."
   },
   "payment": {
     "processing": "Paiement en cours chez l’intégrateur",

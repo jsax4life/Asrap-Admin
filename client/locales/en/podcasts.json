@@ -12,7 +12,7 @@
     "emissions": "All shows"
   },
   "asides": {
-    "moderation": "Listen before you decide. Creators only pay for accepted episodes.",
+    "moderation": "Listen before you decide. Nothing goes live without your approval.",
     "signalements": "Reported by listeners. Listen before you decide.",
     "emissions": "Hide a show or correct its category."
   },
@@ -37,7 +37,8 @@
     "approve": "Approve",
     "reject": "Reject",
     "approved": "Episode accepted. It goes live once the creator has paid.",
-    "rejected": "Episode rejected. The creator can see the reason."
+    "rejected": "Episode rejected. The creator can see the reason.",
+    "published": "Episode published. The show’s followers are notified."
   },
   "payment": {
     "processing": "Payment in progress at the integrator",

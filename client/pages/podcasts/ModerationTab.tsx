@@ -16,9 +16,17 @@ export default function ModerationTab() {
   if (state !== 'ready' || !data) return <LoadNotice state={state} onRetry={reload} />;
 
   // Même après un refus du serveur (déjà traité par un collègue), la liste se remet à jour.
-  const act = async (action: () => Promise<unknown>, success: string) => {
+  const act = async (action: () => Promise<unknown>, success: string | (() => string)) => {
     if (await run(action, success)) setRejecting(null);
     reload();
+  };
+  // Pendant la période d'essai, un épisode accepté paraît sans paiement : le message suit ce que le serveur a fait.
+  const approve = (id: string) => {
+    let published = false;
+    return act(
+      async () => { published = (await podcastService.approve(id)).episode.status === 'published'; },
+      () => t(published ? 'moderation.published' : 'moderation.approved'),
+    );
   };
   const waiting = data.episodes.filter((e) => e.status === 'pending');
   const accepted = data.episodes.filter((e) => e.status === 'accepted');
@@ -39,7 +47,7 @@ export default function ModerationTab() {
       ) : (
         <div className="flex flex-wrap gap-2.5">
           {e.status === 'pending' && (
-            <PillButton size="sm" disabled={busy || !e.audioUrl} onClick={() => act(() => podcastService.approve(e.id), t('moderation.approved'))}>
+            <PillButton size="sm" disabled={busy || !e.audioUrl} onClick={() => approve(e.id)}>
               {t('moderation.approve')}
             </PillButton>
           )}
