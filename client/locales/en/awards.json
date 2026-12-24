@@ -102,7 +102,7 @@
     "minPlays": "Minimum plays per paying subscriber",
     "minArtists": "Minimum number of different artists in a pack",
     "streamsPerSale": "Equivalent streams per track sold (display only)",
-    "qualifiedNote": "An account or a phone counts once per track. Free plays and Short views are never counted.",
+    "qualifiedNote": "An account or a phone counts once per track. Free plays and Vibe views are never counted.",
     "networkTitle": "Asra Points network rule",
     "networkTrigger": "Share of sales that triggers the rule (%)",
     "networkShare": "Minimum share of the active network (%)",

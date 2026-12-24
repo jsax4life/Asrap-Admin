@@ -17,7 +17,7 @@
     "queueLabel": "File",
     "previewLabel": "Aperçu de l'élément",
     "kinds": {
-      "short": "Short",
+      "short": "Vibe",
       "comment": "Commentaire",
       "account": "Compte",
       "challenge": "Défi",
@@ -31,7 +31,7 @@
     "notConnected": "La file s'affichera ici dès que le serveur sera connecté",
     "noPreview": "Aperçu",
     "previewTag": {
-      "signalements": "Short signalé",
+      "signalements": "Vibe signalée",
       "defis": "Défi proposé",
       "ia": "Créé avec l’IA"
     },
@@ -50,7 +50,7 @@
       "received": "Reçu"
     },
     "checklist": {
-      "signalements": "Le Short reste visible tant qu’aucune décision n’est prise, sauf si le filtre automatique l’a déjà masqué.",
+      "signalements": "La Vibe reste visible tant qu’aucune décision n’est prise, sauf si le filtre automatique l’a déjà masquée.",
       "defis": "Vérifier la consigne écrite par l’artiste et l’extrait de 30 secondes choisi dans le titre.",
       "ia": "À vérifier : la vidéo part bien de la vraie pochette, aucun visage d’une autre personne, mention « Créé avec l’IA » présente."
     },
@@ -88,7 +88,7 @@
     }
   },
   "community": {
-    "eyebrow": "SHORTS ET COMMUNAUTÉ",
+    "eyebrow": "VIBES ET COMMUNAUTÉ",
     "title": "Est-ce que la communauté prend ?",
     "platformTitle": "La plateforme aujourd'hui",
     "platformSource": "API AsraPa · {{date}}",
@@ -98,13 +98,13 @@
       "listeners": "AUDITEURS",
       "cities": "VILLES"
     },
-    "kpiLabel": "Indicateurs Shorts",
+    "kpiLabel": "Indicateurs Vibes",
     "kpi": {
-      "shortsPerDay": "SHORTS PUBLIÉS",
+      "shortsPerDay": "VIBES PUBLIÉES",
       "shortsPerDayCaption": "par jour",
       "creatorsRate": "SPECTATEURS QUI CRÉENT",
       "creatorsRateCaption": "de ceux qui regardent",
-      "streamsFromShorts": "ÉCOUTES VENUES DES SHORTS",
+      "streamsFromShorts": "ÉCOUTES VENUES DES VIBES",
       "streamsFromShortsCaption": "titres complets lancés",
       "retention": "RETOUR APRÈS 7 JOURS",
       "retentionCaption": "utilisateurs fidèles"
@@ -126,16 +126,16 @@
     "notConnected": "S'affichera ici dès que le serveur sera connecté",
     "featureChallenge": "Mettre un défi à la une",
     "challengeFeatured": "Défi mis à la une",
-    "topSoundsTitle": "Titres les plus utilisés en Shorts",
+    "topSoundsTitle": "Titres les plus utilisés en Vibes",
     "cities": {
       "all": "Tout",
       "ndjamena": "N'Djamena",
       "moundou": "Moundou",
       "diaspora": "Diaspora"
     },
-    "shortsCount_one": "{{formatted}} Short",
-    "shortsCount_other": "{{formatted}} Shorts",
-    "topSoundsPending": "Le classement réel s'affichera avec les premiers Shorts.",
+    "shortsCount_one": "{{formatted}} Vibe",
+    "shortsCount_other": "{{formatted}} Vibes",
+    "topSoundsPending": "Le classement réel s'affichera avec les premières Vibes.",
     "creatorsTitle": "Créateurs à mettre en avant",
     "creatorsEmpty": "Aucun créateur à mettre en avant pour l'instant",
     "feature": "Mettre en avant",
@@ -235,6 +235,6 @@
     "confirmEnd": "Terminer le défi « {{title}} » ? On ne pourra plus y participer.",
     "launched": "Défi lancé.",
     "ended": "Défi terminé.",
-    "help": "Pendant le défi, l’artiste du titre choisit ses Shorts préférés depuis l’application : leurs auteurs reçoivent le badge « Choisi par l’artiste »."
+    "help": "Pendant le défi, l’artiste du titre choisit ses Vibes préférées depuis l’application : leurs auteurs reçoivent le badge « Choisi par l’artiste »."
   }
 }
