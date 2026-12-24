@@ -76,6 +76,7 @@
     "splitSource": "Source : bon de commande « ASRAPA SHOP 194 articles » du 26/10/2026.",
     "sales": "VENTES DU MOIS",
     "salesCaption": "{{n}} commande(s) payée(s), livraison comprise",
+    "paymentsOff": "Période d’essai : la boutique est visible, mais les paiements sont éteints. Personne ne peut encore commander.",
     "closed": "La boutique ne prend pas encore de commandes : fixez le prix de la livraison et le délai de retour dans « Règles »."
   },
   "catalogue": {

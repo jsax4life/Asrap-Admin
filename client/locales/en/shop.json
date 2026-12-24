@@ -76,6 +76,7 @@
     "splitSource": "Source: purchase order « ASRAPA SHOP 194 articles » of 26/10/2026.",
     "sales": "SALES THIS MONTH",
     "salesCaption": "{{n}} paid order(s), delivery included",
+    "paymentsOff": "Trial period: the shop is visible, but payments are off. Nobody can order yet.",
     "closed": "The shop does not take orders yet: set the delivery price and the return period in “Rules”."
   },
   "catalogue": {

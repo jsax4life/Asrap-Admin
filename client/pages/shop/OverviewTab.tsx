@@ -8,10 +8,13 @@ import { ORDER_REFERENCES, ORDER_SPLIT, ORDER_TOTAL } from './reference';
 
 interface Todo { key: string; tone: BadgeTone; badge: string; to: string; count?: number }
 
+/** Moyens de paiement éteints sur le serveur : ce n'est pas une règle à fixer. */
+const paymentsOff = ({ shop }: ShopOverview) => !shop.payment.card && !shop.payment.mobileMoney;
+
 /** Ce qui attend l'équipe, d'après les chiffres du serveur. */
 function todoFrom(o: ShopOverview | null): Todo[] {
   const list: Todo[] = [];
-  if (o && !o.shop.open) list.push({ key: 'rules', tone: 'neutral', badge: 'decide', to: '/shop/regles' });
+  if (o && !o.shop.open && !paymentsOff(o)) list.push({ key: 'rules', tone: 'neutral', badge: 'decide', to: '/shop/regles' });
   if (o?.ordersToProcess) list.push({ key: 'orders', tone: 'orange', badge: 'todo', to: '/shop/commandes', count: o.ordersToProcess });
   if (o?.productsToReview) list.push({ key: 'review', tone: 'orange', badge: 'todo', to: '/shop/artistes', count: o.productsToReview });
   if (o?.productsAwaitingStock) list.push({ key: 'stock', tone: 'orange', badge: 'todo', to: '/shop/artistes', count: o.productsAwaitingStock });
@@ -41,7 +44,7 @@ export default function OverviewTab() {
     <>
       {unavailable && <Banner>{t('notConnectedBanner')}</Banner>}
 
-      {overview && !overview.shop.open && <Banner>{t('overview.closed')}</Banner>}
+      {overview && !overview.shop.open && <Banner>{t(paymentsOff(overview) ? 'overview.paymentsOff' : 'overview.closed')}</Banner>}
 
       <section aria-label={t('tabs.vue')} className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
         <KpiCard
