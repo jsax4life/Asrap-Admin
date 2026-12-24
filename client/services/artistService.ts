@@ -21,6 +21,8 @@ export interface ArtistItem {
   genre: string | null;
   email: string;
   whatsappNumber?: string | null;
+  city?: string | null;
+  country?: string | null;
   isDeleted?: boolean;
   isActive?: boolean;
   createdAt: string;
@@ -75,6 +77,8 @@ export interface ArtistDetailData {
   fullName: string;
   email: string;
   whatsappNumber?: string | null;
+  city?: string | null;
+  country?: string | null;
   profilePicture: string | null;
   bannerImageUrl: string | null;
   bio: string | null;

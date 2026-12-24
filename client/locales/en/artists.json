@@ -33,6 +33,7 @@
     "table": {
       "artistId": "Artist Id",
       "artistName": "Artist name",
+      "place": "City and country",
       "whatsapp": "WhatsApp",
       "whatsappMissing": "Not provided",
       "status": "Status",
@@ -128,6 +129,8 @@
     "fullName": "Full name",
     "birthDate": "Date of birth",
     "notAvailable": "—",
+    "city": "City",
+    "country": "Country",
     "hometown": "Hometown",
     "genre": "Genre",
     "whatsapp": "WhatsApp number",
