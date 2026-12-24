@@ -1,0 +1,195 @@
+{
+  "eyebrow": "ASRAPA RÉGIE",
+  "tabsLabel": "Parties de la Régie",
+  "loading": "Chargement…",
+  "retry": "Réessayer",
+  "close": "Fermer",
+  "loadFailed": "La Régie ne se charge pas. Vérifiez votre connexion, puis réessayez.",
+  "notReady": "La Régie n'est pas encore installée sur le serveur.",
+  "closed": "La Régie est fermée au public : les artistes et les annonceurs ne la voient pas encore. Vous pouvez déjà saisir vos supports et vos campagnes.",
+  "titles": {
+    "demandes": "Demandes et campagnes",
+    "calendrier": "Calendrier des places",
+    "supports": "Vos supports",
+    "tarifs": "Tarifs"
+  },
+  "tabs": {
+    "demandes": "Demandes",
+    "calendrier": "Calendrier",
+    "supports": "Supports",
+    "tarifs": "Tarifs"
+  },
+  "audience": {
+    "artist": "Artiste",
+    "advertiser": "Annonceur"
+  },
+  "packs": {
+    "proximite": "Proximité",
+    "ville": "Ville",
+    "impact": "Impact",
+    "decouverte": "Découverte",
+    "percee": "Percée",
+    "tete_affiche": "Tête d'affiche"
+  },
+  "types": {
+    "panel_6x3": "Panneau 6x3 (une face)",
+    "panel_4x3": "Panneau 4x3 (une face)",
+    "presence_plus": "Présence Plus (une face)",
+    "news_board": "News board"
+  },
+  "placements": {
+    "carousel": "Bannière de l'accueil",
+    "banner": "Bandeau au-dessus du menu"
+  },
+  "contents": {
+    "weeks_one": "bannière site et application : {{count}} semaine",
+    "weeks_other": "bannière site et application : {{count}} semaines",
+    "posts_one": "{{count}} publication sur les réseaux",
+    "posts_other": "{{count}} publications sur les réseaux",
+    "videos_one": "{{count}} vidéo courte sponsorisée",
+    "videos_other": "{{count}} vidéos courtes sponsorisées",
+    "news_board_one": "{{count}} affiche News board",
+    "news_board_other": "{{count}} affiches News board",
+    "panel_6x3_one": "{{count}} panneau 6x3",
+    "panel_6x3_other": "{{count}} panneaux 6x3",
+    "panel_4x3_one": "{{count}} panneau 4x3",
+    "panel_4x3_other": "{{count}} panneaux 4x3",
+    "presence_plus_one": "{{count}} face Présence Plus",
+    "presence_plus_other": "{{count}} faces Présence Plus"
+  },
+  "status": {
+    "requested": "Nouvelle",
+    "reserved": "Réservée, à payer",
+    "paid": "Payée",
+    "running": "Affichée",
+    "ended": "Terminée",
+    "cancelled": "Annulée"
+  },
+  "steps": {
+    "accept": "Accepter et réserver",
+    "pay": "Paiement reçu",
+    "start": "Affiches en place",
+    "end": "Terminer la campagne",
+    "cancel": "Annuler"
+  },
+  "done": {
+    "accept": "Demande acceptée, places réservées",
+    "pay": "Paiement noté",
+    "start": "Campagne en place",
+    "end": "Campagne terminée",
+    "cancel": "Campagne annulée, places libérées",
+    "edit": "Demande modifiée",
+    "photo": "Photo ajoutée",
+    "link": "Annonces mises à jour"
+  },
+  "history": {
+    "request": "demande reçue",
+    "edit": "demande modifiée",
+    "accept": "acceptée, places réservées",
+    "pay": "paiement reçu",
+    "start": "affiches en place",
+    "end": "terminée",
+    "cancel": "annulée"
+  },
+  "campaigns": {
+    "filters": {
+      "open": "En cours",
+      "ended": "Terminées",
+      "cancelled": "Annulées"
+    },
+    "add": "Nouvelle demande",
+    "added": "Demande ajoutée",
+    "create": "Ajouter la demande",
+    "empty": "Aucune campagne ici.",
+    "emptyHint": "Les demandes des artistes et des annonceurs arrivent ici. Vous pouvez aussi ajouter une demande reçue au téléphone.",
+    "choose": "Choisissez une campagne pour voir son détail.",
+    "client": "Nom du client",
+    "phone": "Téléphone",
+    "pack": "Pack",
+    "month": "Mois",
+    "subject": "À promouvoir",
+    "price": "Prix hors taxes",
+    "contents": "Contenu",
+    "agreedPrice": "Prix convenu (FCFA, hors taxes)",
+    "save": "Enregistrer",
+    "booked_one": "{{count}} place réservée",
+    "booked_other": "{{count}} places réservées",
+    "photos": "Photos des affiches posées",
+    "photoAlt": "Affiche posée",
+    "addPhoto": "Ajouter une photo",
+    "photoFirst": "Ajoutez au moins une photo des affiches posées avant de continuer : le client la verra.",
+    "reason": "Motif, montré à l'artiste",
+    "refundWarning": "Cette campagne est déjà payée. Le remboursement se fait à part : rien n'est rendu automatiquement.",
+    "confirmCancel": "Confirmer l'annulation",
+    "history": "Historique"
+  },
+  "report": {
+    "title": "Résultats dans l'application écoute",
+    "none": "Aucune annonce liée. Créez-la dans la page Promotion, puis choisissez-la ici.",
+    "views": "personnes l'ont vue",
+    "clicks": "l'ont touchée",
+    "link": "Lier une annonce de la page Promotion",
+    "choose": "Choisir une annonce",
+    "unlink": "Retirer"
+  },
+  "calendar": {
+    "intro": "Touchez une case pour voir, réserver ou libérer une place.",
+    "support": "Support",
+    "previous": "6 mois avant",
+    "next": "6 mois après",
+    "free": "Libre",
+    "blocked": "Indisponible",
+    "count": "{{taken}} sur {{total}}",
+    "nothing": "Aucune réservation ce mois-là.",
+    "campaign": "Campagne",
+    "for": "Réserver pour qui ?",
+    "book": "Réserver",
+    "release": "Libérer",
+    "booked": "Place réservée",
+    "freed": "Place libérée",
+    "blockedHint": "Ce support n'est pas encore autorisé, ou il est désactivé. Changez-le dans l'onglet Supports.",
+    "emptyHint": "Ajoutez vos supports dans l'onglet Supports : le calendrier se remplira tout seul."
+  },
+  "supports": {
+    "empty": "Aucun support pour le moment.",
+    "emptyHint": "Ajoutez vos vrais panneaux et vos News board. Une face de panneau compte pour un support.",
+    "addTitle": "Ajouter un support",
+    "editTitle": "Modifier le support",
+    "type": "Type",
+    "name": "Nom",
+    "namePlaceholder": "Panneau 4x3 n° 1, face A",
+    "place": "Emplacement",
+    "placePlaceholder": "Quartier, rue, repère",
+    "places": "Nombre d'affiches en même temps",
+    "placesCount_one": "{{count}} place",
+    "placesCount_other": "{{count}} places",
+    "authorizedLabel": "Autorisation d'afficher obtenue",
+    "activeLabel": "Support en service",
+    "hint": "Sans autorisation (mairie, ou commerçant pour un News board), le support ne peut pas être réservé.",
+    "authorized": "Autorisé",
+    "notAuthorized": "Autorisation à obtenir",
+    "inactive": "Désactivé",
+    "add": "Ajouter",
+    "save": "Enregistrer",
+    "edit": "Modifier",
+    "remove": "Supprimer",
+    "removeConfirm": "Supprimer « {{name}} » ?",
+    "added": "Support ajouté",
+    "saved": "Support enregistré",
+    "removed": "Support supprimé"
+  },
+  "rates": {
+    "intro": "Tarifs de vos brochures, en FCFA et hors taxes.",
+    "packs": {
+      "advertiser": "Packs annonceurs, pour un mois",
+      "artist": "Packs artistes, premier mois"
+    },
+    "renewal": "puis {{price}} par mois avec les mêmes affiches",
+    "supports": "Supports seuls",
+    "perMonth": "Par mois",
+    "app": "Application écoute, par annonceur",
+    "week": "1 semaine",
+    "month": "1 mois",
+    "quarter": "3 mois"
+  }
+}

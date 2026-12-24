@@ -1,0 +1,195 @@
+{
+  "eyebrow": "ASRAPA RÉGIE",
+  "tabsLabel": "Régie sections",
+  "loading": "Loading…",
+  "retry": "Try again",
+  "close": "Close",
+  "loadFailed": "The Régie could not load. Check your connection, then try again.",
+  "notReady": "The Régie is not installed on the server yet.",
+  "closed": "The Régie is closed to the public: artists and advertisers cannot see it yet. You can already enter your sites and campaigns.",
+  "titles": {
+    "demandes": "Requests and campaigns",
+    "calendrier": "Booking calendar",
+    "supports": "Your sites",
+    "tarifs": "Rates"
+  },
+  "tabs": {
+    "demandes": "Requests",
+    "calendrier": "Calendar",
+    "supports": "Sites",
+    "tarifs": "Rates"
+  },
+  "audience": {
+    "artist": "Artist",
+    "advertiser": "Advertiser"
+  },
+  "packs": {
+    "proximite": "Proximité",
+    "ville": "Ville",
+    "impact": "Impact",
+    "decouverte": "Découverte",
+    "percee": "Percée",
+    "tete_affiche": "Tête d'affiche"
+  },
+  "types": {
+    "panel_6x3": "6x3 billboard (one side)",
+    "panel_4x3": "4x3 billboard (one side)",
+    "presence_plus": "Présence Plus (one side)",
+    "news_board": "News board"
+  },
+  "placements": {
+    "carousel": "Home banner",
+    "banner": "Strip above the menu"
+  },
+  "contents": {
+    "weeks_one": "website and app banner: {{count}} week",
+    "weeks_other": "website and app banner: {{count}} weeks",
+    "posts_one": "{{count}} social media post",
+    "posts_other": "{{count}} social media posts",
+    "videos_one": "{{count}} sponsored short video",
+    "videos_other": "{{count}} sponsored short videos",
+    "news_board_one": "{{count}} News board poster",
+    "news_board_other": "{{count}} News board posters",
+    "panel_6x3_one": "{{count}} 6x3 billboard",
+    "panel_6x3_other": "{{count}} 6x3 billboards",
+    "panel_4x3_one": "{{count}} 4x3 billboard",
+    "panel_4x3_other": "{{count}} 4x3 billboards",
+    "presence_plus_one": "{{count}} Présence Plus side",
+    "presence_plus_other": "{{count}} Présence Plus sides"
+  },
+  "status": {
+    "requested": "New",
+    "reserved": "Booked, unpaid",
+    "paid": "Paid",
+    "running": "On display",
+    "ended": "Ended",
+    "cancelled": "Cancelled"
+  },
+  "steps": {
+    "accept": "Accept and book",
+    "pay": "Payment received",
+    "start": "Posters are up",
+    "end": "End campaign",
+    "cancel": "Cancel"
+  },
+  "done": {
+    "accept": "Request accepted, places booked",
+    "pay": "Payment recorded",
+    "start": "Campaign is up",
+    "end": "Campaign ended",
+    "cancel": "Campaign cancelled, places released",
+    "edit": "Request updated",
+    "photo": "Photo added",
+    "link": "Ads updated"
+  },
+  "history": {
+    "request": "request received",
+    "edit": "request updated",
+    "accept": "accepted, places booked",
+    "pay": "payment received",
+    "start": "posters are up",
+    "end": "ended",
+    "cancel": "cancelled"
+  },
+  "campaigns": {
+    "filters": {
+      "open": "In progress",
+      "ended": "Ended",
+      "cancelled": "Cancelled"
+    },
+    "add": "New request",
+    "added": "Request added",
+    "create": "Add request",
+    "empty": "No campaign here.",
+    "emptyHint": "Requests from artists and advertisers arrive here. You can also add one received by phone.",
+    "choose": "Choose a campaign to see its details.",
+    "client": "Client name",
+    "phone": "Phone",
+    "pack": "Pack",
+    "month": "Month",
+    "subject": "To promote",
+    "price": "Price before tax",
+    "contents": "Contents",
+    "agreedPrice": "Agreed price (FCFA, before tax)",
+    "save": "Save",
+    "booked_one": "{{count}} place booked",
+    "booked_other": "{{count}} places booked",
+    "photos": "Photos of the posters in place",
+    "photoAlt": "Poster in place",
+    "addPhoto": "Add a photo",
+    "photoFirst": "Add at least one photo of the posters before continuing: the client will see it.",
+    "reason": "Reason, shown to the artist",
+    "refundWarning": "This campaign is already paid. Refunds are handled separately: nothing is returned automatically.",
+    "confirmCancel": "Confirm cancellation",
+    "history": "History"
+  },
+  "report": {
+    "title": "Results in the listener app",
+    "none": "No ad linked. Create it on the Promotion page, then choose it here.",
+    "views": "people saw it",
+    "clicks": "tapped it",
+    "link": "Link an ad from the Promotion page",
+    "choose": "Choose an ad",
+    "unlink": "Remove"
+  },
+  "calendar": {
+    "intro": "Select a cell to view, book or release a place.",
+    "support": "Site",
+    "previous": "6 months earlier",
+    "next": "6 months later",
+    "free": "Free",
+    "blocked": "Unavailable",
+    "count": "{{taken}} of {{total}}",
+    "nothing": "No booking that month.",
+    "campaign": "Campaign",
+    "for": "Book for whom?",
+    "book": "Book",
+    "release": "Release",
+    "booked": "Place booked",
+    "freed": "Place released",
+    "blockedHint": "This site is not authorised yet, or it is disabled. Change it in the Sites tab.",
+    "emptyHint": "Add your sites in the Sites tab: the calendar fills itself."
+  },
+  "supports": {
+    "empty": "No site yet.",
+    "emptyHint": "Add your real billboards and News boards. One side of a billboard counts as one site.",
+    "addTitle": "Add a site",
+    "editTitle": "Edit site",
+    "type": "Type",
+    "name": "Name",
+    "namePlaceholder": "4x3 billboard no. 1, side A",
+    "place": "Location",
+    "placePlaceholder": "District, street, landmark",
+    "places": "Posters at the same time",
+    "placesCount_one": "{{count}} place",
+    "placesCount_other": "{{count}} places",
+    "authorizedLabel": "Display authorisation obtained",
+    "activeLabel": "Site in service",
+    "hint": "Without authorisation (city hall, or the shopkeeper for a News board), the site cannot be booked.",
+    "authorized": "Authorised",
+    "notAuthorized": "Authorisation needed",
+    "inactive": "Disabled",
+    "add": "Add",
+    "save": "Save",
+    "edit": "Edit",
+    "remove": "Delete",
+    "removeConfirm": "Delete “{{name}}”?",
+    "added": "Site added",
+    "saved": "Site saved",
+    "removed": "Site deleted"
+  },
+  "rates": {
+    "intro": "Rates from your brochures, in FCFA before tax.",
+    "packs": {
+      "advertiser": "Advertiser packs, for one month",
+      "artist": "Artist packs, first month"
+    },
+    "renewal": "then {{price}} per month with the same posters",
+    "supports": "Single sites",
+    "perMonth": "Per month",
+    "app": "Listener app, per advertiser",
+    "week": "1 week",
+    "month": "1 month",
+    "quarter": "3 months"
+  }
+}

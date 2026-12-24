@@ -46,6 +46,7 @@ import ViewUser from "./pages/admin/ViewUser";
 import EditUser from "./pages/admin/EditUser";
 import HelpSupport from "./pages/support/HelpSupport";
 import ViewSupportRequest from "./pages/support/ViewSupportRequest";
+import Regie from "./pages/regie/Regie";
 import PromotionManagement from "./pages/promotion/PromotionManagement";
 import AppUpdate from "./pages/app-update/AppUpdate";
 import Settings from "./pages/settings/Settings";
@@ -72,6 +73,7 @@ import { UserRole } from "@/types";
 const MODERATION_ROLES: UserRole[] = ["super_admin", "admin", "moderator"];
 const COMMUNITY_ROLES: UserRole[] = ["super_admin", "admin", "moderator", "analyst"];
 const STUDIO_IA_ROLES: UserRole[] = ["super_admin", "admin"];
+const REGIE_ROLES: UserRole[] = ["super_admin", "admin"];
 const PREPAID_ROLES: UserRole[] = ["super_admin", "admin"];
 const SHOP_ROLES: UserRole[] = ["super_admin", "admin"];
 const RESELLER_ROLES: UserRole[] = ["super_admin"];
@@ -214,6 +216,22 @@ const AppRoutes = () => {
           <ProtectedRoute requiredRoles={STUDIO_IA_ROLES}>
             <CustomLayout>
               <Awards />
+            </CustomLayout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/regie" element={
+          <ProtectedRoute requiredRoles={REGIE_ROLES}>
+            <CustomLayout>
+              <Regie />
+            </CustomLayout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/regie/:tab" element={
+          <ProtectedRoute requiredRoles={REGIE_ROLES}>
+            <CustomLayout>
+              <Regie />
             </CustomLayout>
           </ProtectedRoute>
         } />
