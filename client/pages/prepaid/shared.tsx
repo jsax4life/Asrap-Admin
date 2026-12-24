@@ -8,10 +8,10 @@ import { CommunityApiUnavailableError } from '@/services/communityService';
 // Small building blocks shared by the AsraPa prépayée tabs.
 
 export const inputClass =
-  'h-[42px] px-3.5 rounded-full border border-white/[0.14] bg-black/40 text-white text-sm placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#FF0000] disabled:opacity-60';
+  'h-[42px] px-3.5 rounded-full border border-white/[0.14] !bg-black/40 text-white text-sm placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#FF0000] disabled:opacity-60';
 
 export const textareaClass =
-  'min-h-[80px] px-3.5 py-2.5 rounded-2xl border border-white/[0.14] bg-black/40 text-white text-sm placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#FF0000] resize-none disabled:opacity-60';
+  'min-h-[80px] px-3.5 py-2.5 rounded-2xl border border-white/[0.14] !bg-black/40 text-white text-sm placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#FF0000] resize-none disabled:opacity-60';
 
 export function useFormat() {
   const { i18n } = useTranslation();

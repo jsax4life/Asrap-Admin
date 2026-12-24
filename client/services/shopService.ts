@@ -1,11 +1,11 @@
-import axios from 'axios';
+import axios, { AxiosRequestConfig } from 'axios';
 import { apiClient } from './apiClient';
 import { API_ENDPOINTS } from '@/constants';
 import { CommunityApiUnavailableError } from './communityService';
 
 // Boutique AsraPa (catalogue, produits d'artistes en dépôt-vente, commandes, versements).
-// The /admin/shop/* routes are written but not yet deployed on the server: a 404 means "not connected".
-// Contract: « BOUTIQUE ASRAPA/backend/routes/shopAdminRoutes.js ».
+// The server keeps the shop closed until SHOP_MODULE_ENABLED=true: it then answers 404, shown as "not connected".
+// Contract: routes/shopAdminRoutes.js in the backend.
 
 export type ProductStatus = 'draft' | 'in_review' | 'awaiting_stock' | 'live' | 'sold_out' | 'rejected' | 'archived';
 export type OrderStatus = 'pending_payment' | 'paid' | 'preparing' | 'shipping' | 'delivered' | 'returned' | 'cancelled' | 'refunded';
@@ -19,6 +19,9 @@ export interface ShopOverview {
   artistReservedFcfa: number;
   artistAvailableFcfa: number;
   artistPaidFcfa: number;
+  monthSalesFcfa: number;
+  monthOrders: number;
+  shop: { open: boolean; payment: { card: boolean; mobileMoney: boolean } };
 }
 
 export interface ShopVariant {
@@ -33,10 +36,12 @@ export interface ShopProduct {
   _id: string;
   kind: 'asrapa' | 'artist';
   artist?: string;
+  artistName?: string | null;
   name: string;
   category: string;
   description?: string;
   images: string[];
+  photos: { name: string; url: string }[];
   priceFcfa: number;
   resellerPrices?: { asrashop: number | null; asraexperience: number | null };
   variants: ShopVariant[];
@@ -51,9 +56,29 @@ export interface ShopOrder {
   items: { name: string; variantLabel: string; qty: number; unitPriceFcfa: number; kind: 'asrapa' | 'artist' }[];
   totalFcfa: number;
   status: OrderStatus;
-  delivery: { address: string; phone: string };
+  delivery: { address?: string; phone?: string };
   createdAt: string;
   returnWindowEndsAt?: string;
+  buyerName: string | null;
+  payment: { method: 'mobile_money' | 'card'; operator?: string; paidAt?: string; refundedAt?: string };
+}
+
+export interface PayoutAccount {
+  _id: string;
+  artist: string | null;
+  artistName: string | null;
+  operator: 'airtel' | 'moov';
+  msisdn: string;
+  holderName: string;
+  status: 'pending' | 'verified';
+}
+
+export interface ProductInput {
+  name: string;
+  category: string;
+  description: string;
+  priceFcfa: number;
+  variants?: { label: string; declared: number }[];
 }
 
 export interface PayoutBatch {
@@ -61,7 +86,7 @@ export interface PayoutBatch {
   reference: string;
   status: BatchStatus;
   totalFcfa: number;
-  lines: { artist: string; amountFcfa: number; operator: string }[];
+  lines: { artist: string | null; artistName: string | null; amountFcfa: number; operator: string; msisdn: string; providerRef?: string; paidAt?: string }[];
   createdAt: string;
 }
 
@@ -75,8 +100,9 @@ export interface ShopSettings {
 
 export type Loaded<T> = { data: T | null; unavailable: boolean };
 
+/** Closed shop or missing route; « Produit introuvable » is a real answer and is shown as such. */
 function isNotFound(error: unknown): boolean {
-  return axios.isAxiosError(error) && error.response?.status === 404;
+  return axios.isAxiosError(error) && error.response?.status === 404 && !/introuvable/i.test(error.response.data?.message ?? '');
 }
 
 function errorMessage(error: unknown, fallback: string): string {
@@ -98,9 +124,9 @@ async function get<T>(url: string, params?: Record<string, unknown>): Promise<Lo
   }
 }
 
-async function write<T = unknown>(method: 'post' | 'patch', url: string, body: unknown = {}): Promise<T> {
+async function write<T = unknown>(method: 'post' | 'patch' | 'delete', url: string, body: unknown = {}, config?: AxiosRequestConfig): Promise<T> {
   try {
-    const response = (await apiClient[method](url, body)) as unknown as ApiResponse;
+    const response = (method === 'delete' ? await apiClient.delete(url, config) : await apiClient[method](url, body, config)) as unknown as ApiResponse;
     if (response.status !== 'success') throw new Error(response.message || 'Request failed');
     return response.data as T;
   } catch (error) {
@@ -121,6 +147,27 @@ class ShopService {
     return get<{ products: ShopProduct[] }>(E.PRODUCTS, filters);
   }
 
+  async createProduct(input: ProductInput) {
+    return (await write<{ product: ShopProduct }>('post', E.PRODUCTS, input)).product;
+  }
+
+  updateProduct(id: string, input: ProductInput) {
+    return write('patch', withId(E.PRODUCT, id), input);
+  }
+
+  archive(id: string) {
+    return write('post', withId(E.PRODUCT_ARCHIVE, id));
+  }
+
+  /** The file is sent as is; the server turns it into a light square picture. */
+  addPhoto(id: string, file: File) {
+    return write('post', withId(E.PRODUCT_PHOTOS, id), file, { headers: { 'Content-Type': file.type }, timeout: 60000 });
+  }
+
+  removePhoto(id: string, name: string) {
+    return write('delete', `${withId(E.PRODUCT_PHOTOS, id)}/${encodeURIComponent(name)}`);
+  }
+
   review(id: string, decision: 'approve' | 'reject', reason?: string) {
     return write('post', withId(E.PRODUCT_REVIEW, id), { decision, reason });
   }
@@ -133,8 +180,8 @@ class ShopService {
     return get<{ orders: ShopOrder[] }>(E.ORDERS, status ? { status } : undefined);
   }
 
-  setOrderStatus(id: string, status: OrderStatus, note?: string) {
-    return write('post', withId(E.ORDER_STATUS, id), { status, note });
+  setOrderStatus(id: string, status: OrderStatus, note?: string, restockItems?: boolean) {
+    return write('post', withId(E.ORDER_STATUS, id), { status, note, restockItems });
   }
 
   listBatches() {
@@ -147,6 +194,18 @@ class ShopService {
 
   batchAction(id: string, action: 'approve' | 'send' | 'cancel') {
     return write('post', withId(E.PAYOUT_ACTION, id).replace(':action', action));
+  }
+
+  payLine(batchId: string, artistId: string, reference: string) {
+    return write('post', withId(E.PAYOUT_LINE_PAID, batchId).replace(':artist', encodeURIComponent(artistId)), { reference });
+  }
+
+  listPayoutAccounts(status: 'pending' | 'verified') {
+    return get<{ accounts: PayoutAccount[] }>(E.PAYOUT_ACCOUNTS, { status });
+  }
+
+  verifyPayoutAccount(artistId: string) {
+    return write('post', `${E.PAYOUT_ACCOUNTS}/${encodeURIComponent(artistId)}/verify`);
   }
 
   getSettings() {

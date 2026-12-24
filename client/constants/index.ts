@@ -559,12 +559,17 @@ export const API_ENDPOINTS = {
   SHOP: {
     OVERVIEW: "/admin/shop/overview",
     PRODUCTS: "/admin/shop/products",
+    PRODUCT: "/admin/shop/products/:id",
     PRODUCT_REVIEW: "/admin/shop/products/:id/review",
+    PRODUCT_ARCHIVE: "/admin/shop/products/:id/archive",
+    PRODUCT_PHOTOS: "/admin/shop/products/:id/photos",
     PRODUCT_RECEIVE_STOCK: "/admin/shop/products/:id/receive-stock",
     ORDERS: "/admin/shop/orders",
     ORDER_STATUS: "/admin/shop/orders/:id/status",
     PAYOUTS: "/admin/shop/payouts",
     PAYOUT_ACTION: "/admin/shop/payouts/:id/:action",
+    PAYOUT_LINE_PAID: "/admin/shop/payouts/:id/lines/:artist/paid",
+    PAYOUT_ACCOUNTS: "/admin/shop/payout-accounts",
     SETTINGS: "/admin/shop/settings",
   },
   STUDIO_IA: {

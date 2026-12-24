@@ -5,12 +5,12 @@ import { useAuth } from '@/hooks/useAuth';
 import { shopService, ShopSettings } from '@/services/shopService';
 import { Banner, Field, inputClass, loadError, useRun } from './shared';
 
-// Proposed values from the architecture note; the server keeps null for « à fixer ».
-const PROPOSED: ShopSettings = {
-  artistCommissionRate: 0.25,
-  returnWindowDays: null,
-  payoutFrequency: null,
-  deliveryFeeFcfa: null,
+// Values decided on 24/12/2026, shown until the server answers; null means « à fixer ».
+const DECIDED: ShopSettings = {
+  artistCommissionRate: 0.15,
+  returnWindowDays: 3,
+  payoutFrequency: 'monthly',
+  deliveryFeeFcfa: 1000,
   paymentTimeoutMinutes: 30,
 };
 
@@ -26,7 +26,7 @@ export default function RulesTab() {
   const { user } = useAuth();
   const { run, busy } = useRun();
   const canEdit = user?.role === 'super_admin';
-  const [settings, setSettings] = useState<ShopSettings>(PROPOSED);
+  const [settings, setSettings] = useState<ShopSettings>(DECIDED);
   const [connected, setConnected] = useState(false);
 
   useEffect(() => {

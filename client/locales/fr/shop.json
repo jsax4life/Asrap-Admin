@@ -23,12 +23,12 @@
     "vue": "Chiffres tirés du serveur",
     "catalogue": "Le prix en ligne est le prix conseillé",
     "artistes": "Un produit passe en ligne après réception du stock",
-    "commandes": "Une commande n'existe qu'après la confirmation de l'opérateur",
+    "commandes": "Une commande n'arrive ici qu'une fois payée",
     "versements": "Un lot est préparé par un admin et approuvé par un autre",
     "points": "Document des paliers du 26/10/2026",
     "regles": "Modifiable par le super administrateur seulement"
   },
-  "notConnectedBanner": "Le serveur de la boutique n'est pas encore connecté : les chiffres affichent « — » et les actions sont désactivées.",
+  "notConnectedBanner": "La boutique est encore fermée sur le serveur : les chiffres affichent « — » et les actions sont désactivées.",
   "toFix": "À fixer",
   "errors": {
     "loadFailed": "Impossible de charger les données",
@@ -49,12 +49,23 @@
     "todo": {
       "receive": "Réceptionner la commande fournisseur",
       "receiveText": "194 articles à compter et à répartir : 10 points de vente et 2 équivalents de stock en ligne.",
-      "rules": "Arrêter les règles des artistes",
-      "rulesText": "Commission, délai de retour, fréquence des versements : propositions en attente.",
-      "delivery": "Fixer la livraison",
-      "deliveryText": "Par TMA, retrait chez un revendeur, ou les deux ; prix payé par le client."
+      "rules": "Fixer les règles",
+      "rulesText": "Prix de la livraison et délai de retour : la boutique attend ces deux réponses pour ouvrir.",
+      "orders": "Traiter les commandes",
+      "ordersText": "{{n}} commande(s) payée(s) à préparer ou à livrer.",
+      "review": "Vérifier les produits d'artistes",
+      "reviewText": "{{n}} produit(s) à vérifier.",
+      "stock": "Compter le stock reçu",
+      "stockText": "{{n}} produit(s) validé(s) en attente de leur stock.",
+      "payouts": "Verser les parts des artistes",
+      "payoutsText": "{{n}} FCFA prêts à être versés."
     },
-    "badges": { "todo": "À faire", "gap": "Écart", "proposal": "Proposition", "decide": "À décider" },
+    "badges": {
+      "todo": "À faire",
+      "gap": "Écart",
+      "proposal": "Proposition",
+      "decide": "À décider"
+    },
     "splitTitle": "Répartition de la commande fournisseur",
     "split": {
       "phones": "Téléphones",
@@ -62,14 +73,40 @@
       "wired": "Écouteurs filaires",
       "wireless": "Écouteurs sans fil"
     },
-    "splitSource": "Source : bon de commande « ASRAPA SHOP 194 articles » du 26/10/2026."
+    "splitSource": "Source : bon de commande « ASRAPA SHOP 194 articles » du 26/10/2026.",
+    "sales": "VENTES DU MOIS",
+    "salesCaption": "{{n}} commande(s) payée(s), livraison comprise",
+    "paymentsOff": "Période d’essai : la boutique est visible, mais les paiements sont éteints. Personne ne peut encore commander.",
+    "closed": "La boutique ne prend pas encore de commandes : fixez le prix de la livraison et le délai de retour dans « Règles »."
   },
   "catalogue": {
-    "filters": { "all": "Tout", "phone": "Téléphones", "accessory": "Accessoires", "subscription": "Abonnements" },
+    "filters": {
+      "all": "Tout",
+      "phone": "Téléphones",
+      "accessory": "Accessoires",
+      "subscription": "Abonnements"
+    },
     "search": "Rechercher une référence",
-    "columns": { "product": "Produit", "price": "Prix conseillé", "asrashop": "Cession AsraShop", "asraexperience": "Cession AsraExperience", "ordered": "Commandés", "state": "État" },
-    "types": { "phone": "Téléphone", "accessory": "Accessoire", "subscription": "Abonnement" },
-    "states": { "ordered": "En commande", "offKit": "Hors kit", "priceGap": "Écart de prix", "missing": "Absent du serveur", "onServer": "Prix en place" },
+    "columns": {
+      "product": "Produit",
+      "price": "Prix conseillé",
+      "asrashop": "Cession AsraShop",
+      "asraexperience": "Cession AsraExperience",
+      "ordered": "Commandés",
+      "state": "État"
+    },
+    "types": {
+      "phone": "Téléphone",
+      "accessory": "Accessoire",
+      "subscription": "Abonnement"
+    },
+    "states": {
+      "ordered": "En commande",
+      "offKit": "Hors kit",
+      "priceGap": "Écart de prix",
+      "missing": "Absent du serveur",
+      "onServer": "Prix en place"
+    },
     "serverPrice": "Serveur : {{price}}",
     "empty": "Aucun produit ne correspond.",
     "gapTitle": "Tarifs des abonnements alignés.",
@@ -77,7 +114,13 @@
     "source": "Référence : document des paliers et bon de commande du 26/10/2026 (prix d'Abidjan, à vérifier à N'Djamena). « — » : prix non fixé. Le Nokia 5310 figure dans le bon de commande mais dans aucun kit revendeur."
   },
   "artists": {
-    "filters": { "in_review": "À vérifier", "awaiting_stock": "Stock à réceptionner", "live": "En ligne", "rejected": "Refusés" },
+    "filters": {
+      "in_review": "À vérifier",
+      "awaiting_stock": "Stock à réceptionner",
+      "live": "En ligne",
+      "rejected": "Refusés",
+      "sold_out": "Épuisés"
+    },
     "empty": "Aucun produit d'artiste dans cette liste.",
     "emptyText": "Quand un artiste envoie un produit depuis « Ma boutique », il arrive ici. Il passe en ligne après vérification et réception de son stock.",
     "checklistTitle": "Grille de vérification",
@@ -88,8 +131,8 @@
       "rightsText": "L'artiste a coché l'engagement et rien n'indique un visuel d'autrui.",
       "price": "Prix",
       "priceText": "Cohérent avec le produit ; part de l'artiste calculée automatiquement.",
-      "stock": "Stock reçu",
-      "stockText": "Quantités comptées par taille, identiques à la déclaration."
+      "quantities": "Quantités",
+      "quantitiesText": "Raisonnables par taille. Vous les compterez à la réception du stock."
     },
     "approve": "Valider",
     "reject": "Refuser avec un motif",
@@ -111,7 +154,7 @@
       "returned": "Retours"
     },
     "hints": {
-      "paid": "Paiement mobile money confirmé",
+      "paid": "Paiement confirmé",
       "preparing": "Articles sortis du stock",
       "shipping": "Confiées au livreur",
       "delivered": "Délai de retour en cours",
@@ -123,7 +166,22 @@
       "shipping": "Marquer livrée"
     },
     "moved": "Commande mise à jour",
-    "note": "Une commande livrée libère la part de l'artiste à la fin du délai de retour."
+    "note": "Une commande livrée libère la part de l'artiste à la fin du délai de retour.",
+    "payment": {
+      "card": "Carte AsraPa",
+      "mobile_money": "Mobile money"
+    },
+    "refund": "Annuler et rembourser",
+    "return": "Retour du client",
+    "closing": {
+      "refunded": "Annuler et rembourser {{reference}}",
+      "returned": "Retour de {{reference}}",
+      "card": "{{amount}} reviennent tout de suite sur la carte AsraPa du client, livraison comprise.",
+      "byHand": "{{amount}} : l'argent ne revient pas tout seul. Remboursez le client par mobile money, à la main.",
+      "reason": "Motif (obligatoire)",
+      "restock": "Les articles sont revenus en bon état : les remettre en vente",
+      "confirm": "Confirmer"
+    }
   },
   "payouts": {
     "reserved": "EN RÉSERVE",
@@ -137,10 +195,27 @@
     "prepared": "Lot préparé",
     "empty": "Aucun lot pour l'instant.",
     "emptyText": "Un lot regroupe toutes les parts prêtes à verser. Il est préparé par un admin, approuvé par un autre, puis envoyé par mobile money.",
-    "status": { "draft": "À approuver", "approved": "Approuvé", "sent": "Envoyé", "cancelled": "Annulé" },
-    "actions": { "approve": "Approuver", "send": "Envoyer", "cancel": "Annuler" },
+    "status": {
+      "draft": "À approuver",
+      "approved": "Approuvé",
+      "sent": "Envoyé",
+      "cancelled": "Annulé"
+    },
+    "actions": {
+      "approve": "Approuver",
+      "send": "Envoyer",
+      "cancel": "Annuler"
+    },
     "done": "Lot mis à jour",
-    "artists": "{{n}} artiste(s)"
+    "artists": "{{n}} artiste(s)",
+    "accountsTitle": "Numéros à vérifier",
+    "accountsText": "Appelez l'artiste avant de valider : c'est sur ce numéro que son argent partira.",
+    "verify": "Numéro vérifié",
+    "accountVerified": "Numéro vérifié",
+    "byHand": "L'envoi automatique n'est pas encore branché : versez chaque part par Airtel Money ou Moov Money, puis recopiez la référence de l'opérateur.",
+    "reference": "Référence de l'opérateur",
+    "markPaid": "Marquer versé",
+    "linePaid": "Versement noté"
   },
   "outlets": {
     "deposit": "Caution",
@@ -154,14 +229,30 @@
     "listEmpty": "Aucun point de vente ouvert.",
     "listText": "Premiers points prévus : 10 AsraExperience, 2 par arrondissement de N'Djamena et 4 dans le 7e.",
     "tiers": {
-      "point": { "entry": "15 000 FCFA de crédit AsraPa", "share": "Commission fixe par service", "furniture": "Kit de visibilité" },
-      "shop": { "entry": "15 000 FCFA de crédit + 97 800 FCFA d'accessoires", "share": "50 % de la marge brute", "furniture": "Présentoir de comptoir" },
-      "experience": { "entry": "15 000 FCFA de crédit + 177 900 FCFA de produits", "share": "65 % de la marge brute", "furniture": "Borne au sol" },
-      "signature": { "entry": "En standby", "share": "Exploité par AsraPa", "furniture": "Showroom dédié" }
+      "point": {
+        "entry": "15 000 FCFA de crédit AsraPa",
+        "share": "Commission fixe par service",
+        "furniture": "Kit de visibilité"
+      },
+      "shop": {
+        "entry": "15 000 FCFA de crédit + 97 800 FCFA d'accessoires",
+        "share": "50 % de la marge brute",
+        "furniture": "Présentoir de comptoir"
+      },
+      "experience": {
+        "entry": "15 000 FCFA de crédit + 177 900 FCFA de produits",
+        "share": "65 % de la marge brute",
+        "furniture": "Borne au sol"
+      },
+      "signature": {
+        "entry": "En standby",
+        "share": "Exploité par AsraPa",
+        "furniture": "Showroom dédié"
+      }
     }
   },
   "rules": {
-    "banner": "Ces règles sont des propositions de la note d'architecture du 26/10/2026. Seul un super administrateur peut les modifier ; chaque changement est enregistré.",
+    "banner": "Règles décidées le 24/12/2026. Seul un super administrateur peut les modifier ; chaque changement est enregistré.",
     "artistsTitle": "Produits des artistes",
     "commission": "Commission AsraPa",
     "commissionText": "Prélevée sur le prix de chaque article vendu en dépôt-vente.",
@@ -169,7 +260,10 @@
     "returnWindowText": "La part de l'artiste reste en réserve pendant ce délai après la livraison.",
     "frequency": "Fréquence des versements",
     "frequencyText": "Date fixe à laquelle les parts prêtes sont versées.",
-    "frequencies": { "weekly": "Chaque semaine", "monthly": "Chaque mois" },
+    "frequencies": {
+      "weekly": "Chaque semaine",
+      "monthly": "Chaque mois"
+    },
     "deliveryTitle": "Prix et livraison",
     "deliveryFee": "Prix de la livraison à N'Djamena",
     "deliveryFeeText": "Montant fixe ajouté à chaque commande, payé par le client.",
@@ -183,5 +277,55 @@
     "save": "Enregistrer les règles",
     "saved": "Règles enregistrées",
     "superAdminOnly": "Réservé au super administrateur"
+  },
+  "products": {
+    "title": "Produits AsraPa",
+    "add": "Ajouter un produit",
+    "edit": "Modifier",
+    "name": "Nom",
+    "category": "Catégorie",
+    "price": "Prix",
+    "sizes": "Tailles ou couleurs, séparées par des virgules",
+    "sizesHint": "S, M, L, XL (vide : un seul modèle)",
+    "single": "Unique",
+    "description": "Description",
+    "save": "Enregistrer",
+    "close": "Fermer",
+    "created": "Produit créé : ajoutez ses photos, puis son stock",
+    "saved": "Produit enregistré",
+    "nameRequired": "Donnez un nom au produit",
+    "priceInvalid": "Prix en FCFA, 500 au moins",
+    "inStock": "{{n}} en stock",
+    "received": "Quantité reçue : {{label}}",
+    "empty": "Aucun produit AsraPa pour l'instant.",
+    "emptyText": "Ajoutez un produit, ses photos, puis comptez son stock : il apparaît alors dans l'application.",
+    "archive": "Retirer de la vente",
+    "archiveConfirm": "Retirer « {{name}} » de la vente ? Il ne sera plus visible dans l'application.",
+    "archived": "Produit retiré de la vente",
+    "photoAdd": "Ajouter une photo",
+    "photoAdded": "Photo ajoutée",
+    "photoRemove": "Retirer cette photo",
+    "photoRemoved": "Photo retirée",
+    "photoInvalid": "Image JPG, PNG ou WebP, 5 Mo au plus",
+    "photoAlt": "Photo {{n}} de {{name}}",
+    "noPhoto": "Aucune photo",
+    "categories": {
+      "phone": "Téléphone",
+      "accessory": "Accessoire",
+      "tshirt": "T-shirt",
+      "cap": "Casquette",
+      "sweat": "Sweat",
+      "poster": "Affiche",
+      "other": "Autre"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "in_review": "À vérifier",
+      "awaiting_stock": "Attend le stock",
+      "live": "En vente",
+      "sold_out": "Épuisé",
+      "rejected": "Refusé",
+      "archived": "Retiré"
+    }
   }
 }
