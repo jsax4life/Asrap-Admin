@@ -6,6 +6,9 @@ import { prepaidService, PrepaidCard, CardLedger } from '@/services/prepaidServi
 import { CARD_TONE } from './CardsTab';
 import { Field, RowButton, inputClass, loadError, textareaClass, useFormat, useRun } from './shared';
 
+// Un paiement se corrige par « Rembourser », qui retire aussi l'abonnement.
+const REVERSIBLE = ['topup_mobile_money', 'topup_scratch', 'topup_gift', 'gift_purchase', 'adjustment'];
+
 type Correction =
   | { kind: 'reverse'; id: string; label: string }
   | { kind: 'credit'; id: string; label: string }
@@ -106,7 +109,7 @@ export default function ClaimsTab() {
                     <span className="tabular-nums text-white">{sign(e.direction)}{f.fcfa(e.amount)}</span>
                     <span className="truncate text-[#C4C4C4]">{e.txnId}</span>
                     <span>
-                      {e.type !== 'reversal' && (
+                      {REVERSIBLE.includes(e.type) && (
                         <PillButton size="sm" variant="outline" onClick={() => setCorrection({ kind: 'reverse', id: e.txnId, label: `${t(`claims.types.${e.type}`, e.type)} · ${f.fcfa(e.amount)}` })}>
                           {t('claims.reverse')}
                         </PillButton>

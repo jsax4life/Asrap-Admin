@@ -198,10 +198,8 @@
     }
   },
   "userDetail": {
-    "ageAndMember": "Age: {{age}} • Member since {{date}}",
     "songsLiked": "{{count}} liked songs",
     "playlistsCreated": "{{count}} playlists created",
-    "totalPlayTime": "{{time}} total listening time",
     "tabs": {
       "overview": "Overview",
       "playlists": "Playlists",
@@ -218,8 +216,32 @@
     "statTotalPlayTime": "Total listening time",
     "userPlaylists": "User's playlists",
     "noPlaylists": "No playlists yet",
-    "songsAndDuration": "{{count}} songs • {{duration}}",
     "createdOn": "Created on {{date}}",
-    "noActivity": "No recent activity"
+    "noActivity": "No recent activity",
+    "notFound": "User not found. The account may have been deleted.",
+    "member": "Member since {{date}}",
+    "age": "{{count}} years old",
+    "plays": "Plays",
+    "hint": "Plays are counted since AsraPa’s listening log was opened.",
+    "never": "No play counted",
+    "hours": "{{h}} h {{m}} min",
+    "minutes": "{{m}} min",
+    "songs_one": "{{count}} song",
+    "songs_other": "{{count}} songs"
+  },
+  "users": {
+    "city": "City",
+    "unknown": "Not provided",
+    "loadFailed": "Could not load users.",
+    "retry": "Try again",
+    "loading": "Loading…",
+    "results_one": "{{count}} user",
+    "results_other": "{{count}} users",
+    "search": "Search by name or email",
+    "sort": {
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "name": "Name, A to Z"
+    }
   }
 }

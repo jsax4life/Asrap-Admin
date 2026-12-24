@@ -17,17 +17,11 @@ const EMPTY: PrepaidSettings = {
   pinRequired: false,
   giftAmounts: [],
   giftValidityMonths: null,
-  tipMin: null,
-  tipMax: null,
-  artistPlanPrices: { single: null, ep_album: null, annual: null },
-  promotionPrice: null,
 };
 
 type NumKey = 'maxBalance' | 'topupMin' | 'topupMax' | 'dailyTopupMax' | 'scratchValidityMonths' | 'maxCodeAttempts' | 'pinMaxAttempts'
-  | 'giftValidityMonths' | 'tipMin' | 'tipMax' | 'promotionPrice';
+  | 'giftValidityMonths';
 const LIMITS: NumKey[] = ['maxBalance', 'topupMin', 'topupMax', 'dailyTopupMax', 'scratchValidityMonths', 'maxCodeAttempts', 'pinMaxAttempts'];
-const GIFTS: NumKey[] = ['giftValidityMonths', 'tipMin', 'tipMax'];
-const PLANS = ['single', 'ep_album', 'annual'] as const;
 
 // Only the two roles that can open this page.
 const ROLES = ['super_admin', 'admin'] as const;
@@ -64,7 +58,7 @@ export default function RulesTab() {
       .getSettings()
       .then((r) => {
         if (!r.data) return;
-        const s = { ...EMPTY, ...r.data.settings, artistPlanPrices: { ...EMPTY.artistPlanPrices, ...r.data.settings.artistPlanPrices } };
+        const s = { ...EMPTY, ...r.data.settings };
         setSettings(s);
         setGiftText(s.giftAmounts.join(', '));
         setConnected(true);
@@ -84,7 +78,7 @@ export default function RulesTab() {
   const save = () =>
     run(
       () => prepaidService.saveSettings({
-        ...settings,
+        ...Object.fromEntries((Object.keys(EMPTY) as (keyof PrepaidSettings)[]).map((k) => [k, settings[k]])),
         giftAmounts: giftText.split(/[,;]/).map((x) => toNumber(x)).filter((x): x is number => x != null),
       }),
       t('rules.saved')
@@ -107,24 +101,11 @@ export default function RulesTab() {
           <Field label={t('rules.giftFields.giftAmounts')}>
             <input value={giftText} placeholder={t('toFix')} disabled={disabled} onChange={(e) => setGiftText(e.target.value)} className={inputClass} />
           </Field>
-          {GIFTS.map((k) => numField(k, t(`rules.giftFields.${k}`)))}
+          {numField('giftValidityMonths', t('rules.giftFields.giftValidityMonths'))}
         </Card>
 
         <Card className="p-5 flex flex-col gap-3">
           <CardTitle>{t('rules.pricesTitle')}</CardTitle>
-          {PLANS.map((plan) => (
-            <Field key={plan} label={t(`rules.priceFields.${plan}`)}>
-              <input
-                inputMode="numeric"
-                value={settings.artistPlanPrices[plan] ?? ''}
-                placeholder={t('toFix')}
-                disabled={disabled}
-                onChange={(e) => setSettings((p) => ({ ...p, artistPlanPrices: { ...p.artistPlanPrices, [plan]: toNumber(e.target.value) } }))}
-                className={inputClass}
-              />
-            </Field>
-          ))}
-          {numField('promotionPrice', t('rules.priceFields.promotionPrice'))}
           <PendingNote>{t('rules.pricesNote')}</PendingNote>
         </Card>
       </div>

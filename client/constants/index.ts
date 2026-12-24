@@ -31,6 +31,7 @@ import {
   Store,
   PieChart,
   Radio,
+  Podcast,
   Smartphone,
 } from "lucide-react";
 
@@ -203,6 +204,14 @@ export const MENU_ITEMS: MenuItem[] = [
     section: "new",
   },
   {
+    id: "podcasts",
+    label: "Podcasts et sketchs",
+    icon: "Podcast",
+    path: "/podcasts",
+    roles: ["super_admin", "admin", "moderator"],
+    section: "new",
+  },
+  {
     id: "resellers",
     label: "Revendeurs",
     icon: "Store",
@@ -354,6 +363,7 @@ export const ICON_MAP = {
   Store,
   PieChart,
   Radio,
+  Podcast,
   Smartphone,
 };
 
@@ -395,11 +405,8 @@ export const API_ENDPOINTS = {
     CHANGE_PASSWORD: "/admin/auth/change-password",
   },
   USERS: {
-    LIST: "/users",
-    CREATE: "/users",
-    UPDATE: "/users/:id",
-    DELETE: "/users/:id",
-    BULK_DELETE: "/users/bulk-delete",
+    LIST: "/admin/users",
+    DETAIL: "/admin/users/:id",
   },
   ARTISTS: {
     LIST: "/artists",
@@ -506,6 +513,25 @@ export const API_ENDPOINTS = {
     BATCHES: "/admin/card/batches",
     BATCH_ACTION: "/admin/card/batches/:id/:action",
     SETTINGS: "/admin/card/settings",
+  },
+  PODCASTS: {
+    MODERATION: "/admin/podcasts/moderation",
+    APPROVE: "/admin/podcasts/episodes/:id/approve",
+    REJECT: "/admin/podcasts/episodes/:id/reject",
+    REPORTS: "/admin/podcasts/reports",
+    KEEP: "/admin/podcasts/episodes/:id/keep",
+    SHOWS: "/admin/podcasts/shows",
+    SHOW: "/admin/podcasts/shows/:id",
+    PAYMENT: "/admin/podcasts/episodes/:id/payment",
+  },
+  ACCOUNTING: {
+    OVERVIEW: "/admin/accounting",
+    YEAR: "/admin/accounting/year",
+    ENTRIES: "/admin/accounting/entries",
+    ARTIST_PAYOUTS: "/admin/accounting/artist-payouts",
+    AGENT_PAYMENTS: "/admin/accounting/agent-payments",
+    PAYOUTS: "/admin/accounting/payouts",
+    CANCEL_PAYOUT: "/admin/accounting/payouts/:id/cancel",
   },
   REPLAY: {
     MODERATION: "/admin/replay/moderation",

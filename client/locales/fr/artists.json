@@ -198,10 +198,8 @@
     }
   },
   "userDetail": {
-    "ageAndMember": "Âge : {{age}} • Membre depuis {{date}}",
     "songsLiked": "{{count}} titres aimés",
     "playlistsCreated": "{{count}} playlists créées",
-    "totalPlayTime": "{{time}} de temps d'écoute total",
     "tabs": {
       "overview": "Aperçu",
       "playlists": "Playlists",
@@ -218,8 +216,32 @@
     "statTotalPlayTime": "Temps d'écoute total",
     "userPlaylists": "Playlists de l'utilisateur",
     "noPlaylists": "Aucune playlist pour le moment",
-    "songsAndDuration": "{{count}} titres • {{duration}}",
     "createdOn": "Créée le {{date}}",
-    "noActivity": "Aucune activité récente"
+    "noActivity": "Aucune activité récente",
+    "notFound": "Utilisateur introuvable. Le compte a peut-être été supprimé.",
+    "member": "Membre depuis le {{date}}",
+    "age": "{{count}} ans",
+    "plays": "Écoutes",
+    "hint": "Les écoutes sont comptées depuis l’ouverture du journal des écoutes d’AsraPa.",
+    "never": "Aucune écoute comptée",
+    "hours": "{{h}} h {{m}} min",
+    "minutes": "{{m}} min",
+    "songs_one": "{{count}} titre",
+    "songs_other": "{{count}} titres"
+  },
+  "users": {
+    "city": "Ville",
+    "unknown": "Non renseigné",
+    "loadFailed": "Impossible de charger les utilisateurs.",
+    "retry": "Réessayer",
+    "loading": "Chargement…",
+    "results_one": "{{count}} utilisateur",
+    "results_other": "{{count}} utilisateurs",
+    "search": "Rechercher par nom ou e-mail",
+    "sort": {
+      "newest": "Les plus récents",
+      "oldest": "Les plus anciens",
+      "name": "Nom, de A à Z"
+    }
   }
 }

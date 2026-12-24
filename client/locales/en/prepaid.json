@@ -240,7 +240,7 @@
     "empty": "No operation",
     "topupsTitle": "Top-ups",
     "paymentsTitle": "Payments",
-    "reverse": "Reverse entry",
+    "reverse": "Reverse",
     "credit": "Credit",
     "refund": "Refund",
     "correctionTitle": "Correct the operation",
@@ -282,21 +282,13 @@
       "pinMaxAttempts": "PIN attempts before lock",
       "pinRequired": "PIN required to pay"
     },
-    "giftsTitle": "Gift cards and tips",
+    "giftsTitle": "Gift cards",
     "giftFields": {
       "giftAmounts": "Gift card amounts (FCFA, comma separated)",
-      "giftValidityMonths": "Gift code validity (months)",
-      "tipMin": "Minimum tip (FCFA)",
-      "tipMax": "Maximum tip (FCFA)"
+      "giftValidityMonths": "Gift code validity (months)"
     },
-    "pricesTitle": "FCFA prices of artist products",
-    "priceFields": {
-      "single": "Single plan",
-      "ep_album": "EP or album plan",
-      "annual": "Annual plan",
-      "promotionPrice": "Promoting a track"
-    },
-    "pricesNote": "Premium and Family subscriptions: server prices, not editable here.",
+    "pricesTitle": "Subscription and package prices",
+    "pricesNote": "Listener subscriptions and artist packages use the official website prices. The card follows them, nothing to enter here.",
     "note": "These values are set with the lawyer before launch. While empty, no top-up is accepted. Every change is logged.",
     "save": "Save the rules",
     "saved": "Rules saved",

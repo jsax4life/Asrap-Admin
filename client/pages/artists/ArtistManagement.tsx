@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { artistService, type ArtistItem } from '@/services/artistService';
 import { useAuth } from '@/hooks/useAuth';
 import { CopyContactsDialog } from './CopyContactsDialog';
+import UsersTab from './UsersTab';
 import { LanguageToggle } from '@/components/common/LanguageToggle';
 import {
   AlertDialog,
@@ -22,15 +23,6 @@ type ArtistStatusFilter = 'active' | 'deactivated';
 type ArtistAction = 'deactivate' | 'reactivate' | 'delete';
 
 // API-backed state for artists
-
-// Utilisateurs (à connecter au service backend)
-const mockUsers: {
-  id: string;
-  name: string;
-  age: number;
-  playlistsCreated: number;
-  songsLiked: number;
-}[] = [];
 
 const ArtistManagement = () => {
   const { t } = useTranslation('artists');
@@ -55,10 +47,6 @@ const ArtistManagement = () => {
 
   const handleArtistClick = (artistId: string) => {
     navigate(`/artist-management/${artistId}`);
-  };
-
-  const handleUserClick = (userId: string) => {
-    navigate(`/user-management/${userId}`);
   };
 
   const loadArtists = useCallback(async () => {
@@ -118,10 +106,6 @@ const ArtistManagement = () => {
   const isArtistDeactivated = (artist: ArtistItem) =>
     artist.isDeleted === true || artist.isActive === false;
 
-  const filteredUsers = mockUsers.filter(user =>
-    user.name.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
   const formatNumber = (num: number) => {
     return num.toLocaleString();
   };
@@ -158,7 +142,7 @@ const ArtistManagement = () => {
                 type="text"
                 placeholder={t('shared.searchPlaceholder')}
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => { setCurrentPage(1); setSearchQuery(e.target.value); }}
                 className="bg-asra-gray-800 text-white pl-10 pr-4 py-2 rounded-lg border border-asra-gray-700 focus:outline-none focus:border-asra-red w-64"
               />
             </div>
@@ -274,14 +258,14 @@ const ArtistManagement = () => {
           </div>
         )}
 
+        {activeTab === 'users' ? <UsersTab search={searchQuery} /> : (
+        <>
         {/* Table */}
         <div className="bg-asra-gray-900 rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1050px]">
               <thead className="bg-asra-gray-800">
                 <tr>
-                  {activeTab === 'artists' ? (
-                    <>
                       <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider">
                         {t('management.table.artistId')}
                       </th>
@@ -306,34 +290,13 @@ const ArtistManagement = () => {
                       <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider">
                         {t('management.table.songCount')}
                       </th>
-                    </>
-                  ) : (
-                    <>
-                      <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider">
-                        {t('management.table.userId')}
-                      </th>
-                      <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider">
-                        {t('management.table.userName')}
-                      </th>
-                      <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider">
-                        {t('management.table.age')}
-                      </th>
-                      <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider">
-                        {t('management.table.playlistsCreated')}
-                      </th>
-                      <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider">
-                        {t('management.table.songsLiked')}
-                      </th>
-                    </>
-                  )}
                   <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider whitespace-nowrap sticky right-0 bg-background">
                     {t('management.table.actions')}
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-asra-gray-800">
-                {activeTab === 'artists' ? (
-                  artists.length === 0 && !loading ? (
+                {artists.length === 0 && !loading ? (
                     <tr>
                       <td colSpan={9} className="px-6 py-12 text-center text-asra-gray-400 text-sm">
                         {statusFilter === 'active' ? t('management.table.noArtistsActive') : t('management.table.noArtistsDeactivated')}
@@ -451,41 +414,6 @@ const ArtistManagement = () => {
                       </td>
                     </tr>
                   );})
-                  )
-                ) : filteredUsers.length === 0 ? (
-                  <tr>
-                    <td colSpan={6} className="px-6 py-12 text-center text-asra-gray-400 text-sm">
-                      {t('management.table.noUsers')}
-                    </td>
-                  </tr>
-                ) : (
-                  filteredUsers.map((user, index) => (
-                    <tr key={index} className="hover:bg-asra-gray-800 transition-colors">
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-asra-gray-300">
-                        {user.id}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span className="text-sm font-medium text-white">{user.name}</span>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-asra-gray-300">
-                        {user.age}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-asra-gray-300">
-                        {user.playlistsCreated}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-asra-gray-300">
-                        {formatNumber(user.songsLiked)}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <button
-                          onClick={() => handleUserClick(user.id)}
-                          className="bg-asra-red text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-600 transition-colors"
-                        >
-                          {t('shared.view')}
-                        </button>
-                      </td>
-                    </tr>
-                  ))
                 )}
               </tbody>
             </table>
@@ -516,6 +444,8 @@ const ArtistManagement = () => {
             {t('management.pagination.pageOf', { current: currentPage, total: totalPages })}
           </div>
         </div>
+        </>
+        )}
       </div>
 
       <AlertDialog open={!!actionTarget} onOpenChange={(open) => !open && !actionLoading && setActionTarget(null)}>

@@ -1,0 +1,115 @@
+{
+  "eyebrow": "PODCASTS ET SKETCHS",
+  "tabsLabel": "Sections des podcasts",
+  "tabs": {
+    "moderation": "À écouter",
+    "signalements": "Signalements",
+    "emissions": "Émissions"
+  },
+  "titles": {
+    "moderation": "Épisodes à écouter",
+    "signalements": "Épisodes signalés",
+    "emissions": "Toutes les émissions"
+  },
+  "asides": {
+    "moderation": "Écoutez avant de décider. Rien n’est publié sans votre accord.",
+    "signalements": "Signalés par les auditeurs. Écoutez avant de décider.",
+    "emissions": "Masquer une émission ou corriger sa catégorie."
+  },
+  "unavailable": "Les podcasts ne sont pas encore ouverts sur le serveur.",
+  "cancel": "Annuler",
+  "retry": "Réessayer",
+  "loadError": "Chargement impossible. Vérifiez votre connexion.",
+  "kind": {
+    "podcast": "Podcast",
+    "sketch": "Sketch"
+  },
+  "by": "par {{name}}",
+  "sent": "Envoyé le {{date}}",
+  "published": "Publié le {{date}}",
+  "plays_one": "{{count}} écoute",
+  "plays_other": "{{count}} écoutes",
+  "noAudio": "Fichier audio indisponible.",
+  "showHidden": "Émission masquée : même accepté, l’épisode ne sera pas visible.",
+  "moderation": {
+    "count": "{{count}} en attente",
+    "empty": "Aucun épisode en attente. Tout est à jour.",
+    "approve": "Accepter",
+    "reject": "Refuser",
+    "approved": "Épisode accepté. Il paraîtra dès que le créateur aura payé.",
+    "rejected": "Épisode refusé. Le créateur voit le motif.",
+    "published": "Épisode publié. Les abonnés de l’émission sont prévenus."
+  },
+  "payment": {
+    "processing": "Paiement en cours chez l’intégrateur",
+    "due": "Pas encore payé",
+    "waiting": "Chaque épisode paraît tout seul dès que l’intégrateur confirme le paiement. Un épisode refusé ne coûte rien au créateur.",
+    "confirm": "Confirmer un paiement",
+    "help": "À utiliser seulement si le paiement est visible chez l’intégrateur et qu’il n’est pas arrivé ici.",
+    "reference": "Référence du paiement chez l’intégrateur",
+    "save": "Confirmer le paiement",
+    "done": "Paiement confirmé. L’épisode est en ligne.",
+    "title": "Acceptés, en attente de paiement",
+    "count_one": "{{count}} épisode accepté, à payer",
+    "count_other": "{{count}} épisodes acceptés, à payer"
+  },
+  "reports": {
+    "count_one": "{{count}} épisode signalé",
+    "count_other": "{{count}} épisodes signalés",
+    "empty": "Aucun signalement à traiter.",
+    "number_one": "{{count}} signalement",
+    "number_other": "{{count}} signalements",
+    "last": "Dernier le {{date}}",
+    "keep": "Garder l’épisode",
+    "kept": "Épisode gardé. Les signalements sont fermés.",
+    "withdraw": "Retirer",
+    "withdrawn": "Épisode retiré de l’application. Le créateur voit le motif.",
+    "reasons": {
+      "inappropriate": "Contenu choquant",
+      "violence": "Violence",
+      "harassment": "Harcèlement",
+      "copyright": "Droits d’auteur",
+      "spam": "Publicité ou arnaque",
+      "other": "Autre"
+    }
+  },
+  "reason": {
+    "title": "Motif (visible par le créateur)",
+    "placeholder": "Expliquez au créateur ce qu’il faut corriger…",
+    "confirmReject": "Confirmer le refus",
+    "confirmWithdraw": "Confirmer le retrait",
+    "quick": [
+      "Son difficile à entendre.",
+      "Fichier incomplet ou coupé.",
+      "Propos insultants ou violents.",
+      "Musique utilisée sans autorisation.",
+      "Titre différent du contenu."
+    ]
+  },
+  "shows": {
+    "all": "Toutes",
+    "active": "Visibles",
+    "hidden": "Masquées",
+    "allCategories": "Toutes les catégories",
+    "count_one": "{{count}} émission",
+    "count_other": "{{count}} émissions",
+    "empty": "Aucune émission ici.",
+    "episodes_one": "{{count}} épisode publié",
+    "episodes_other": "{{count}} épisodes publiés",
+    "category": "Catégorie",
+    "categorySaved": "Catégorie enregistrée.",
+    "sketchCategory": "Les sketchs restent dans leur catégorie.",
+    "hide": "Masquer",
+    "show": "Remettre",
+    "hiddenDone": "Émission masquée dans l’application.",
+    "shownDone": "Émission de nouveau visible.",
+    "badgeHidden": "Masquée",
+    "badgeOwner": "Compte du créateur bloqué",
+    "more": "Voir la suite",
+    "confirmHide": "Masquer « {{title}} » ? L’émission et tous ses épisodes disparaissent de l’application. Vous pourrez la remettre plus tard."
+  },
+  "errors": {
+    "apiUnavailable": "Les podcasts ne sont pas ouverts sur le serveur.",
+    "actionFailed": "L’action a échoué."
+  }
+}
