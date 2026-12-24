@@ -40,28 +40,14 @@
   },
   "createUser": {
     "defaultUserName": "Administrateur système",
-    "dateLabel": "Date : 03/02/2023",
     "pageTitle": "Utilisateurs administrateurs",
     "backLink": "Retour à la liste des utilisateurs administrateurs",
     "formTitle": "Créer de nouveaux utilisateurs",
-    "avatar": {
-      "label": "Choisir un avatar",
-      "hint": "Cliquez sur l'avatar pour téléverser une nouvelle image",
-      "previewAlt": "Aperçu de l'avatar"
-    },
     "userTypeLabels": {
       "adminUser": "Utilisateur administrateur",
       "paymentAgent": "Agent de paiement",
-      "supportStaff": "Personnel de support",
       "moderator": "Modérateur",
       "analyst": "Analyste"
-    },
-    "accessLevelLabels": {
-      "superAdmin": "Super administrateur",
-      "admin": "Administrateur",
-      "moderator": "Modérateur",
-      "analyst": "Analyste",
-      "viewer": "Lecteur"
     },
     "form": {
       "userType": "Type d'utilisateur",
@@ -69,19 +55,21 @@
       "paymentAgentHint": "Les agents de paiement ne peuvent pas s'auto-inscrire. Ils se connectent avec le mot de passe temporaire défini ici et doivent le changer dès la première connexion avant d'utiliser le portail agent.",
       "email": "E-mail",
       "emailPlaceholder": "Entrez l'adresse e-mail",
-      "role": "Rôle",
-      "rolePlaceholder": "Entrez le rôle",
       "temporaryPassword": "Mot de passe temporaire",
-      "temporaryPasswordPlaceholder": "L'agent le changera à la première connexion",
+      "temporaryPasswordPlaceholder": "À changer ensuite",
       "generateButton": "Générer",
       "generateTitle": "Générer un mot de passe",
       "copyTitle": "Copier le mot de passe",
-      "temporaryPasswordHint": "Cliquez sur Générer pour un mot de passe sécurisé. Partagez-le avec l'agent — il ne sera plus affiché ensuite.",
-      "name": "Nom de l'utilisateur",
-      "namePlaceholder": "Entrez le nom",
+      "temporaryPasswordHint": "Cliquez sur Générer pour un mot de passe sûr, puis copiez-le et donnez-le à la personne en privé : il ne sera plus affiché ensuite.",
+      "name": "Prénom et nom",
+      "namePlaceholder": "Entrez le prénom et le nom",
       "phoneNumber": "Numéro de téléphone",
-      "phoneNumberPlaceholder": "+234",
-      "accessLevel": "Niveau d'accès"
+      "phoneNumberPlaceholder": "+235 66 12 34 56",
+      "roleHints": {
+        "admin": "Peut tout gérer au quotidien, dont activer un lot de cartes. Ne peut pas modifier les règles ni créer d'autres administrateurs.",
+        "moderator": "Peut consulter et valider les contenus.",
+        "analyst": "Peut seulement consulter."
+      }
     },
     "submit": {
       "submitting": "Création...",
@@ -90,19 +78,24 @@
     "errors": {
       "userTypeRequired": "Le type d'utilisateur est requis",
       "emailRequired": "L'e-mail est requis",
-      "roleRequired": "Le rôle est requis",
       "nameRequired": "Le nom est requis",
       "phoneNumberRequired": "Le numéro de téléphone est requis",
-      "accessLevelRequired": "Le niveau d'accès est requis",
       "temporaryPasswordRequiredForAgent": "Le mot de passe temporaire est requis pour les agents",
       "temporaryPasswordTooShort": "Le mot de passe temporaire doit comporter au moins 8 caractères",
-      "emailInvalid": "Veuillez saisir une adresse e-mail valide"
+      "emailInvalid": "Veuillez saisir une adresse e-mail valide",
+      "fullName": "Entrez un prénom et un nom d'au moins 2 lettres chacun.",
+      "phoneNumberInvalid": "Numéro non valide. Exemple : +235 66 12 34 56",
+      "temporaryPasswordWeak": "8 caractères au moins, avec une minuscule, une majuscule, un chiffre et un signe (@ $ ! % * ? &). Le bouton Générer le fait pour vous.",
+      "emailTaken": "Un compte existe déjà avec cet e-mail.",
+      "phoneNumberTaken": "Un compte existe déjà avec ce numéro."
     },
     "toasts": {
       "temporaryPasswordGenerated": "Mot de passe temporaire généré",
       "passwordCopied": "Mot de passe copié dans le presse-papiers",
       "agentCreated": "Agent de paiement créé. Partagez le mot de passe temporaire en toute sécurité avec l'agent.",
-      "agentCreateFailed": "Échec de la création de l'agent de paiement"
+      "agentCreateFailed": "Échec de la création de l'agent de paiement",
+      "adminCreated": "Compte créé. La personne se connecte avec le mot de passe provisoire et doit le changer.",
+      "adminCreateFailed": "Le compte n'a pas été créé. Vérifiez les informations et réessayez."
     }
   },
   "editUser": {
@@ -150,7 +143,7 @@
       "emailInvalid": "Veuillez saisir une adresse e-mail valide",
       "firstNameRequired": "Le prénom doit faire au moins 2 caractères",
       "lastNameRequired": "Le nom doit faire au moins 2 caractères",
-      "lettersOnly": "Seulement des lettres sans accent et des espaces (règle du serveur)."
+      "lettersOnly": "Seulement des lettres, espaces, traits d'union et apostrophes."
     },
     "backToProfile": "Retour à la fiche",
     "readOnlyHint": "L'e-mail ne peut pas être modifié ici.",

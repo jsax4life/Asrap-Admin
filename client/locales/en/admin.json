@@ -40,28 +40,14 @@
   },
   "createUser": {
     "defaultUserName": "System administrator",
-    "dateLabel": "Date: 03/02/2023",
     "pageTitle": "Admin users",
     "backLink": "Back to admin users list",
     "formTitle": "Create new users",
-    "avatar": {
-      "label": "Choose an avatar",
-      "hint": "Click the avatar to upload a new image",
-      "previewAlt": "Avatar preview"
-    },
     "userTypeLabels": {
       "adminUser": "Admin user",
       "paymentAgent": "Payment agent",
-      "supportStaff": "Support staff",
       "moderator": "Moderator",
       "analyst": "Analyst"
-    },
-    "accessLevelLabels": {
-      "superAdmin": "Super admin",
-      "admin": "Admin",
-      "moderator": "Moderator",
-      "analyst": "Analyst",
-      "viewer": "Viewer"
     },
     "form": {
       "userType": "User type",
@@ -69,19 +55,21 @@
       "paymentAgentHint": "Payment agents cannot self-register. They sign in with the temporary password set here and must change it on first login before using the agent portal.",
       "email": "Email",
       "emailPlaceholder": "Enter the email address",
-      "role": "Role",
-      "rolePlaceholder": "Enter the role",
       "temporaryPassword": "Temporary password",
-      "temporaryPasswordPlaceholder": "The agent will change it on first login",
+      "temporaryPasswordPlaceholder": "To be changed later",
       "generateButton": "Generate",
       "generateTitle": "Generate a password",
       "copyTitle": "Copy the password",
-      "temporaryPasswordHint": "Click Generate for a secure password. Share it with the agent — it won't be shown again afterward.",
-      "name": "User's name",
-      "namePlaceholder": "Enter the name",
+      "temporaryPasswordHint": "Click Generate for a secure password, then copy it and give it to the person privately: it won't be shown again.",
+      "name": "First and last name",
+      "namePlaceholder": "Enter the first and last name",
       "phoneNumber": "Phone number",
-      "phoneNumberPlaceholder": "+234",
-      "accessLevel": "Access level"
+      "phoneNumberPlaceholder": "+235 66 12 34 56",
+      "roleHints": {
+        "admin": "Runs everything day to day, including activating a card batch. Cannot change the rules or create other admins.",
+        "moderator": "Can view and approve content.",
+        "analyst": "Can only view."
+      }
     },
     "submit": {
       "submitting": "Creating...",
@@ -90,19 +78,24 @@
     "errors": {
       "userTypeRequired": "User type is required",
       "emailRequired": "Email is required",
-      "roleRequired": "Role is required",
       "nameRequired": "Name is required",
       "phoneNumberRequired": "Phone number is required",
-      "accessLevelRequired": "Access level is required",
       "temporaryPasswordRequiredForAgent": "Temporary password is required for agents",
       "temporaryPasswordTooShort": "Temporary password must be at least 8 characters long",
-      "emailInvalid": "Please enter a valid email address"
+      "emailInvalid": "Please enter a valid email address",
+      "fullName": "Enter a first and a last name of at least 2 letters each.",
+      "phoneNumberInvalid": "Invalid number. Example: +235 66 12 34 56",
+      "temporaryPasswordWeak": "At least 8 characters with a lower case, an upper case, a digit and a sign (@ $ ! % * ? &). The Generate button does it for you.",
+      "emailTaken": "An account already uses this email.",
+      "phoneNumberTaken": "An account already uses this number."
     },
     "toasts": {
       "temporaryPasswordGenerated": "Temporary password generated",
       "passwordCopied": "Password copied to clipboard",
       "agentCreated": "Payment agent created. Securely share the temporary password with the agent.",
-      "agentCreateFailed": "Failed to create the payment agent"
+      "agentCreateFailed": "Failed to create the payment agent",
+      "adminCreated": "Account created. The person signs in with the temporary password and must change it.",
+      "adminCreateFailed": "The account was not created. Check the details and try again."
     }
   },
   "editUser": {
@@ -150,7 +143,7 @@
       "emailInvalid": "Please enter a valid email address",
       "firstNameRequired": "First name must be at least 2 characters",
       "lastNameRequired": "Last name must be at least 2 characters",
-      "lettersOnly": "Only unaccented letters and spaces (server rule)."
+      "lettersOnly": "Only letters, spaces, hyphens and apostrophes."
     },
     "backToProfile": "Back to profile",
     "readOnlyHint": "The email cannot be changed here.",
