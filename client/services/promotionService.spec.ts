@@ -6,7 +6,7 @@ const promotion = (change: Partial<Promotion> = {}): Promotion => ({
   _id: '1', title: 'Essai', description: 'Texte', type: 'Event Promotion', goToLink: 'https://exemple.test', startDate: '2026-12-19T00:00:00Z', endDate: '2026-12-25T00:00:00Z', ...change,
 });
 const form = (change: Partial<PromotionForm> = {}): PromotionForm => ({
-  title: ' Essai ', description: 'Texte', type: 'Event Promotion', startDay: '2026-12-20', endDay: '2026-12-20', goToLink: 'https://exemple.test', image: new File(['x'], 'a.png', { type: 'image/png' }), ...change,
+  title: ' Essai ', description: 'Texte', type: 'Event Promotion', placement: 'banner', startDay: '2026-12-20', endDay: '2026-12-20', goToLink: 'https://exemple.test', image: new File(['x'], 'a.png', { type: 'image/png' }), ...change,
 });
 
 describe('promotions', () => {
@@ -35,5 +35,6 @@ describe('promotions', () => {
     expect(new Date(end).getTime() - new Date(start).getTime()).toBe(86399000);
     expect([toDay(new Date(start)), toDay(new Date(end))]).toEqual(['2026-12-20', '2026-12-20']);
     expect(data.get('title')).toBe('Essai');
+    expect(data.get('placement')).toBe('banner');
   });
 });

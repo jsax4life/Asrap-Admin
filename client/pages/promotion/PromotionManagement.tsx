@@ -169,7 +169,7 @@ const PromotionManagement = () => {
                         <span className={`${STATUS_COLORS[status]} px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap`}>{t(`status.${status}`)}</span>
                       </div>
                       <p className="text-sm text-asra-gray-7">
-                        {t(`types.${promotion.type}`)} · {t('card.period', { start: day(promotion.startDate), end: day(promotion.endDate) })}
+                        {t(`types.${promotion.type}`)} · {t(`placements.${promotion.placement ?? 'carousel'}`)} · {t('card.period', { start: day(promotion.startDate), end: day(promotion.endDate) })}
                       </p>
                       <p className="text-sm text-asra-gray-7 line-clamp-3 break-words">{promotion.description}</p>
                       <a href={/^https:\/\//i.test(promotion.goToLink) ? promotion.goToLink : undefined} target="_blank" rel="noreferrer" className="text-sm text-asra-red truncate">{promotion.goToLink}</a>

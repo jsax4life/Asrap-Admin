@@ -1,7 +1,7 @@
 import { FormEvent, ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { checkForm, FormError, parseDate, Promotion, PromotionForm, PROMOTION_TYPES, PromotionType, toDay } from '@/services/promotionService';
+import { checkForm, FormError, parseDate, Promotion, PromotionForm, PROMOTION_PLACEMENTS, PROMOTION_TYPES, PromotionPlacement, PromotionType, toDay } from '@/services/promotionService';
 
 const INPUT = 'mt-1 w-full px-3 py-2 bg-asra-gray-2 border border-asra-gray-5 rounded-lg text-white focus:outline-none focus:border-asra-red';
 
@@ -24,6 +24,7 @@ export function PromotionFormDialog({ promotion, onClose, onSubmit }: {
     title: promotion?.title ?? '',
     description: promotion?.description ?? '',
     type: promotion?.type ?? PROMOTION_TYPES[0],
+    placement: promotion?.placement ?? 'carousel',
     startDay: promotion ? toDay(parseDate(promotion.startDate)) : toDay(new Date()),
     endDay: promotion ? toDay(parseDate(promotion.endDate)) : '',
     goToLink: promotion?.goToLink ?? 'https://',
@@ -72,6 +73,11 @@ export function PromotionFormDialog({ promotion, onClose, onSubmit }: {
               {PROMOTION_TYPES.map((type) => <option key={type} value={type}>{t(`types.${type}`)}</option>)}
             </select>
           </Field>
+          <Field label={t('form.placement')}>
+            <select className={INPUT} value={form.placement} onChange={(e) => set({ placement: e.target.value as PromotionPlacement })}>
+              {PROMOTION_PLACEMENTS.map((placement) => <option key={placement} value={placement}>{t(`placements.${placement}`)}</option>)}
+            </select>
+          </Field>
           <div className="grid grid-cols-2 gap-4">
             <Field label={t('form.startDate')}>
               <input type="date" className={`${INPUT} [color-scheme:dark]`} value={form.startDay} onChange={(e) => set({ startDay: e.target.value })} />
@@ -83,10 +89,20 @@ export function PromotionFormDialog({ promotion, onClose, onSubmit }: {
           <Field label={t('form.link')} hint={t('form.linkHint')}>
             <input type="url" className={INPUT} value={form.goToLink} onChange={(e) => set({ goToLink: e.target.value })} />
           </Field>
-          <Field label={t('form.image')} hint={t('form.imageHint')}>
+          <Field label={t('form.image')} hint={t(form.placement === 'banner' ? 'form.imageHintBanner' : 'form.imageHint')}>
             <input type="file" accept="image/*" className={INPUT} onChange={(e) => set({ image: e.target.files?.[0] ?? null })} />
           </Field>
-          {preview && (
+          {preview && form.placement === 'banner' && (
+            // Même cadrage que le bandeau de l'application.
+            <div className="flex h-14 items-center overflow-hidden bg-black">
+              <div className="min-w-0 flex-1 px-3">
+                <p className="text-[11px] leading-tight text-asra-gray-7">{t('form.adLabel')}</p>
+                <p className="truncate text-[15px] font-bold">{form.title}</p>
+              </div>
+              <img src={preview} alt="" className="h-full w-[132px] object-cover" />
+            </div>
+          )}
+          {preview && form.placement !== 'banner' && (
             // Même cadrage que la bannière de l'application.
             <div className="relative h-[105px] overflow-hidden rounded">
               <img src={preview} alt="" className="h-full w-full object-cover" />
