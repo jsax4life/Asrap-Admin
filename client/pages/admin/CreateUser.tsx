@@ -1,25 +1,35 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Calendar, User, Upload, UserCheck, Mail, Phone, Shield, Loader2, RefreshCw, Copy } from 'lucide-react';
+import { ArrowLeft, Calendar, User, UserCheck, Mail, Phone, Loader2, RefreshCw, Copy } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import { adminAgentService } from '@/services/adminAgentService';
-import { generateTemporaryPassword } from '@/lib/password';
+import { adminManagementService } from '@/services/adminManagementService';
+import { generateTemporaryPassword, isStrongPassword } from '@/lib/password';
 
 import { useAuth } from '@/hooks/useAuth';
 import { LanguageToggle } from '@/components/common/LanguageToggle';
+
+// Account type → server role. Support is left out: this site has no page open to that role yet.
+const ROLE_BY_TYPE: Record<string, string> = {
+  'Admin User': 'admin',
+  'Payment Agent': 'payment_agent',
+  Moderator: 'moderator',
+  Analyst: 'analyst',
+};
+
+// Same rule as the server: letters of any language, spaces, hyphens and apostrophes.
+const NAME = /^\p{L}[\p{L}\s'’-]*$/u;
+
 const CreateUser = () => {
-  const { t } = useTranslation('admin');
+  const { t, i18n } = useTranslation('admin');
   const { user } = useAuth();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    avatar: null as File | null,
     userType: '',
     email: '',
-    role: '',
     name: '',
     phoneNumber: '',
-    accessLevel: '',
     temporaryPassword: '',
   });
 
@@ -28,58 +38,26 @@ const CreateUser = () => {
 
   const isPaymentAgent = formData.userType === 'Payment Agent';
 
-  const userTypeOptions = [
-    'Admin User',
-    'Payment Agent',
-    'Support Staff',
-    'Moderator',
-    'Analyst',
-  ];
+  const userTypeOptions = Object.keys(ROLE_BY_TYPE);
 
   const userTypeLabels: Record<string, string> = {
     'Admin User': t('createUser.userTypeLabels.adminUser'),
     'Payment Agent': t('createUser.userTypeLabels.paymentAgent'),
-    'Support Staff': t('createUser.userTypeLabels.supportStaff'),
     'Moderator': t('createUser.userTypeLabels.moderator'),
     'Analyst': t('createUser.userTypeLabels.analyst'),
   };
 
-  const accessLevelOptions = [
-    'Super Admin',
-    'Admin',
-    'Moderator',
-    'Analyst',
-    'Viewer',
-  ];
-
-  const accessLevelLabels: Record<string, string> = {
-    'Super Admin': t('createUser.accessLevelLabels.superAdmin'),
-    'Admin': t('createUser.accessLevelLabels.admin'),
-    'Moderator': t('createUser.accessLevelLabels.moderator'),
-    'Analyst': t('createUser.accessLevelLabels.analyst'),
-    'Viewer': t('createUser.accessLevelLabels.viewer'),
-  };
-
   const handleInputChange = (field: string, value: string) => {
-    setFormData((prev) => {
-      const next = { ...prev, [field]: value };
-      if (field === 'userType' && value === 'Payment Agent') {
-        next.role = 'payment_agent';
-        next.accessLevel = 'Payment Agent';
-      }
-      return next;
-    });
+    setFormData((prev) => ({ ...prev, [field]: value }));
     // Clear error when user starts typing
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: '' }));
     }
   };
 
-  const handleAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      setFormData(prev => ({ ...prev, avatar: file }));
-    }
+  const splitName = () => {
+    const [firstName = '', ...rest] = formData.name.trim().split(/\s+/);
+    return { firstName, lastName: rest.join(' ') };
   };
 
   const validateForm = () => {
@@ -87,10 +65,18 @@ const CreateUser = () => {
 
     if (!formData.userType) newErrors.userType = t('createUser.errors.userTypeRequired');
     if (!formData.email) newErrors.email = t('createUser.errors.emailRequired');
-    if (!formData.role) newErrors.role = t('createUser.errors.roleRequired');
-    if (!formData.name) newErrors.name = t('createUser.errors.nameRequired');
+    if (!formData.name.trim()) newErrors.name = t('createUser.errors.nameRequired');
     if (!formData.phoneNumber) newErrors.phoneNumber = t('createUser.errors.phoneNumberRequired');
-    if (!isPaymentAgent && !formData.accessLevel) newErrors.accessLevel = t('createUser.errors.accessLevelRequired');
+    if (!isPaymentAgent) {
+      const { firstName, lastName } = splitName();
+      if (formData.name.trim() && ![firstName, lastName].every((part) => part.length >= 2 && NAME.test(part))) {
+        newErrors.name = t('createUser.errors.fullName');
+      }
+      if (formData.phoneNumber && !/^\+?\d{8,15}$/.test(formData.phoneNumber.replace(/[\s().-]/g, ''))) {
+        newErrors.phoneNumber = t('createUser.errors.phoneNumberInvalid');
+      }
+      if (!isStrongPassword(formData.temporaryPassword)) newErrors.temporaryPassword = t('createUser.errors.temporaryPasswordWeak');
+    }
     if (isPaymentAgent && !formData.temporaryPassword) {
       newErrors.temporaryPassword = t('createUser.errors.temporaryPasswordRequiredForAgent');
     }
@@ -151,8 +137,27 @@ const CreateUser = () => {
       return;
     }
 
-    console.log('Creating user:', formData);
-    navigate('/admin-users');
+    setIsSubmitting(true);
+    try {
+      const phone = formData.phoneNumber.replace(/[\s().-]/g, '');
+      await adminManagementService.createAdmin({
+        ...splitName(),
+        email: formData.email.trim(),
+        // Eight digits: a Chadian number typed without its country code
+        phoneNumber: /^\d{8}$/.test(phone) ? `+235${phone}` : phone,
+        role: ROLE_BY_TYPE[formData.userType],
+        password: formData.temporaryPassword,
+      });
+      toast.success(t('createUser.toasts.adminCreated'), { duration: 8000 });
+      navigate('/admin-users');
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : '';
+      if (/email already exists/i.test(message)) setErrors({ email: t('createUser.errors.emailTaken') });
+      else if (/phone number already exists/i.test(message)) setErrors({ phoneNumber: t('createUser.errors.phoneNumberTaken') });
+      else toast.error(t('createUser.toasts.adminCreateFailed'));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleGoBack = () => {
@@ -174,7 +179,7 @@ const CreateUser = () => {
             </div>
             <div className="flex items-center space-x-2 text-asra-gray-400">
               <Calendar className="w-4 h-4" />
-              <span className="text-sm">{t('createUser.dateLabel')}</span>
+              <span className="text-sm">{new Date().toLocaleDateString(i18n.language)}</span>
             </div>
           </div>
 
@@ -211,40 +216,6 @@ const CreateUser = () => {
         {/* Form Title */}
         <h2 className="text-3xl font-bold text-white mb-8">{t('createUser.formTitle')}</h2>
 
-        {/* Avatar Section */}
-        <div className="mb-8">
-          <div className="flex items-center space-x-6">
-            <div className="relative">
-              <div className="w-24 h-24 bg-asra-gray-800 rounded-full flex items-center justify-center border-2 border-asra-gray-700">
-                {formData.avatar ? (
-                  <img
-                    src={URL.createObjectURL(formData.avatar)}
-                    alt={t('createUser.avatar.previewAlt')}
-                    className="w-full h-full rounded-full object-cover"
-                  />
-                ) : (
-                  <User className="w-12 h-12 text-asra-gray-400" />
-                )}
-              </div>
-              <input
-                type="file"
-                id="avatar"
-                accept="image/*"
-                onChange={handleAvatarChange}
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-              />
-            </div>
-            <div>
-              <label htmlFor="avatar" className="text-white text-lg font-medium">
-                {t('createUser.avatar.label')} <span className="text-asra-red">*</span>
-              </label>
-              <p className="text-asra-gray-400 text-sm mt-1">
-                {t('createUser.avatar.hint')}
-              </p>
-            </div>
-          </div>
-        </div>
-
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -280,6 +251,9 @@ const CreateUser = () => {
                     {t('createUser.form.paymentAgentHint')}
                   </p>
                 )}
+                {formData.userType && !isPaymentAgent && (
+                  <p className="text-asra-gray-400 text-sm mt-2">{t(`createUser.form.roleHints.${ROLE_BY_TYPE[formData.userType]}`)}</p>
+                )}
               </div>
 
               {/* Email */}
@@ -304,27 +278,7 @@ const CreateUser = () => {
                 )}
               </div>
 
-              {/* Role */}
-              <div>
-                <label className="block text-white text-sm font-medium mb-2">
-                  {t('createUser.form.role')} <span className="text-asra-red">*</span>
-                </label>
-                <input
-                  type="text"
-                  value={formData.role}
-                  onChange={(e) => handleInputChange('role', e.target.value)}
-                  placeholder={t('createUser.form.rolePlaceholder')}
-                  readOnly={isPaymentAgent}
-                  className={`w-full px-4 py-3 bg-asra-gray-800 border rounded-lg text-white placeholder:text-asra-gray-400 focus:outline-none focus:border-asra-red ${
-                    errors.role ? 'border-red-500' : 'border-asra-gray-700'
-                  } ${isPaymentAgent ? 'opacity-70 cursor-not-allowed' : ''}`}
-                />
-                {errors.role && (
-                  <p className="text-red-500 text-sm mt-1">{errors.role}</p>
-                )}
-              </div>
-
-              {isPaymentAgent && (
+              {formData.userType && (
                 <div>
                   <label className="block text-white text-sm font-medium mb-2">
                     {t('createUser.form.temporaryPassword')} <span className="text-asra-red">*</span>
@@ -335,7 +289,7 @@ const CreateUser = () => {
                       value={formData.temporaryPassword}
                       onChange={(e) => handleInputChange('temporaryPassword', e.target.value)}
                       placeholder={t('createUser.form.temporaryPasswordPlaceholder')}
-                      className={`flex-1 px-4 py-3 bg-asra-gray-800 border rounded-lg text-white placeholder:text-asra-gray-400 focus:outline-none focus:border-asra-red font-mono ${
+                      className={`flex-1 min-w-0 px-4 py-3 bg-asra-gray-800 border rounded-lg text-white placeholder:text-asra-gray-400 focus:outline-none focus:border-asra-red font-mono ${
                         errors.temporaryPassword ? 'border-red-500' : 'border-asra-gray-700'
                       }`}
                     />
@@ -411,34 +365,6 @@ const CreateUser = () => {
                 )}
               </div>
 
-              {/* Access Level */}
-              {!isPaymentAgent && (
-              <div>
-                <label className="block text-white text-sm font-medium mb-2">
-                  {t('createUser.form.accessLevel')} <span className="text-asra-red">*</span>
-                </label>
-                <div className="relative">
-                  <select
-                    value={formData.accessLevel}
-                    onChange={(e) => handleInputChange('accessLevel', e.target.value)}
-                    className={`w-full px-4 py-3 bg-asra-gray-800 border rounded-lg text-white focus:outline-none focus:border-asra-red ${
-                      errors.accessLevel ? 'border-red-500' : 'border-asra-gray-700'
-                    }`}
-                  >
-                    <option value="" className="text-asra-gray-400 bg-asra-gray-800">{t('createUser.form.selectPlaceholder')}</option>
-                    {accessLevelOptions.map((option) => (
-                      <option key={option} value={option} className="text-white bg-asra-gray-800">
-                        {accessLevelLabels[option] || option}
-                      </option>
-                    ))}
-                  </select>
-                  <Shield className="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-asra-gray-400 pointer-events-none" />
-                </div>
-                {errors.accessLevel && (
-                  <p className="text-red-500 text-sm mt-1">{errors.accessLevel}</p>
-                )}
-              </div>
-              )}
             </div>
           </div>
 

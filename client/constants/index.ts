@@ -397,6 +397,7 @@ export const NOTIFICATION_TYPES = {
 export const API_ENDPOINTS = {
   AUTH: {
     LOGIN: "/admin/auth/login",
+    REGISTER_ADMIN: "/admin/auth/register",
     LOGOUT: "/admin/auth/logout",
     REFRESH: "/admin/auth/refresh",
     PROFILE: "/admin/auth/me",
