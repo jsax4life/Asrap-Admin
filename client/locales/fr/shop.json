@@ -251,7 +251,7 @@
     }
   },
   "rules": {
-    "banner": "Ces règles sont des propositions de la note d'architecture du 26/10/2026. Seul un super administrateur peut les modifier ; chaque changement est enregistré.",
+    "banner": "Règles décidées le 24/12/2026. Seul un super administrateur peut les modifier ; chaque changement est enregistré.",
     "artistsTitle": "Produits des artistes",
     "commission": "Commission AsraPa",
     "commissionText": "Prélevée sur le prix de chaque article vendu en dépôt-vente.",

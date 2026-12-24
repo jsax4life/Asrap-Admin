@@ -251,7 +251,7 @@
     }
   },
   "rules": {
-    "banner": "These rules are proposals from the architecture note of 26/10/2026. Only a super administrator can change them; every change is logged.",
+    "banner": "Rules decided on 24/12/2026. Only a super administrator can change them; every change is logged.",
     "artistsTitle": "Artist products",
     "commission": "AsraPa commission",
     "commissionText": "Taken on the price of each item sold on consignment.",
