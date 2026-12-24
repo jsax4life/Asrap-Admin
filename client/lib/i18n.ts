@@ -24,6 +24,7 @@ import frResellers from '@/locales/fr/resellers.json';
 import frRevenue from '@/locales/fr/revenue.json';
 import frReplay from '@/locales/fr/replay.json';
 import frPodcasts from '@/locales/fr/podcasts.json';
+import frRegie from '@/locales/fr/regie.json';
 import frAppUpdate from '@/locales/fr/appUpdate.json';
 
 import enCommon from '@/locales/en/common.json';
@@ -48,6 +49,7 @@ import enResellers from '@/locales/en/resellers.json';
 import enRevenue from '@/locales/en/revenue.json';
 import enReplay from '@/locales/en/replay.json';
 import enPodcasts from '@/locales/en/podcasts.json';
+import enRegie from '@/locales/en/regie.json';
 import enAppUpdate from '@/locales/en/appUpdate.json';
 
 export const LANGUAGE_STORAGE_KEY = 'asra_admin_language';
@@ -61,7 +63,7 @@ i18n
     ns: [
       'common', 'auth', 'settings', 'dashboard', 'analytics', 'genres',
       'payments', 'promotion', 'artists', 'admin', 'agent', 'musicUpload',
-      'playlist', 'support', 'community', 'awards', 'prepaid', 'shop', 'resellers', 'revenue', 'podcasts', 'appUpdate',
+      'playlist', 'support', 'community', 'awards', 'prepaid', 'shop', 'resellers', 'revenue', 'podcasts', 'appUpdate', 'regie',
     ],
     defaultNS: 'common',
     resources: {
@@ -82,6 +84,7 @@ i18n
         support: frSupport,
         community: frCommunity,
         awards: frAwards,
+        regie: frRegie,
         prepaid: frPrepaid,
         shop: frShop,
         resellers: frResellers,
@@ -107,6 +110,7 @@ i18n
         support: enSupport,
         community: enCommunity,
         awards: enAwards,
+        regie: enRegie,
         prepaid: enPrepaid,
         shop: enShop,
         resellers: enResellers,

@@ -22,6 +22,7 @@ export interface Promotion {
   coverPhotoUrl?: string;
   goToLink: string;
   views?: number;
+  clicks?: number;
   isActive?: boolean;
 }
 
@@ -98,6 +99,9 @@ function readPromotion(response: ApiResponse): Promotion {
 }
 
 export const isNotReady = (error: unknown) => axios.isAxiosError(error) && error.response?.status === 404;
+
+/** 409 : le bandeau est déjà pris à ces dates par une autre annonce. */
+export const isBannerTaken = (error: unknown) => axios.isAxiosError(error) && error.response?.status === 409;
 
 export const promotionService = {
   async list(): Promise<Promotion[]> {

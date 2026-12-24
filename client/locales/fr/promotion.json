@@ -39,7 +39,8 @@
     "edit": "Modifier",
     "pause": "Mettre en pause",
     "resume": "Remettre en ligne",
-    "delete": "Supprimer"
+    "delete": "Supprimer",
+    "clicks": "Clics"
   },
   "form": {
     "createTitle": "Nouvelle promotion",
@@ -84,5 +85,6 @@
     "resumed": "Promotion remise en ligne",
     "deleted": "Promotion supprimée"
   },
-  "saveFailed": "L'enregistrement n'a pas marché. Réessayez."
+  "saveFailed": "L'enregistrement n'a pas marché. Réessayez.",
+  "bannerTaken": "Le bandeau est déjà pris à ces dates : un seul annonceur à la fois. Changez les dates, ou mettez l'autre annonce en pause."
 }

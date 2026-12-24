@@ -33,7 +33,8 @@
     "shop": "Boutique",
     "resellers": "Revendeurs",
     "revenue": "Répartition des revenus",
-    "app-update": "Annonce de mise à jour"
+    "app-update": "Annonce de mise à jour",
+    "regie": "AsraPa Régie"
   },
   "roles": {
     "super_admin": "Super administrateur",
@@ -73,6 +74,7 @@
     "/moderation": "Modération",
     "/shorts-community": "Vibes et communauté",
     "/studio-ia": "Studio IA",
-    "/awards": "AsraPa Legend"
+    "/awards": "AsraPa Legend",
+    "/regie": "AsraPa Régie"
   }
 }

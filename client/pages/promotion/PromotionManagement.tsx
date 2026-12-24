@@ -2,13 +2,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-hot-toast';
-import { Edit, Eye, Megaphone, Pause, Play, Plus, Trash2, User } from 'lucide-react';
+import { Edit, Eye, Megaphone, MousePointerClick, Pause, Play, Plus, Trash2, User } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { LanguageToggle } from '@/components/common/LanguageToggle';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { isNotReady, parseDate, Promotion, PromotionForm, promotionService, promotionStatus, PromotionStatus } from '@/services/promotionService';
+import { isBannerTaken, isNotReady, parseDate, Promotion, PromotionForm, promotionService, promotionStatus, PromotionStatus } from '@/services/promotionService';
 import { PromotionFormDialog } from './PromotionFormDialog';
 
 const STATUS_COLORS: Record<PromotionStatus, string> = {
@@ -62,8 +62,8 @@ const PromotionManagement = () => {
         toast.success(t('done.updated'));
       }
       setEditing(null);
-    } catch {
-      toast.error(t('saveFailed'));
+    } catch (e) {
+      toast.error(t(isBannerTaken(e) ? 'bannerTaken' : 'saveFailed'));
     }
   };
 
@@ -73,8 +73,8 @@ const PromotionManagement = () => {
     try {
       replace(await promotionService.setActive(promotion._id, isActive));
       toast.success(t(isActive ? 'done.resumed' : 'done.paused'));
-    } catch {
-      toast.error(t('saveFailed'));
+    } catch (e) {
+      toast.error(t(isBannerTaken(e) ? 'bannerTaken' : 'saveFailed'));
     } finally {
       setBusyId('');
     }
@@ -177,6 +177,8 @@ const PromotionManagement = () => {
                         <span className="flex items-center gap-2 text-sm text-asra-gray-7">
                           <Eye className="w-4 h-4" />
                           {t('card.views')} : {promotion.views ?? 0}
+                          <MousePointerClick className="w-4 h-4 ml-2" />
+                          {t('card.clicks')} : {promotion.clicks ?? 0}
                         </span>
                         <div className="flex">
                           {status !== 'ended' && (

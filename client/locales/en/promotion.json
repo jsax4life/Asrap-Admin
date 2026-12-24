@@ -39,7 +39,8 @@
     "edit": "Edit",
     "pause": "Pause",
     "resume": "Put back online",
-    "delete": "Delete"
+    "delete": "Delete",
+    "clicks": "Taps"
   },
   "form": {
     "createTitle": "New promotion",
@@ -84,5 +85,6 @@
     "resumed": "Promotion back online",
     "deleted": "Promotion deleted"
   },
-  "saveFailed": "Saving failed. Please try again."
+  "saveFailed": "Saving failed. Please try again.",
+  "bannerTaken": "The strip is already taken on these dates: one advertiser at a time. Change the dates, or pause the other ad."
 }
