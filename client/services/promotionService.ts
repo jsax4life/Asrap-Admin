@@ -4,6 +4,9 @@ import { API_ENDPOINTS } from '@/constants';
 
 export const PROMOTION_TYPES = ['Event Promotion', 'Artist Promotion', 'Song Promotion', 'Album Promotion'] as const;
 export type PromotionType = (typeof PROMOTION_TYPES)[number];
+/** carousel : bannière qui tourne sur l'accueil ; banner : bandeau au-dessus du menu. */
+export const PROMOTION_PLACEMENTS = ['carousel', 'banner'] as const;
+export type PromotionPlacement = (typeof PROMOTION_PLACEMENTS)[number];
 export type PromotionStatus = 'live' | 'scheduled' | 'paused' | 'ended';
 
 export interface Promotion {
@@ -11,6 +14,8 @@ export interface Promotion {
   title: string;
   description: string;
   type: PromotionType;
+  /** Absent sur les anciennes promotions : bannière de l'accueil. */
+  placement?: PromotionPlacement;
   /** Texte : une date ISO, ou des millisecondes sur les anciennes promotions. */
   startDate: string;
   endDate: string;
@@ -25,6 +30,7 @@ export interface PromotionForm {
   title: string;
   description: string;
   type: PromotionType;
+  placement: PromotionPlacement;
   startDay: string;
   endDay: string;
   goToLink: string;
@@ -71,6 +77,7 @@ export function toFormData(form: PromotionForm): FormData {
   data.append('title', form.title.trim());
   data.append('description', form.description.trim());
   data.append('type', form.type);
+  data.append('placement', form.placement);
   data.append('goToLink', form.goToLink.trim());
   data.append('startDate', new Date(`${form.startDay}T00:00:00`).toISOString());
   data.append('endDate', new Date(`${form.endDay}T23:59:59`).toISOString());

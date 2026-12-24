@@ -1,11 +1,11 @@
 import { API_ENDPOINTS } from '@/constants';
 import { load, send } from './communityService';
 
-// AsraPa Legend (distinctions Argent, Or, Platine, Diamant — règlement v1.1).
-// None of these admin routes exist on the server yet: a 404 means "not connected".
+// AsraPa Legend (distinctions Argent, Or, Platine, Diamant — règlement v1.2). Server: services/legend.
 
 export type AwardLevel = 'silver' | 'gold' | 'platinum' | 'diamond';
-export type AwardDecision = 'submit' | 'extend' | 'reject';
+export type AwardStatus = 'verification' | 'committee' | 'granted' | 'rejected' | 'revoked';
+export type AwardDecision = 'submit' | 'extend' | 'reject' | 'reopen' | 'revoke';
 export type CommitteeVote = 'pending' | 'approve' | 'reject';
 export type PayoutStatus = 'to_pay' | 'paid' | 'deferred';
 
@@ -31,6 +31,10 @@ export interface CommitteeMemberVote {
 
 export interface EligibleCertification {
   _id: string;
+  status: AwardStatus;
+  number?: string | null;
+  grantedAt?: string | null;
+  history?: { at: string; action: string; note: string }[];
   level: AwardLevel;
   songTitle: string;
   artistName: string;
@@ -74,6 +78,19 @@ export interface CommitteeMember {
   diaspora: boolean;
 }
 
+export interface LegendProgram {
+  /** False while the module is off on the server: nothing is counted or shown. */
+  enabled: boolean;
+  /** YYYY-MM-DD, Chad time. */
+  launchDate: string | null;
+  firstPeriodEndsAt: string | null;
+  committee: CommitteeMember[];
+  revenueFcfa: number | null;
+  activeAsraPoints: number;
+}
+
+export type ProgramChanges = Partial<Pick<LegendProgram, 'launchDate' | 'committee' | 'revenueFcfa'>>;
+
 export interface FundData {
   periodStart: string | null;
   periodEnd: string | null;
@@ -97,6 +114,26 @@ class AwardsService {
       decision,
       reason,
     });
+  }
+
+  getDecided() {
+    return load<EligibleCertification[]>(API_ENDPOINTS.AWARDS.DECIDED, 'certifications');
+  }
+
+  vote(certificationId: string, memberName: string, vote: Exclude<CommitteeVote, 'pending'>) {
+    return send('post', API_ENDPOINTS.AWARDS.VOTE.replace(':certificationId', certificationId), { memberName, vote });
+  }
+
+  getProgram() {
+    return load<LegendProgram>(API_ENDPOINTS.AWARDS.PROGRAM, 'program');
+  }
+
+  saveProgram(changes: ProgramChanges) {
+    return send('patch', API_ENDPOINTS.AWARDS.PROGRAM, changes);
+  }
+
+  markPaid(certificationId: string) {
+    return send('post', API_ENDPOINTS.AWARDS.PAID.replace(':certificationId', certificationId), {});
   }
 
   getSettings() {

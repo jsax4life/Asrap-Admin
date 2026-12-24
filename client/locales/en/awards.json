@@ -5,7 +5,8 @@
   "tabs": {
     "controle": "To review",
     "seuils": "Thresholds",
-    "fonds": "Fund and bonuses"
+    "fonds": "Fund and bonuses",
+    "lancement": "Launch"
   },
   "levels": {
     "silver": "Silver",
@@ -13,10 +14,8 @@
     "platinum": "Platinum",
     "diamond": "Diamond"
   },
-  "toFix": "[to set]",
   "toFill": "[to fill in]",
   "start": "[start]",
-  "end": "[end]",
   "notConnected": "Will appear here once the server is connected",
   "errors": {
     "loadFailed": "Could not load data",
@@ -51,8 +50,8 @@
       "removedNote": "already removed from the count"
     },
     "committeeTitle": "Review committee: approval after the fraud review",
-    "member": "[Member {{n}}]",
-    "diasporaMember": "[Diaspora member]",
+    "member": "Member {{n}}",
+    "diasporaMember": "Diaspora member",
     "votes": {
       "pending": "pending",
       "approve": "approves",
@@ -61,14 +60,42 @@
     "submit": "Send to the committee",
     "extend": "Extend the review",
     "reject": "Reject with reason",
-    "footnote": "Once approved by the committee, the award gets its number (AL-…) and enters the public registry. The artist is notified and the bonus is added to their balance, within the limits of the fund.",
+    "footnote": "The committee decides by a majority of its three members. The award then gets its number (AL-…), enters the public registry, and the artist is notified.",
     "sanctions": "Proven fraud: warning, revenue freeze, track removal; the award is withdrawn. Freezes and removals are decided by the founder.",
     "decisionSaved": "Decision saved",
-    "rejectTitle": "Reject the award",
-    "rejectHelp": "The reason is sent to the artist and logged.",
     "reasonPlaceholder": "Reason for rejection",
     "cancel": "Cancel",
-    "confirmReject": "Reject"
+    "atCommittee": "with committee",
+    "voteSaved": "Vote saved",
+    "voteButtons": {
+      "approve": "Approves",
+      "reject": "Rejects"
+    },
+    "decidedTitle": "Latest decisions",
+    "statuses": {
+      "granted": "Awarded",
+      "rejected": "Rejected",
+      "revoked": "Withdrawn"
+    },
+    "revoke": "Withdraw",
+    "reopen": "Reopen",
+    "ask": {
+      "reject": {
+        "title": "Reject the award",
+        "help": "The reason is sent to the artist and logged.",
+        "confirm": "Reject"
+      },
+      "revoke": {
+        "title": "Withdraw the award",
+        "help": "It leaves the public registry. The reason is sent to the artist.",
+        "confirm": "Withdraw"
+      },
+      "reopen": {
+        "title": "Reopen the case",
+        "help": "For an accepted dispute: 15 more days of review. The reason stays in the log.",
+        "confirm": "Reopen"
+      }
+    }
   },
   "thresholds": {
     "qualifiedTitle": "Qualified listener",
@@ -93,13 +120,15 @@
     "savedToast": "Settings saved",
     "publish": "Publish thresholds",
     "alreadyPublished": "Thresholds published",
-    "publishedToast": "Thresholds published"
+    "publishedToast": "Thresholds published",
+    "unlock": "Edit",
+    "unlockedToast": "Thresholds are a draft again: publish them after your changes"
   },
   "fund": {
     "title": "Bonus fund",
-    "period": "Period: {{start}} → {{end}}",
+    "period": "Since launch: {{start}} → {{end}}",
     "revenue": "Total revenue excl. VAT",
-    "revenueNote": "over the period",
+    "revenueNote": "entered in the Launch tab",
     "fund": "Fund (2 %)",
     "fundNote": "taken from AsraPa's share",
     "reserve": "Reserve (25 %)",
@@ -107,7 +136,7 @@
     "available": "Available for bonuses",
     "availableNote": "75 % of the fund",
     "paid": "Bonuses paid",
-    "paidNote": "added to balances",
+    "paidNote": "recorded by the team",
     "deferred": "Bonuses deferred",
     "deferredNote": "for lack of funds",
     "rule": "The fund is taken from AsraPa's share (35 %), never from the artists' share. Any unspent balance carries over to the next period.",
@@ -119,7 +148,7 @@
       "paid": "Paid",
       "deferred": "Deferred: not enough funds"
     },
-    "payoutsNote": "Bonuses are paid in order of approval, within the limits of the fund. They are added to the artist's balance, paid quarterly from 30,000 FCFA.",
+    "payoutsNote": "In order of approval and within the fund. “Mark as paid” only records the payment: no money leaves from here.",
     "benefitsTitle": "Benefits and committee",
     "benefits": {
       "clip": "Platinum: SATCHAPROD visual or clip",
@@ -132,6 +161,31 @@
     "sponsorToConfirm": "sponsor [to confirm]",
     "committee": "Review committee (3 members, including 1 from the diaspora)",
     "toAppoint": "[to appoint]",
-    "diaspora": "diaspora"
+    "diaspora": "diaspora",
+    "markPaid": "Mark as paid",
+    "paidToast": "Bonus marked as paid"
+  },
+  "today": "today",
+  "launch": {
+    "stepsTitle": "Before opening",
+    "steps": {
+      "thresholds": "Thresholds published",
+      "date": "Launch date chosen",
+      "committee": "Three-member committee named",
+      "module": "Module on, on the server"
+    },
+    "ready": "Ready",
+    "missing": "To do",
+    "moduleNote": "While the module is off, nothing is counted. Listeners and artists see nothing.",
+    "dateTitle": "Launch and revenue",
+    "date": "Official launch date",
+    "dateNote": "Only plays and sales from that day on count. The date is locked once counting has started.",
+    "periodEnds": "Second-period thresholds apply from {{date}}.",
+    "revenue": "Revenue excl. VAT since launch (FCFA)",
+    "revenueNote": "Used to work out the bonus fund (2%).",
+    "committeeTitle": "Review committee",
+    "memberName": "Member {{n}}",
+    "fromDiaspora": "Diaspora member",
+    "committeeNote": "Three members, at least one from the diaspora. A change applies to the next cases."
   }
 }

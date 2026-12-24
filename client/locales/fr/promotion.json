@@ -1,6 +1,6 @@
 {
   "title": "Promotions",
-  "intro": "Ces annonces s'affichent en bannière sur l'accueil de l'application des auditeurs.",
+  "intro": "Ces annonces s'affichent dans l'application des auditeurs : en bannière sur l'accueil, ou en bandeau au-dessus du menu.",
   "defaultAdminName": "Administrateur",
   "create": "Nouvelle promotion",
   "loading": "Chargement…",
@@ -28,6 +28,10 @@
     "Song Promotion": "Titre",
     "Album Promotion": "Album"
   },
+  "placements": {
+    "carousel": "Bannière de l'accueil",
+    "banner": "Bandeau au-dessus du menu"
+  },
   "card": {
     "period": "Du {{start}} au {{end}}",
     "views": "Vues",
@@ -43,12 +47,15 @@
     "title": "Titre affiché sur la bannière",
     "description": "Description",
     "type": "Type",
+    "placement": "Emplacement",
+    "adLabel": "Publicité",
     "startDate": "Premier jour",
     "endDate": "Dernier jour",
     "link": "Lien ouvert quand on touche la bannière",
     "linkHint": "Le lien doit commencer par https://",
     "image": "Image de la bannière",
     "imageHint": "Image large (par exemple 1200 × 400), 5 Mo au maximum.",
+    "imageHintBanner": "Image large (par exemple 1200 × 500), affichée en petit à droite du titre. 5 Mo au maximum.",
     "cancel": "Annuler",
     "publish": "Publier",
     "save": "Enregistrer",

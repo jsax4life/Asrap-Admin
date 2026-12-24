@@ -5,7 +5,8 @@
   "tabs": {
     "controle": "À contrôler",
     "seuils": "Seuils",
-    "fonds": "Fonds et primes"
+    "fonds": "Fonds et primes",
+    "lancement": "Lancement"
   },
   "levels": {
     "silver": "Argent",
@@ -13,10 +14,8 @@
     "platinum": "Platine",
     "diamond": "Diamant"
   },
-  "toFix": "[à fixer]",
   "toFill": "[à renseigner]",
   "start": "[début]",
-  "end": "[fin]",
   "notConnected": "S'affichera ici dès que le serveur sera connecté",
   "errors": {
     "loadFailed": "Impossible de charger les données",
@@ -51,8 +50,8 @@
       "removedNote": "déjà retirés du décompte"
     },
     "committeeTitle": "Comité de contrôle : validation après la vérification",
-    "member": "[Membre {{n}}]",
-    "diasporaMember": "[Membre diaspora]",
+    "member": "Membre {{n}}",
+    "diasporaMember": "Membre diaspora",
     "votes": {
       "pending": "en attente",
       "approve": "valide",
@@ -61,14 +60,42 @@
     "submit": "Transmettre au comité",
     "extend": "Prolonger la vérification",
     "reject": "Refuser avec motif",
-    "footnote": "Validée par le comité, la distinction reçoit son numéro (AL-…) et entre au registre public. L'artiste est prévenu et la prime s'ajoute à son solde, dans la limite du fonds.",
+    "footnote": "Le comité décide à la majorité de ses trois membres. La distinction reçoit alors son numéro (AL-…), entre au registre public, et l'artiste est prévenu.",
     "sanctions": "Fraude avérée : avertissement, gel des revenus, retrait des titres ; la distinction est retirée. Gel et retrait sont décidés par le fondateur.",
     "decisionSaved": "Décision enregistrée",
-    "rejectTitle": "Refuser la distinction",
-    "rejectHelp": "Le motif est envoyé à l'artiste et enregistré au journal.",
     "reasonPlaceholder": "Motif du refus",
     "cancel": "Annuler",
-    "confirmReject": "Refuser"
+    "atCommittee": "au comité",
+    "voteSaved": "Vote enregistré",
+    "voteButtons": {
+      "approve": "Valide",
+      "reject": "Refuse"
+    },
+    "decidedTitle": "Dernières décisions",
+    "statuses": {
+      "granted": "Décernée",
+      "rejected": "Refusée",
+      "revoked": "Retirée"
+    },
+    "revoke": "Retirer",
+    "reopen": "Rouvrir",
+    "ask": {
+      "reject": {
+        "title": "Refuser la distinction",
+        "help": "Le motif est envoyé à l'artiste et enregistré au journal.",
+        "confirm": "Refuser"
+      },
+      "revoke": {
+        "title": "Retirer la distinction",
+        "help": "Elle disparaît du registre public. Le motif est envoyé à l'artiste.",
+        "confirm": "Retirer"
+      },
+      "reopen": {
+        "title": "Rouvrir le dossier",
+        "help": "Pour une contestation acceptée : 15 nouveaux jours de vérification. Le motif reste au journal.",
+        "confirm": "Rouvrir"
+      }
+    }
   },
   "thresholds": {
     "qualifiedTitle": "Auditeur qualifié",
@@ -93,13 +120,15 @@
     "savedToast": "Réglages enregistrés",
     "publish": "Publier les seuils",
     "alreadyPublished": "Seuils publiés",
-    "publishedToast": "Seuils publiés"
+    "publishedToast": "Seuils publiés",
+    "unlock": "Modifier",
+    "unlockedToast": "Seuils repassés en brouillon : publiez-les à nouveau après vos changements"
   },
   "fund": {
     "title": "Fonds de primes",
-    "period": "Période : {{start}} → {{end}}",
+    "period": "Depuis le lancement : {{start}} → {{end}}",
     "revenue": "Revenus totaux hors TVA",
-    "revenueNote": "sur la période",
+    "revenueNote": "saisis dans l'onglet Lancement",
     "fund": "Fonds (2 %)",
     "fundNote": "pris sur la part d'AsraPa",
     "reserve": "Réserve (25 %)",
@@ -107,7 +136,7 @@
     "available": "Disponible pour les primes",
     "availableNote": "75 % du fonds",
     "paid": "Primes versées",
-    "paidNote": "ajoutées aux soldes",
+    "paidNote": "notées par l'équipe",
     "deferred": "Primes reportées",
     "deferredNote": "faute de fonds",
     "rule": "Le fonds est prélevé sur la part d'AsraPa (35 %), jamais sur celle des artistes. Le reliquat non dépensé est reporté sur la période suivante.",
@@ -119,7 +148,7 @@
       "paid": "Versée",
       "deferred": "Reportée : fonds insuffisant"
     },
-    "payoutsNote": "Les primes sont versées dans l'ordre de validation, dans la limite du fonds. Elles s'ajoutent au solde de l'artiste, versé chaque trimestre à partir de 30 000 FCFA.",
+    "payoutsNote": "Dans l'ordre de validation et dans la limite du fonds. « Marquer versée » note le versement : aucun argent ne part d'ici.",
     "benefitsTitle": "Avantages et comité",
     "benefits": {
       "clip": "Platine : visuel ou clip SATCHAPROD",
@@ -132,6 +161,31 @@
     "sponsorToConfirm": "sponsor [à confirmer]",
     "committee": "Comité de contrôle (3 membres, dont 1 de la diaspora)",
     "toAppoint": "[à nommer]",
-    "diaspora": "diaspora"
+    "diaspora": "diaspora",
+    "markPaid": "Marquer versée",
+    "paidToast": "Prime notée comme versée"
+  },
+  "today": "aujourd'hui",
+  "launch": {
+    "stepsTitle": "Avant d'ouvrir",
+    "steps": {
+      "thresholds": "Seuils publiés",
+      "date": "Date de lancement choisie",
+      "committee": "Comité de trois membres nommé",
+      "module": "Module allumé sur le serveur"
+    },
+    "ready": "Prêt",
+    "missing": "À faire",
+    "moduleNote": "Tant que le module est éteint, rien n'est compté. Les auditeurs et les artistes ne voient rien.",
+    "dateTitle": "Lancement et revenus",
+    "date": "Date de lancement officiel",
+    "dateNote": "Seules les écoutes et les ventes faites à partir de ce jour comptent. La date se fige dès que le décompte a commencé.",
+    "periodEnds": "Les seuils de la deuxième période s'appliquent à partir du {{date}}.",
+    "revenue": "Revenus hors TVA depuis le lancement (FCFA)",
+    "revenueNote": "Sert à calculer le fonds de primes (2 %).",
+    "committeeTitle": "Comité de contrôle",
+    "memberName": "Membre {{n}}",
+    "fromDiaspora": "Membre de la diaspora",
+    "committeeNote": "Trois membres, dont au moins un de la diaspora. Un changement vaut pour les prochains dossiers."
   }
 }

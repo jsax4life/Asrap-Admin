@@ -1,6 +1,6 @@
 {
   "title": "Promotions",
-  "intro": "These announcements appear as a banner on the listener app's home screen.",
+  "intro": "These announcements appear in the listener app: as a banner on the home screen, or as a strip above the menu.",
   "defaultAdminName": "Administrator",
   "create": "New promotion",
   "loading": "Loading…",
@@ -28,6 +28,10 @@
     "Song Promotion": "Song",
     "Album Promotion": "Album"
   },
+  "placements": {
+    "carousel": "Home banner",
+    "banner": "Strip above the menu"
+  },
   "card": {
     "period": "From {{start}} to {{end}}",
     "views": "Views",
@@ -43,12 +47,15 @@
     "title": "Title shown on the banner",
     "description": "Description",
     "type": "Type",
+    "placement": "Placement",
+    "adLabel": "Advertisement",
     "startDate": "First day",
     "endDate": "Last day",
     "link": "Link opened when the banner is tapped",
     "linkHint": "The link must start with https://",
     "image": "Banner image",
     "imageHint": "Wide image (for example 1200 × 400), 5 MB at most.",
+    "imageHintBanner": "Wide image (for example 1200 × 500), shown small to the right of the title. 5 MB at most.",
     "cancel": "Cancel",
     "publish": "Publish",
     "save": "Save",
