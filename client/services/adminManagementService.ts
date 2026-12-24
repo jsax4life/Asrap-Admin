@@ -33,6 +33,16 @@ export interface AdminUpdatePayload {
   bio?: string;
 }
 
+export interface AdminCreatePayload {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phoneNumber: string;
+  role: string;
+  /** Temporary: the server asks the person to change it at first sign-in. */
+  password: string;
+}
+
 interface AdminRecord {
   _id?: string;
   id?: string;
@@ -124,6 +134,21 @@ class AdminManagementService {
       return toMember(response.data);
     } catch (error) {
       throw new Error(getErrorMessage(error, 'Failed to load admin'));
+    }
+  }
+
+  async createAdmin(payload: AdminCreatePayload): Promise<AdminMember> {
+    try {
+      const response = (await apiClient.post(API_ENDPOINTS.AUTH.REGISTER_ADMIN, {
+        ...payload,
+        passwordConfirm: payload.password,
+      })) as unknown as ApiEnvelope<AdminRecord>;
+      if (response.status !== 'success' || !response.data) {
+        throw new Error(response.message || 'Failed to create admin');
+      }
+      return toMember(response.data);
+    } catch (error) {
+      throw new Error(getErrorMessage(error, 'Failed to create admin'));
     }
   }
 
