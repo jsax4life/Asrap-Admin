@@ -149,7 +149,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "shorts-community",
-    label: "Shorts et communauté",
+    label: "Vibes et communauté",
     icon: "Clapperboard",
     path: "/shorts-community",
     roles: ["super_admin", "admin", "moderator", "analyst"],

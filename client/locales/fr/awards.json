@@ -102,7 +102,7 @@
     "minPlays": "Écoutes minimales par abonné payant",
     "minArtists": "Artistes différents au minimum dans un pack",
     "streamsPerSale": "Streams équivalents par titre vendu (affichage seulement)",
-    "qualifiedNote": "Un compte ou un téléphone compte une fois par titre. Aucune écoute gratuite, aucune vue de Short n'est comptée.",
+    "qualifiedNote": "Un compte ou un téléphone compte une fois par titre. Aucune écoute gratuite, aucune vue de Vibe n'est comptée.",
     "networkTitle": "Règle du réseau d'Asra Points",
     "networkTrigger": "Part des ventes qui déclenche la règle (%)",
     "networkShare": "Part minimale du réseau actif (%)",
