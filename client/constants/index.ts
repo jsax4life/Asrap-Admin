@@ -490,6 +490,10 @@ export const API_ENDPOINTS = {
   AWARDS: {
     ELIGIBLE: "/admin/awards/eligible",
     DECIDE: "/admin/awards/eligible/:certificationId/decision",
+    VOTE: "/admin/awards/eligible/:certificationId/vote",
+    DECIDED: "/admin/awards/decided",
+    PROGRAM: "/admin/awards/program",
+    PAID: "/admin/awards/payouts/:certificationId/paid",
     SETTINGS: "/admin/awards/settings",
     PUBLISH_THRESHOLDS: "/admin/awards/settings/publish",
     FUND: "/admin/awards/fund",
