@@ -11,7 +11,7 @@ import OutletsTab from './OutletsTab';
 import RulesTab from './RulesTab';
 
 // Admin › Boutique : la Boutique AsraPa (catalogue, produits d'artistes, commandes, versements, points de vente).
-// Front only for now: the /admin/shop/* routes are not deployed, every block shows « — ».
+// While the server keeps the shop closed (SHOP_MODULE_ENABLED), every block shows « — ».
 
 type TabSlug = 'vue' | 'catalogue' | 'artistes' | 'commandes' | 'versements' | 'points' | 'regles';
 const TABS: TabSlug[] = ['vue', 'catalogue', 'artistes', 'commandes', 'versements', 'points', 'regles'];

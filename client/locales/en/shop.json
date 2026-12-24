@@ -23,12 +23,12 @@
     "vue": "Figures from the server",
     "catalogue": "The online price is the recommended price",
     "artistes": "A product goes live once its stock is received",
-    "commandes": "An order only exists once the operator confirms payment",
+    "commandes": "An order only arrives here once paid",
     "versements": "A batch is prepared by one admin and approved by another",
     "points": "Tier document of 26/10/2026",
     "regles": "Super administrator only"
   },
-  "notConnectedBanner": "The shop server is not connected yet: figures show « — » and actions are disabled.",
+  "notConnectedBanner": "The shop is still closed on the server: figures show “—” and actions are disabled.",
   "toFix": "To be set",
   "errors": {
     "loadFailed": "Could not load the data",
@@ -49,12 +49,23 @@
     "todo": {
       "receive": "Receive the supplier order",
       "receiveText": "194 items to count and split: 10 outlets and 2 outlets' worth of online stock.",
-      "rules": "Set the artist rules",
-      "rulesText": "Commission, return period, payout frequency: proposals pending.",
-      "delivery": "Set delivery",
-      "deliveryText": "By TMA, pick-up at a reseller, or both; price paid by the customer."
+      "rules": "Set the rules",
+      "rulesText": "Delivery price and return window: the shop needs both to open.",
+      "orders": "Process the orders",
+      "ordersText": "{{n}} paid order(s) to prepare or deliver.",
+      "review": "Review artists' products",
+      "reviewText": "{{n}} product(s) to review.",
+      "stock": "Count the stock received",
+      "stockText": "{{n}} approved product(s) waiting for their stock.",
+      "payouts": "Pay the artists' shares",
+      "payoutsText": "{{n}} FCFA ready to be paid."
     },
-    "badges": { "todo": "To do", "gap": "Gap", "proposal": "Proposal", "decide": "To decide" },
+    "badges": {
+      "todo": "To do",
+      "gap": "Gap",
+      "proposal": "Proposal",
+      "decide": "To decide"
+    },
     "splitTitle": "Supplier order breakdown",
     "split": {
       "phones": "Phones",
@@ -62,14 +73,39 @@
       "wired": "Wired earphones",
       "wireless": "Wireless earbuds"
     },
-    "splitSource": "Source: purchase order « ASRAPA SHOP 194 articles » of 26/10/2026."
+    "splitSource": "Source: purchase order « ASRAPA SHOP 194 articles » of 26/10/2026.",
+    "sales": "SALES THIS MONTH",
+    "salesCaption": "{{n}} paid order(s), delivery included",
+    "closed": "The shop does not take orders yet: set the delivery price and the return period in “Rules”."
   },
   "catalogue": {
-    "filters": { "all": "All", "phone": "Phones", "accessory": "Accessories", "subscription": "Subscriptions" },
+    "filters": {
+      "all": "All",
+      "phone": "Phones",
+      "accessory": "Accessories",
+      "subscription": "Subscriptions"
+    },
     "search": "Search a reference",
-    "columns": { "product": "Product", "price": "Recommended price", "asrashop": "AsraShop price", "asraexperience": "AsraExperience price", "ordered": "Ordered", "state": "State" },
-    "types": { "phone": "Phone", "accessory": "Accessory", "subscription": "Subscription" },
-    "states": { "ordered": "On order", "offKit": "Not in a kit", "priceGap": "Price gap", "missing": "Missing on server", "onServer": "Price in place" },
+    "columns": {
+      "product": "Product",
+      "price": "Recommended price",
+      "asrashop": "AsraShop price",
+      "asraexperience": "AsraExperience price",
+      "ordered": "Ordered",
+      "state": "State"
+    },
+    "types": {
+      "phone": "Phone",
+      "accessory": "Accessory",
+      "subscription": "Subscription"
+    },
+    "states": {
+      "ordered": "On order",
+      "offKit": "Not in a kit",
+      "priceGap": "Price gap",
+      "missing": "Missing on server",
+      "onServer": "Price in place"
+    },
     "serverPrice": "Server: {{price}}",
     "empty": "No matching product.",
     "gapTitle": "Subscription prices aligned.",
@@ -77,7 +113,13 @@
     "source": "Reference: tier document and purchase order of 26/10/2026 (Abidjan prices, to be checked in N'Djamena). « — »: price not set. The Nokia 5310 is in the purchase order but in no reseller kit."
   },
   "artists": {
-    "filters": { "in_review": "To check", "awaiting_stock": "Stock to receive", "live": "Live", "rejected": "Rejected" },
+    "filters": {
+      "in_review": "To check",
+      "awaiting_stock": "Stock to receive",
+      "live": "Live",
+      "rejected": "Rejected",
+      "sold_out": "Sold out"
+    },
     "empty": "No artist product in this list.",
     "emptyText": "When an artist sends a product from « Ma boutique », it lands here. It goes live after the check and once its stock is received.",
     "checklistTitle": "Checklist",
@@ -88,8 +130,8 @@
       "rightsText": "The artist ticked the commitment and nothing suggests someone else's artwork.",
       "price": "Price",
       "priceText": "Consistent with the product; artist share computed automatically.",
-      "stock": "Stock received",
-      "stockText": "Quantities counted per size, matching the declaration."
+      "quantities": "Quantities",
+      "quantitiesText": "Reasonable for each size. You will count them when the stock arrives."
     },
     "approve": "Approve",
     "reject": "Reject with a reason",
@@ -111,7 +153,7 @@
       "returned": "Returns"
     },
     "hints": {
-      "paid": "Mobile money payment confirmed",
+      "paid": "Payment confirmed",
       "preparing": "Items taken from stock",
       "shipping": "Handed to the courier",
       "delivered": "Return period running",
@@ -123,7 +165,22 @@
       "shipping": "Mark delivered"
     },
     "moved": "Order updated",
-    "note": "A delivered order releases the artist's share at the end of the return period."
+    "note": "A delivered order releases the artist's share at the end of the return period.",
+    "payment": {
+      "card": "AsraPa card",
+      "mobile_money": "Mobile money"
+    },
+    "refund": "Cancel and refund",
+    "return": "Customer return",
+    "closing": {
+      "refunded": "Cancel and refund {{reference}}",
+      "returned": "Return of {{reference}}",
+      "card": "{{amount}} go straight back to the customer's AsraPa card, delivery included.",
+      "byHand": "{{amount}}: the money does not go back by itself. Refund the customer by mobile money, by hand.",
+      "reason": "Reason (required)",
+      "restock": "The items came back in good condition: put them back on sale",
+      "confirm": "Confirm"
+    }
   },
   "payouts": {
     "reserved": "ON HOLD",
@@ -137,10 +194,27 @@
     "prepared": "Batch prepared",
     "empty": "No batch yet.",
     "emptyText": "A batch groups every share ready to pay. One admin prepares it, another approves it, then it is sent by mobile money.",
-    "status": { "draft": "To approve", "approved": "Approved", "sent": "Sent", "cancelled": "Cancelled" },
-    "actions": { "approve": "Approve", "send": "Send", "cancel": "Cancel" },
+    "status": {
+      "draft": "To approve",
+      "approved": "Approved",
+      "sent": "Sent",
+      "cancelled": "Cancelled"
+    },
+    "actions": {
+      "approve": "Approve",
+      "send": "Send",
+      "cancel": "Cancel"
+    },
     "done": "Batch updated",
-    "artists": "{{n}} artist(s)"
+    "artists": "{{n}} artist(s)",
+    "accountsTitle": "Numbers to check",
+    "accountsText": "Call the artist before confirming: their money will go to this number.",
+    "verify": "Number checked",
+    "accountVerified": "Number checked",
+    "byHand": "Automatic sending is not connected yet: pay each share by Airtel Money or Moov Money, then copy the operator's reference.",
+    "reference": "Operator reference",
+    "markPaid": "Mark as paid",
+    "linePaid": "Payment recorded"
   },
   "outlets": {
     "deposit": "Deposit",
@@ -154,10 +228,26 @@
     "listEmpty": "No outlet open.",
     "listText": "First outlets planned: 10 AsraExperience, 2 per N'Djamena district and 4 in the 7th.",
     "tiers": {
-      "point": { "entry": "15,000 FCFA of AsraPa credit", "share": "Fixed commission per service", "furniture": "Visibility kit" },
-      "shop": { "entry": "15,000 FCFA of credit + 97,800 FCFA of accessories", "share": "50% of gross margin", "furniture": "Counter display" },
-      "experience": { "entry": "15,000 FCFA of credit + 177,900 FCFA of products", "share": "65% of gross margin", "furniture": "Floor stand" },
-      "signature": { "entry": "On standby", "share": "Run by AsraPa", "furniture": "Dedicated showroom" }
+      "point": {
+        "entry": "15,000 FCFA of AsraPa credit",
+        "share": "Fixed commission per service",
+        "furniture": "Visibility kit"
+      },
+      "shop": {
+        "entry": "15,000 FCFA of credit + 97,800 FCFA of accessories",
+        "share": "50% of gross margin",
+        "furniture": "Counter display"
+      },
+      "experience": {
+        "entry": "15,000 FCFA of credit + 177,900 FCFA of products",
+        "share": "65% of gross margin",
+        "furniture": "Floor stand"
+      },
+      "signature": {
+        "entry": "On standby",
+        "share": "Run by AsraPa",
+        "furniture": "Dedicated showroom"
+      }
     }
   },
   "rules": {
@@ -169,7 +259,10 @@
     "returnWindowText": "The artist's share stays on hold for this period after delivery.",
     "frequency": "Payout frequency",
     "frequencyText": "Fixed date on which ready shares are paid.",
-    "frequencies": { "weekly": "Every week", "monthly": "Every month" },
+    "frequencies": {
+      "weekly": "Every week",
+      "monthly": "Every month"
+    },
     "deliveryTitle": "Price and delivery",
     "deliveryFee": "Delivery price in N'Djamena",
     "deliveryFeeText": "Fixed amount added to each order, paid by the customer.",
@@ -183,5 +276,55 @@
     "save": "Save rules",
     "saved": "Rules saved",
     "superAdminOnly": "Super administrator only"
+  },
+  "products": {
+    "title": "AsraPa products",
+    "add": "Add a product",
+    "edit": "Edit",
+    "name": "Name",
+    "category": "Category",
+    "price": "Price",
+    "sizes": "Sizes or colours, separated by commas",
+    "sizesHint": "S, M, L, XL (empty: one model)",
+    "single": "One size",
+    "description": "Description",
+    "save": "Save",
+    "close": "Close",
+    "created": "Product created: add its photos, then its stock",
+    "saved": "Product saved",
+    "nameRequired": "Give the product a name",
+    "priceInvalid": "Price in FCFA, at least 500",
+    "inStock": "{{n}} in stock",
+    "received": "Quantity received: {{label}}",
+    "empty": "No AsraPa product yet.",
+    "emptyText": "Add a product, its photos, then count its stock: it then shows in the app.",
+    "archive": "Take off sale",
+    "archiveConfirm": "Take “{{name}}” off sale? It will no longer show in the app.",
+    "archived": "Product taken off sale",
+    "photoAdd": "Add a photo",
+    "photoAdded": "Photo added",
+    "photoRemove": "Remove this photo",
+    "photoRemoved": "Photo removed",
+    "photoInvalid": "JPG, PNG or WebP picture, 5 MB at most",
+    "photoAlt": "Photo {{n}} of {{name}}",
+    "noPhoto": "No photo",
+    "categories": {
+      "phone": "Phone",
+      "accessory": "Accessory",
+      "tshirt": "T-shirt",
+      "cap": "Cap",
+      "sweat": "Sweatshirt",
+      "poster": "Poster",
+      "other": "Other"
+    },
+    "status": {
+      "draft": "Draft",
+      "in_review": "To check",
+      "awaiting_stock": "Waiting for stock",
+      "live": "On sale",
+      "sold_out": "Sold out",
+      "rejected": "Rejected",
+      "archived": "Removed"
+    }
   }
 }

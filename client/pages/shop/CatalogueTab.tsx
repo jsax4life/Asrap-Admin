@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Card, GridTable, StatusBadge, BadgeTone, PendingNote } from '@/components/community/CommunityUI';
 import { shopService, ShopProduct } from '@/services/shopService';
 import { Banner, Pill, inputClass, loadError, useFormat } from './shared';
+import ServerProducts from './ServerProducts';
 import { REFERENCE_CATALOGUE, RefState, RefType } from './reference';
 
 const STATE_TONE: Record<RefState, BadgeTone> = { ordered: 'neutral', offKit: 'red', priceGap: 'orange', missing: 'orange', onServer: 'neutral' };
@@ -37,6 +38,8 @@ export default function CatalogueTab() {
 
   return (
     <>
+      <ServerProducts />
+
       <div className="flex gap-2 flex-wrap items-center">
         {FILTERS.map((key) => (
           <Pill key={key} active={filter === key} onClick={() => setFilter(key)}>

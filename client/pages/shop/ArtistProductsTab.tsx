@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardTitle, PillButton, PendingNote } from '@/components/community/CommunityUI';
 import { shopService, ShopProduct, ProductStatus } from '@/services/shopService';
-import { Banner, EmptyState, Pill, inputClass, textareaClass, loadError, useFormat, useRun } from './shared';
+import { ProductPhotos, StockForm } from './productParts';
+import { Banner, EmptyState, Pill, textareaClass, loadError, useFormat, useRun } from './shared';
 
-const FILTERS: ProductStatus[] = ['in_review', 'awaiting_stock', 'live', 'rejected'];
-const CHECKS = ['photos', 'rights', 'price', 'stock'] as const;
+const FILTERS: ProductStatus[] = ['in_review', 'awaiting_stock', 'live', 'sold_out', 'rejected'];
+const CHECKS = ['photos', 'rights', 'price', 'quantities'] as const;
 
 export default function ArtistProductsTab() {
   const { t } = useTranslation('shop');
@@ -16,7 +17,6 @@ export default function ArtistProductsTab() {
   const [unavailable, setUnavailable] = useState(false);
   const [selected, setSelected] = useState<ShopProduct | null>(null);
   const [reason, setReason] = useState('');
-  const [counts, setCounts] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState<Set<string>>(new Set());
   const allChecked = CHECKS.every((c) => checked.has(c));
 
@@ -44,10 +44,9 @@ export default function ArtistProductsTab() {
     }
   };
 
-  const receive = async () => {
-    if (!selected) return;
-    const clean = Object.fromEntries(Object.entries(counts).map(([k, v]) => [k, Number(v) || 0]));
-    if (await run(() => shopService.receiveStock(selected._id, clean), t('artists.received'))) load();
+  const archive = async () => {
+    if (!selected || !window.confirm(t('products.archiveConfirm', { name: selected.name }))) return;
+    if (await run(() => shopService.archive(selected._id), t('products.archived'))) load();
   };
 
   return (
@@ -70,13 +69,14 @@ export default function ArtistProductsTab() {
                 type="button"
                 onClick={() => {
                   setSelected(p);
-                  setCounts({});
+                  setReason('');
                   setChecked(new Set());
                 }}
                 className={`text-left flex justify-between gap-3 px-3 py-3 rounded-xl text-sm ${selected?._id === p._id ? 'bg-[rgba(255,0,0,0.12)]' : 'bg-white/[0.04] hover:bg-white/[0.07]'}`}
               >
                 <span className="flex flex-col">
                   <b className="text-white">{p.name}</b>
+                  {p.artistName && <span className="text-xs text-[#E0E0E0]">{p.artistName}</span>}
                   <span className="text-xs text-[#C4C4C4]">{p.variants.map((v) => `${v.label} : ${v.declared}`).join(' · ')}</span>
                 </span>
                 <b className="text-white tabular-nums">{f.fcfa(p.priceFcfa)}</b>
@@ -88,8 +88,16 @@ export default function ArtistProductsTab() {
         </Card>
 
         <Card className="p-5 flex flex-col gap-3">
-          <CardTitle>{t('artists.checklistTitle')}</CardTitle>
-          {CHECKS.map((key) => (
+          {selected && (
+            <>
+              <CardTitle>{selected.name}</CardTitle>
+              {selected.description && <p className="m-0 text-sm text-[#C4C4C4]">{selected.description}</p>}
+              <ProductPhotos product={selected} />
+              {selected.rejectionReason && <p className="m-0 text-[13px] text-[#FF8A80]">{selected.rejectionReason}</p>}
+            </>
+          )}
+          {(!selected || selected.status === 'in_review') && <CardTitle>{t('artists.checklistTitle')}</CardTitle>}
+          {(!selected || selected.status === 'in_review') && CHECKS.map((key) => (
             <label key={key} className="flex gap-2.5 items-start p-3 rounded-xl bg-white/[0.04] text-[13px] text-[#C4C4C4]">
               <input
                 type="checkbox"
@@ -119,20 +127,10 @@ export default function ArtistProductsTab() {
             </>
           )}
 
-          {selected?.status === 'awaiting_stock' && (
+          {selected && ['awaiting_stock', 'live', 'sold_out'].includes(selected.status) && (
             <>
-              {selected.variants.map((v) => (
-                <label key={v._id} className="flex items-center justify-between gap-3 text-sm">
-                  <span>{v.label} <span className="text-[#C4C4C4]">({t('artists.declared')} {v.declared})</span></span>
-                  <input
-                    className={`${inputClass} w-24 text-center`}
-                    inputMode="numeric"
-                    value={counts[v._id] ?? ''}
-                    onChange={(e) => setCounts({ ...counts, [v._id]: e.target.value.replace(/\D/g, '') })}
-                  />
-                </label>
-              ))}
-              <PillButton disabled={busy} onClick={receive}>{t('artists.receive')}</PillButton>
+              <StockForm key={selected._id} product={selected} onChange={load} />
+              <PillButton size="sm" variant="outline" className="self-start" disabled={busy} onClick={archive}>{t('products.archive')}</PillButton>
             </>
           )}
 
