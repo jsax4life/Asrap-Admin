@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, Calendar, User, ChevronLeft, ChevronRight, Loader2, Ban, RotateCcw, Trash2, MessageCircle, Copy } from 'lucide-react';
 import { toast } from 'react-hot-toast';
+import { placeOf } from '@/lib/place';
 import { useTranslation } from 'react-i18next';
 import { artistService, type ArtistItem } from '@/services/artistService';
 import { useAuth } from '@/hooks/useAuth';
@@ -25,7 +26,7 @@ type ArtistAction = 'deactivate' | 'reactivate' | 'delete';
 // API-backed state for artists
 
 const ArtistManagement = () => {
-  const { t } = useTranslation('artists');
+  const { t, i18n } = useTranslation('artists');
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState<'artists' | 'users'>('artists');
   const [searchQuery, setSearchQuery] = useState('');
@@ -263,7 +264,7 @@ const ArtistManagement = () => {
         {/* Table */}
         <div className="bg-asra-gray-900 rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[1050px]">
+            <table className="w-full min-w-[1150px]">
               <thead className="bg-asra-gray-800">
                 <tr>
                       <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider">
@@ -271,6 +272,9 @@ const ArtistManagement = () => {
                       </th>
                       <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider">
                         {t('management.table.artistName')}
+                      </th>
+                      <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider">
+                        {t('management.table.place')}
                       </th>
                       <th className="px-6 py-4 text-left text-xs font-medium text-asra-gray-300 uppercase tracking-wider">
                         {t('management.table.whatsapp')}
@@ -298,13 +302,14 @@ const ArtistManagement = () => {
               <tbody className="divide-y divide-asra-gray-800">
                 {artists.length === 0 && !loading ? (
                     <tr>
-                      <td colSpan={9} className="px-6 py-12 text-center text-asra-gray-400 text-sm">
+                      <td colSpan={10} className="px-6 py-12 text-center text-asra-gray-400 text-sm">
                         {statusFilter === 'active' ? t('management.table.noArtistsActive') : t('management.table.noArtistsDeactivated')}
                       </td>
                     </tr>
                   ) : (
                   artists.map((artist) => {
                     const deactivated = isArtistDeactivated(artist);
+                    const place = placeOf(artist, i18n.language);
                     return (
                     <tr key={artist._id} className="group hover:bg-asra-gray-800 transition-colors">
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-asra-gray-300">
@@ -331,6 +336,16 @@ const ArtistManagement = () => {
                             <span className="text-xs text-asra-gray-6">{artist.email}</span>
                           </div>
                         </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm">
+                        {place.city ? (
+                          <>
+                            <span className="text-asra-gray-300 block">{place.city}</span>
+                            <span className="text-xs text-asra-gray-400">{place.country}</span>
+                          </>
+                        ) : (
+                          <span className="text-xs text-asra-gray-6">{t('management.table.whatsappMissing')}</span>
+                        )}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm">
                         {artist.whatsappNumber ? (

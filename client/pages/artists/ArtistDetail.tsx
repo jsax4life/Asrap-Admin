@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Search, Calendar, User, Edit3, Loader2, MessageCircle } from 'lucide-react';
+import { placeOf } from '@/lib/place';
 import { useTranslation } from 'react-i18next';
 import { artistService, type ArtistDetailData } from '@/services/artistService';
 
 import { useAuth } from '@/hooks/useAuth';
 import { LanguageToggle } from '@/components/common/LanguageToggle';
 const ArtistDetail = () => {
-  const { t } = useTranslation('artists');
+  const { t, i18n } = useTranslation('artists');
   const { user } = useAuth();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -213,6 +214,14 @@ const ArtistDetail = () => {
                 <div>
                   <h4 className="text-lg font-semibold text-white mb-2">{t('detail.birthDate')}</h4>
                   <p className="text-asra-gray-300">{t('detail.notAvailable')}</p>
+                </div>
+                <div>
+                  <h4 className="text-lg font-semibold text-white mb-2">{t('detail.city')}</h4>
+                  <p className="text-asra-gray-300">{placeOf(artist, i18n.language).city || t('detail.notAvailable')}</p>
+                </div>
+                <div>
+                  <h4 className="text-lg font-semibold text-white mb-2">{t('detail.country')}</h4>
+                  <p className="text-asra-gray-300">{placeOf(artist, i18n.language).country || t('detail.notAvailable')}</p>
                 </div>
                 <div>
                   <h4 className="text-lg font-semibold text-white mb-2">{t('detail.hometown')}</h4>
