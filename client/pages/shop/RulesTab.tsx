@@ -50,6 +50,9 @@ export default function RulesTab() {
           returnWindowDays: settings.returnWindowDays,
           payoutFrequency: settings.payoutFrequency,
           deliveryFeeFcfa: settings.deliveryFeeFcfa,
+          airtelNumber: settings.airtelNumber ?? null,
+          moovNumber: settings.moovNumber ?? null,
+          transferHolderName: settings.transferHolderName ?? null,
         }),
       t('rules.saved')
     );
@@ -115,6 +118,24 @@ export default function RulesTab() {
               />
             </Field>
             <span className="text-xs text-[#C4C4C4] -mt-2">{t('rules.deliveryFeeText')}</span>
+          </Card>
+
+          <Card className="p-5 flex flex-col gap-4">
+            <CardTitle>{t('rules.numbersTitle')}</CardTitle>
+            <span className="text-xs text-[#C4C4C4] -mt-2">{t('rules.numbersText')}</span>
+            {(['airtelNumber', 'moovNumber', 'transferHolderName'] as const).map((key) => (
+              <Field key={key} label={t(`rules.${key}`)}>
+                <input
+                  className={inputClass}
+                  inputMode={key === 'transferHolderName' ? 'text' : 'tel'}
+                  maxLength={key === 'transferHolderName' ? 80 : 20}
+                  disabled={disabled}
+                  placeholder={key === 'transferHolderName' ? '' : '+235'}
+                  value={settings[key] ?? ''}
+                  onChange={(e) => setSettings({ ...settings, [key]: e.target.value })}
+                />
+              </Field>
+            ))}
           </Card>
 
           <Card className="p-5 flex flex-col gap-2.5">

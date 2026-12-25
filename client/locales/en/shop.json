@@ -14,7 +14,7 @@
     "vue": "The shop, the artists and the money, today.",
     "catalogue": "Every product, its price, its stock.",
     "artistes": "Check before going live.",
-    "commandes": "From paid order to delivery.",
+    "commandes": "From order to delivery.",
     "versements": "The artists' share, paid by mobile money.",
     "points": "The four tiers of the AsraPa network.",
     "regles": "The shop rules, and who can change them."
@@ -23,7 +23,7 @@
     "vue": "Figures from the server",
     "catalogue": "The online price is the recommended price",
     "artistes": "A product goes live once its stock is received",
-    "commandes": "An order only arrives here once paid",
+    "commandes": "Paid in advance or on delivery",
     "versements": "A batch is prepared by one admin and approved by another",
     "points": "Tier document of 26/10/2026",
     "regles": "Super administrator only"
@@ -34,13 +34,15 @@
     "loadFailed": "Could not load the data",
     "actionFailed": "The action could not be saved",
     "apiUnavailable": "The server does not allow this action yet",
-    "reasonRequired": "A reason is required"
+    "reasonRequired": "A reason is required",
+    "channelRequired": "Choose how the money moved.",
+    "referenceRequired": "Copy the operator reference."
   },
   "overview": {
     "ordered": "ITEMS ORDERED",
     "orderedCaption": "{{refs}} references from the supplier, not received yet",
     "ordersToProcess": "ORDERS TO PROCESS",
-    "ordersToProcessCaption": "Paid, being prepared or out for delivery",
+    "ordersToProcessCaption": "To prepare or being delivered",
     "toReview": "PRODUCTS TO CHECK",
     "toReviewCaption": "Sent by artists",
     "reserved": "SHARES ON HOLD",
@@ -52,13 +54,15 @@
       "rules": "Set the rules",
       "rulesText": "Delivery price and return window: the shop needs both to open.",
       "orders": "Process the orders",
-      "ordersText": "{{n}} paid order(s) to prepare or deliver.",
+      "ordersText": "{{n}} order(s) to prepare or deliver.",
       "review": "Review artists' products",
       "reviewText": "{{n}} product(s) to review.",
       "stock": "Count the stock received",
       "stockText": "{{n}} approved product(s) waiting for their stock.",
       "payouts": "Pay the artists' shares",
-      "payoutsText": "{{n}} FCFA ready to be paid."
+      "payoutsText": "{{n}} FCFA ready to be paid.",
+      "transfers": "Check money transfers",
+      "transfersText": "{{n}} customer(s) say they have sent the money."
     },
     "badges": {
       "todo": "To do",
@@ -77,7 +81,9 @@
     "sales": "SALES THIS MONTH",
     "salesCaption": "{{n}} paid order(s), delivery included",
     "paymentsOff": "Trial period: the shop is visible, but payments are off. Nobody can order yet.",
-    "closed": "The shop does not take orders yet: set the delivery price and the return period in “Rules”."
+    "closed": "The shop does not take orders yet: set the delivery price and the return period in “Rules”.",
+    "moneyTitle": "Money received this month",
+    "toCollect": "To collect on delivery"
   },
   "catalogue": {
     "filters": {
@@ -147,21 +153,21 @@
   },
   "orders": {
     "columns": {
-      "paid": "Paid",
+      "new": "To prepare",
       "preparing": "Preparing",
       "shipping": "Out for delivery",
       "delivered": "Delivered",
       "returned": "Returns"
     },
     "hints": {
-      "paid": "Payment confirmed",
+      "new": "Paid, or to be paid on delivery",
       "preparing": "Items taken from stock",
       "shipping": "Handed to the courier",
       "delivered": "Return period running",
       "returned": "Refund or exchange"
     },
     "next": {
-      "paid": "Prepare",
+      "new": "Prepare",
       "preparing": "Ship",
       "shipping": "Mark delivered"
     },
@@ -169,18 +175,57 @@
     "note": "A delivered order releases the artist's share at the end of the return period.",
     "payment": {
       "card": "AsraPa card",
-      "mobile_money": "Mobile money"
+      "mobile_money": "Mobile money",
+      "cash_on_delivery": "On delivery",
+      "transfer": "Direct transfer"
     },
     "refund": "Cancel and refund",
     "return": "Customer return",
     "closing": {
       "refunded": "Cancel and refund {{reference}}",
       "returned": "Return of {{reference}}",
-      "card": "{{amount}} go straight back to the customer's AsraPa card, delivery included.",
-      "byHand": "{{amount}}: the money does not go back by itself. Refund the customer by mobile money, by hand.",
       "reason": "Reason (required)",
       "restock": "The items came back in good condition: put them back on sale",
-      "confirm": "Confirm"
+      "confirm": "Confirm",
+      "delivered": "Delivery of {{reference}}",
+      "received": "Money received for {{reference}}",
+      "notFound": "Transfer not found for {{reference}}",
+      "cancelled": "Cancel {{reference}}",
+      "help": {
+        "card": "{{amount}} go straight back to the customer's AsraPa card, delivery included.",
+        "byHand": "{{amount}} to return by hand. Give the money back first, then write here how.",
+        "delivered": "How did the customer pay the {{amount}}? For a phone payment, check that the money has arrived before leaving the parcel.",
+        "received": "Check that exactly {{amount}} arrived, then copy the reference.",
+        "notFound": "The customer will be told and can check their transfer. The stock stays reserved.",
+        "cancelled": "Nothing was paid on this order: there is no money to return."
+      },
+      "channel": "Payment method",
+      "reference": "Operator reference",
+      "amount": "Amount returned (FCFA)",
+      "note": "Internal note (optional)",
+      "gotIt": "I have received {{amount}}"
+    },
+    "cancel": "Cancel",
+    "toCollect": "To collect on delivery",
+    "receivedBy": "Received: {{channel}}",
+    "channels": {
+      "cash": "Cash",
+      "airtel": "Airtel Money",
+      "moov": "Moov Money",
+      "card": "AsraPa card",
+      "mobile_money": "Mobile money"
+    },
+    "transfers": {
+      "title": "Transfers to check",
+      "text": "Look at the AsraPa phone before answering. Confirm only if the money has really arrived.",
+      "from": "{{channel}} · {{phone}} · {{name}}",
+      "reference": "Customer reference: {{reference}}",
+      "noReference": "No reference: search by number and amount.",
+      "late": "Order cancelled before the transfer: the money must be returned.",
+      "received": "Money received",
+      "notFound": "Not found",
+      "giveBack": "Return the money",
+      "waiting": "{{n}} order(s) are waiting for the customer's transfer. Without it, they are cancelled automatically."
     }
   },
   "payouts": {
@@ -276,7 +321,12 @@
     "days": "days",
     "save": "Save rules",
     "saved": "Rules saved",
-    "superAdminOnly": "Super administrator only"
+    "superAdminOnly": "Super administrator only",
+    "numbersTitle": "Numbers that receive the money",
+    "numbersText": "Customers send the money to these numbers. An empty number is not offered. Check them twice.",
+    "airtelNumber": "Airtel Money",
+    "moovNumber": "Moov Money",
+    "transferHolderName": "Name shown when sending"
   },
   "products": {
     "title": "AsraPa products",

@@ -587,6 +587,7 @@ export const API_ENDPOINTS = {
     PRODUCT_RECEIVE_STOCK: "/admin/shop/products/:id/receive-stock",
     ORDERS: "/admin/shop/orders",
     ORDER_STATUS: "/admin/shop/orders/:id/status",
+    ORDER_TRANSFER: "/admin/shop/orders/:id/transfer",
     PAYOUTS: "/admin/shop/payouts",
     PAYOUT_ACTION: "/admin/shop/payouts/:id/:action",
     PAYOUT_LINE_PAID: "/admin/shop/payouts/:id/lines/:artist/paid",

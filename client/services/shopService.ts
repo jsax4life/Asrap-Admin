@@ -8,7 +8,10 @@ import { CommunityApiUnavailableError } from './communityService';
 // Contract: routes/shopAdminRoutes.js in the backend.
 
 export type ProductStatus = 'draft' | 'in_review' | 'awaiting_stock' | 'live' | 'sold_out' | 'rejected' | 'archived';
-export type OrderStatus = 'pending_payment' | 'paid' | 'preparing' | 'shipping' | 'delivered' | 'returned' | 'cancelled' | 'refunded';
+export type OrderStatus = 'pending_payment' | 'placed' | 'paid' | 'preparing' | 'shipping' | 'delivered' | 'returned' | 'cancelled' | 'refunded';
+/** How the money really came in, or went back, without an integrator. */
+export type MoneyChannel = 'cash' | 'airtel' | 'moov';
+export type MoneyMove = { channel: MoneyChannel; reference?: string; amountFcfa: number };
 export type BatchStatus = 'draft' | 'approved' | 'sent' | 'cancelled';
 
 export interface ShopOverview {
@@ -21,7 +24,10 @@ export interface ShopOverview {
   artistPaidFcfa: number;
   monthSalesFcfa: number;
   monthOrders: number;
-  shop: { open: boolean; payment: { card: boolean; mobileMoney: boolean } };
+  transfersToCheck?: number;
+  toCollectFcfa?: number;
+  monthByChannel?: { channel: string; totalFcfa: number; orders: number }[];
+  shop: { open: boolean; payment: { card: boolean; mobileMoney: boolean; cashOnDelivery?: boolean; transfer?: boolean } };
 }
 
 export interface ShopVariant {
@@ -60,7 +66,17 @@ export interface ShopOrder {
   createdAt: string;
   returnWindowEndsAt?: string;
   buyerName: string | null;
-  payment: { method: 'mobile_money' | 'card'; operator?: string; paidAt?: string; refundedAt?: string };
+  payment: {
+    method: 'mobile_money' | 'card' | 'cash_on_delivery' | 'transfer';
+    operator?: 'airtel' | 'moov';
+    channel?: MoneyChannel;
+    sendTo?: string;
+    transferRef?: string;
+    senderPhone?: string;
+    declaredAt?: string;
+    paidAt?: string;
+    refundedAt?: string;
+  };
 }
 
 export interface PayoutAccount {
@@ -96,6 +112,9 @@ export interface ShopSettings {
   payoutFrequency: 'weekly' | 'monthly' | null;
   deliveryFeeFcfa: number | null;
   paymentTimeoutMinutes: number;
+  airtelNumber?: string | null;
+  moovNumber?: string | null;
+  transferHolderName?: string | null;
 }
 
 export type Loaded<T> = { data: T | null; unavailable: boolean };
@@ -180,8 +199,13 @@ class ShopService {
     return get<{ orders: ShopOrder[] }>(E.ORDERS, status ? { status } : undefined);
   }
 
-  setOrderStatus(id: string, status: OrderStatus, note?: string, restockItems?: boolean) {
-    return write('post', withId(E.ORDER_STATUS, id), { status, note, restockItems });
+  setOrderStatus(id: string, status: OrderStatus, details: { note?: string; restockItems?: boolean; payment?: MoneyMove; refund?: MoneyMove } = {}) {
+    return write('post', withId(E.ORDER_STATUS, id), { status, ...details });
+  }
+
+  /** Direct transfer: was the money found on the AsraPa phone? */
+  reviewTransfer(id: string, answer: { received: true; amountFcfa: number; reference: string } | { received: false; note?: string }) {
+    return write('post', withId(E.ORDER_TRANSFER, id), answer);
   }
 
   listBatches() {
