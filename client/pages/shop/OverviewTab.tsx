@@ -9,12 +9,13 @@ import { ORDER_REFERENCES, ORDER_SPLIT, ORDER_TOTAL } from './reference';
 interface Todo { key: string; tone: BadgeTone; badge: string; to: string; count?: number }
 
 /** Moyens de paiement éteints sur le serveur : ce n'est pas une règle à fixer. */
-const paymentsOff = ({ shop }: ShopOverview) => !shop.payment.card && !shop.payment.mobileMoney;
+const paymentsOff = ({ shop }: ShopOverview) => !Object.values(shop.payment).some(Boolean);
 
 /** Ce qui attend l'équipe, d'après les chiffres du serveur. */
 function todoFrom(o: ShopOverview | null): Todo[] {
   const list: Todo[] = [];
   if (o && !o.shop.open && !paymentsOff(o)) list.push({ key: 'rules', tone: 'neutral', badge: 'decide', to: '/shop/regles' });
+  if (o?.transfersToCheck) list.push({ key: 'transfers', tone: 'orange', badge: 'todo', to: '/shop/commandes', count: o.transfersToCheck });
   if (o?.ordersToProcess) list.push({ key: 'orders', tone: 'orange', badge: 'todo', to: '/shop/commandes', count: o.ordersToProcess });
   if (o?.productsToReview) list.push({ key: 'review', tone: 'orange', badge: 'todo', to: '/shop/artistes', count: o.productsToReview });
   if (o?.productsAwaitingStock) list.push({ key: 'stock', tone: 'orange', badge: 'todo', to: '/shop/artistes', count: o.productsAwaitingStock });
@@ -78,6 +79,22 @@ export default function OverviewTab() {
             </Link>
           ))}
         </Card>
+
+        {overview?.monthByChannel && (
+          <Card className="p-5 flex flex-col gap-3">
+            <CardTitle>{t('overview.moneyTitle')}</CardTitle>
+            {overview.monthByChannel.map((c) => (
+              <div key={c.channel} className="flex justify-between gap-3 text-sm px-3 py-2.5 rounded-xl bg-white/[0.04]">
+                <span>{t(`orders.channels.${c.channel}`, { defaultValue: c.channel })}</span>
+                <b className="text-white tabular-nums">{f.fcfa(c.totalFcfa)}</b>
+              </div>
+            ))}
+            <div className="flex justify-between gap-3 text-sm px-3 py-2.5 rounded-xl border border-dashed border-white/[0.14]">
+              <span>{t('overview.toCollect')}</span>
+              <b className="text-white tabular-nums">{f.fcfa(overview.toCollectFcfa ?? 0)}</b>
+            </div>
+          </Card>
+        )}
 
         <Card className="p-5 flex flex-col gap-3">
           <CardTitle>{t('overview.splitTitle')}</CardTitle>

@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Card, CardTitle, PillButton, PendingNote } from '@/components/community/CommunityUI';
+import { PillButton, PendingNote } from '@/components/community/CommunityUI';
 import { shopService, ShopOrder, OrderStatus } from '@/services/shopService';
-import { Banner, inputClass, loadError, useFormat, useRun } from './shared';
+import { Banner, loadError, useFormat, useRun } from './shared';
+import OrderAction, { OrderActionKind } from './OrderAction';
 
-type Column = 'paid' | 'preparing' | 'shipping' | 'delivered' | 'returned';
-const COLUMNS: Column[] = ['paid', 'preparing', 'shipping', 'delivered', 'returned'];
-const NEXT: Partial<Record<Column, OrderStatus>> = { paid: 'preparing', preparing: 'shipping', shipping: 'delivered' };
+// « new »: paid already, or to be paid on delivery. Both are ready to prepare.
+type Column = 'new' | 'preparing' | 'shipping' | 'delivered' | 'returned';
+const COLUMNS: Column[] = ['new', 'preparing', 'shipping', 'delivered', 'returned'];
+const NEXT: Partial<Record<Column, OrderStatus>> = { new: 'preparing', preparing: 'shipping', shipping: 'delivered' };
 
 export default function OrdersTab() {
   const { t } = useTranslation('shop');
@@ -28,34 +30,63 @@ export default function OrdersTab() {
     load();
   }, []);
 
-  // Refund or return being written: money leaves AsraPa, so a reason is always asked first.
-  const [closing, setClosing] = useState<{ order: ShopOrder; to: 'refunded' | 'returned' } | null>(null);
-  const [note, setNote] = useState('');
-  const [restock, setRestock] = useState(true);
-
+  // Every step where money moves is written down first.
+  const [action, setAction] = useState<{ order: ShopOrder; kind: OrderActionKind } | null>(null);
   const move = async (order: ShopOrder, to: OrderStatus) => {
     if (await run(() => shopService.setOrderStatus(order._id, to), t('orders.moved'))) load();
   };
-  const open = (order: ShopOrder, to: 'refunded' | 'returned') => {
-    setClosing({ order, to });
-    setNote('');
-    setRestock(order.status !== 'shipping');
+  const next = (order: ShopOrder, col: Column) => {
+    const to = NEXT[col];
+    if (!to) return;
+    if (to === 'delivered' && !order.payment.paidAt) setAction({ order, kind: 'delivered' });
+    else move(order, to);
   };
-  const close = async () => {
-    if (!closing) return;
-    if (note.trim().length < 5) return loadError(null, t('errors.reasonRequired'));
-    if (await run(() => shopService.setOrderStatus(closing.order._id, closing.to, note.trim(), restock), t('orders.moved'))) {
-      setClosing(null);
-      load();
-    }
-  };
+
+  const all = orders ?? [];
+  const toCheck = all.filter((o) => o.payment.method === 'transfer' && o.payment.declaredAt && !o.payment.paidAt && !o.payment.refundedAt);
+  const waiting = all.filter((o) => o.status === 'pending_payment' && o.payment.method === 'transfer' && !o.payment.declaredAt).length;
 
   return (
     <>
       {unavailable && <Banner>{t('notConnectedBanner')}</Banner>}
+      {action && (
+        <OrderAction
+          key={`${action.order._id}:${action.kind}`}
+          {...action}
+          onClose={() => setAction(null)}
+          onDone={() => {
+            setAction(null);
+            load();
+          }}
+        />
+      )}
+      {toCheck.length > 0 && (
+        <section aria-label={t('orders.transfers.title')} className="rounded-3xl bg-[rgba(28,24,23,0.9)] border border-[#FFA800]/40 p-4 flex flex-col gap-3">
+          <b className="text-sm text-white">{t('orders.transfers.title')} ({f.count(toCheck.length)})</b>
+          <span className="text-xs text-[#C4C4C4]">{t('orders.transfers.text')}</span>
+          {toCheck.map((o) => (
+            <div key={o._id} className="rounded-2xl bg-white/[0.04] p-3 flex gap-3 flex-wrap items-center text-[13px]">
+              <div className="flex-1 min-w-[220px] flex flex-col gap-1">
+                <b className="text-white font-mono text-xs">{o.reference}</b>
+                <b className="text-white tabular-nums">{f.fcfa(o.totalFcfa)}</b>
+                <span className="text-[#C4C4C4]">
+                  {t('orders.transfers.from', { channel: t(`orders.channels.${o.payment.operator}`), phone: o.payment.senderPhone, name: o.buyerName ?? '' })}
+                </span>
+                <span className="text-xs text-[#8F8F8F]">{o.payment.transferRef ? t('orders.transfers.reference', { reference: o.payment.transferRef }) : t('orders.transfers.noReference')}</span>
+                {o.status === 'cancelled' && <span className="text-xs font-bold text-[#FFA800]">{t('orders.transfers.late')}</span>}
+              </div>
+              <PillButton size="sm" disabled={busy} onClick={() => setAction({ order: o, kind: o.status === 'cancelled' ? 'refunded' : 'received' })}>
+                {t(o.status === 'cancelled' ? 'orders.transfers.giveBack' : 'orders.transfers.received')}
+              </PillButton>
+              <PillButton size="sm" variant="outline" disabled={busy} onClick={() => setAction({ order: o, kind: 'notFound' })}>{t('orders.transfers.notFound')}</PillButton>
+            </div>
+          ))}
+        </section>
+      )}
+      {waiting > 0 && <PendingNote>{t('orders.transfers.waiting', { n: waiting })}</PendingNote>}
       <div className="grid gap-3 grid-cols-[repeat(5,minmax(200px,1fr))] overflow-x-auto pb-1.5">
         {COLUMNS.map((col) => {
-          const list = (orders ?? []).filter((o) => o.status === col);
+          const list = all.filter((o) => (col === 'new' ? o.status === 'paid' || o.status === 'placed' : o.status === col));
           return (
             <section key={col} aria-label={t(`orders.columns.${col}`)} className="rounded-3xl bg-[rgba(28,24,23,0.9)] border border-white/[0.08] p-3.5 flex flex-col gap-3 min-h-[240px]">
               <div className="flex justify-between items-center text-[13px] font-bold text-white">
@@ -76,16 +107,18 @@ export default function OrdersTab() {
                     {o.delivery.phone && <a href={`tel:${o.delivery.phone}`} className="text-xs text-[#FF8A80]">{o.delivery.phone}</a>}
                     <span className="text-xs text-[#8F8F8F]">{f.date(o.createdAt)} · {t(`orders.payment.${o.payment.method}`)}</span>
                     <b className="text-white tabular-nums">{f.fcfa(o.totalFcfa)}</b>
+                    {o.payment.method === 'cash_on_delivery' && !o.payment.paidAt && <span className="text-xs font-bold text-[#FFA800]">{t('orders.toCollect')}</span>}
+                    {o.payment.channel && <span className="text-xs text-[#00B793]">{t('orders.receivedBy', { channel: t(`orders.channels.${o.payment.channel}`) })}</span>}
                     {NEXT[col] && (
-                      <PillButton size="sm" disabled={busy} onClick={() => move(o, NEXT[col] as OrderStatus)}>
+                      <PillButton size="sm" disabled={busy} onClick={() => next(o, col)}>
                         {t(`orders.next.${col}`)}
                       </PillButton>
                     )}
-                    {(col === 'paid' || col === 'preparing' || col === 'shipping') && (
-                      <PillButton size="sm" variant="outline" className="h-auto min-h-[38px] py-1.5 leading-tight" disabled={busy} onClick={() => open(o, 'refunded')}>{t('orders.refund')}</PillButton>
+                    {(col === 'new' || col === 'preparing' || col === 'shipping') && (
+                      <PillButton size="sm" variant="outline" className="h-auto min-h-[38px] py-1.5 leading-tight" disabled={busy} onClick={() => setAction({ order: o, kind: o.payment.paidAt ? 'refunded' : 'cancelled' })}>{t(o.payment.paidAt ? 'orders.refund' : 'orders.cancel')}</PillButton>
                     )}
                     {col === 'delivered' && o.returnWindowEndsAt && new Date(o.returnWindowEndsAt) > new Date() && (
-                      <PillButton size="sm" variant="outline" disabled={busy} onClick={() => open(o, 'returned')}>{t('orders.return')}</PillButton>
+                      <PillButton size="sm" variant="outline" disabled={busy} onClick={() => setAction({ order: o, kind: 'returned' })}>{t('orders.return')}</PillButton>
                     )}
                   </div>
                 ))
@@ -94,26 +127,6 @@ export default function OrdersTab() {
           );
         })}
       </div>
-      {closing && (
-        <Card className="p-5 flex flex-col gap-3.5">
-          <CardTitle>{t(`orders.closing.${closing.to}`, { reference: closing.order.reference })}</CardTitle>
-          <p className="m-0 text-[13px] text-[#C4C4C4]">
-            {t(closing.order.payment.method === 'card' ? 'orders.closing.card' : 'orders.closing.byHand', { amount: f.fcfa(closing.order.totalFcfa) })}
-          </p>
-          <input className={inputClass} maxLength={300} placeholder={t('orders.closing.reason')} value={note} onChange={(e) => setNote(e.target.value)} />
-          {/* Not sent yet: the items never left the shelf, the server puts them back by itself. */}
-          {(closing.to === 'returned' || closing.order.status === 'shipping') && (
-            <label className="flex gap-2.5 items-center text-sm">
-              <input type="checkbox" className="accent-[#FF0000]" checked={restock} onChange={(e) => setRestock(e.target.checked)} />
-              {t('orders.closing.restock')}
-            </label>
-          )}
-          <div className="flex gap-2 flex-wrap">
-            <PillButton disabled={busy} onClick={close}>{t('orders.closing.confirm')}</PillButton>
-            <PillButton variant="outline" disabled={busy} onClick={() => setClosing(null)}>{t('products.close')}</PillButton>
-          </div>
-        </Card>
-      )}
       <PendingNote>{t('orders.note')}</PendingNote>
     </>
   );

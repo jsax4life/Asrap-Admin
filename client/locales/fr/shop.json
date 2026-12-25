@@ -14,7 +14,7 @@
     "vue": "La boutique, les artistes et l'argent, aujourd'hui.",
     "catalogue": "Chaque produit, son prix, son stock.",
     "artistes": "Vérifier avant de mettre en ligne.",
-    "commandes": "De la commande payée à la livraison.",
+    "commandes": "De la commande à la livraison.",
     "versements": "La part des artistes, versée par mobile money.",
     "points": "Les quatre paliers du réseau AsraPa.",
     "regles": "Les règles de la boutique, et qui peut les changer."
@@ -23,7 +23,7 @@
     "vue": "Chiffres tirés du serveur",
     "catalogue": "Le prix en ligne est le prix conseillé",
     "artistes": "Un produit passe en ligne après réception du stock",
-    "commandes": "Une commande n'arrive ici qu'une fois payée",
+    "commandes": "Payées d'avance ou à la livraison",
     "versements": "Un lot est préparé par un admin et approuvé par un autre",
     "points": "Document des paliers du 26/10/2026",
     "regles": "Modifiable par le super administrateur seulement"
@@ -34,13 +34,15 @@
     "loadFailed": "Impossible de charger les données",
     "actionFailed": "L'action n'a pas pu être enregistrée",
     "apiUnavailable": "Le serveur ne permet pas encore cette action",
-    "reasonRequired": "Le motif est obligatoire"
+    "reasonRequired": "Le motif est obligatoire",
+    "channelRequired": "Choisissez comment l’argent est passé.",
+    "referenceRequired": "Recopiez la référence de l’opérateur."
   },
   "overview": {
     "ordered": "ARTICLES COMMANDÉS",
     "orderedCaption": "{{refs}} références au fournisseur, pas encore réceptionnés",
     "ordersToProcess": "COMMANDES À TRAITER",
-    "ordersToProcessCaption": "Payées, en préparation ou en livraison",
+    "ordersToProcessCaption": "À préparer ou en livraison",
     "toReview": "PRODUITS À VÉRIFIER",
     "toReviewCaption": "Envoyés par les artistes",
     "reserved": "PARTS EN RÉSERVE",
@@ -52,13 +54,15 @@
       "rules": "Fixer les règles",
       "rulesText": "Prix de la livraison et délai de retour : la boutique attend ces deux réponses pour ouvrir.",
       "orders": "Traiter les commandes",
-      "ordersText": "{{n}} commande(s) payée(s) à préparer ou à livrer.",
+      "ordersText": "{{n}} commande(s) à préparer ou à livrer.",
       "review": "Vérifier les produits d'artistes",
       "reviewText": "{{n}} produit(s) à vérifier.",
       "stock": "Compter le stock reçu",
       "stockText": "{{n}} produit(s) validé(s) en attente de leur stock.",
       "payouts": "Verser les parts des artistes",
-      "payoutsText": "{{n}} FCFA prêts à être versés."
+      "payoutsText": "{{n}} FCFA prêts à être versés.",
+      "transfers": "Vérifier les envois d’argent",
+      "transfersText": "{{n}} client(s) disent avoir envoyé l’argent."
     },
     "badges": {
       "todo": "À faire",
@@ -77,7 +81,9 @@
     "sales": "VENTES DU MOIS",
     "salesCaption": "{{n}} commande(s) payée(s), livraison comprise",
     "paymentsOff": "Période d’essai : la boutique est visible, mais les paiements sont éteints. Personne ne peut encore commander.",
-    "closed": "La boutique ne prend pas encore de commandes : fixez le prix de la livraison et le délai de retour dans « Règles »."
+    "closed": "La boutique ne prend pas encore de commandes : fixez le prix de la livraison et le délai de retour dans « Règles ».",
+    "moneyTitle": "Argent reçu ce mois-ci",
+    "toCollect": "À encaisser à la livraison"
   },
   "catalogue": {
     "filters": {
@@ -147,21 +153,21 @@
   },
   "orders": {
     "columns": {
-      "paid": "Payées",
+      "new": "À préparer",
       "preparing": "En préparation",
       "shipping": "En livraison",
       "delivered": "Livrées",
       "returned": "Retours"
     },
     "hints": {
-      "paid": "Paiement confirmé",
+      "new": "Payées, ou à payer à la livraison",
       "preparing": "Articles sortis du stock",
       "shipping": "Confiées au livreur",
       "delivered": "Délai de retour en cours",
       "returned": "Remboursement ou échange"
     },
     "next": {
-      "paid": "Préparer",
+      "new": "Préparer",
       "preparing": "Expédier",
       "shipping": "Marquer livrée"
     },
@@ -169,18 +175,57 @@
     "note": "Une commande livrée libère la part de l'artiste à la fin du délai de retour.",
     "payment": {
       "card": "Carte AsraPa",
-      "mobile_money": "Mobile money"
+      "mobile_money": "Mobile money",
+      "cash_on_delivery": "À la livraison",
+      "transfer": "Envoi direct"
     },
     "refund": "Annuler et rembourser",
     "return": "Retour du client",
     "closing": {
       "refunded": "Annuler et rembourser {{reference}}",
       "returned": "Retour de {{reference}}",
-      "card": "{{amount}} reviennent tout de suite sur la carte AsraPa du client, livraison comprise.",
-      "byHand": "{{amount}} : l'argent ne revient pas tout seul. Remboursez le client par mobile money, à la main.",
       "reason": "Motif (obligatoire)",
       "restock": "Les articles sont revenus en bon état : les remettre en vente",
-      "confirm": "Confirmer"
+      "confirm": "Confirmer",
+      "delivered": "Livraison de {{reference}}",
+      "received": "Argent reçu pour {{reference}}",
+      "notFound": "Envoi introuvable pour {{reference}}",
+      "cancelled": "Annuler {{reference}}",
+      "help": {
+        "card": "{{amount}} reviennent tout de suite sur la carte AsraPa du client, livraison comprise.",
+        "byHand": "{{amount}} à rendre à la main. Rendez d’abord l’argent au client, puis notez ici comment.",
+        "delivered": "Comment le client a-t-il payé les {{amount}} ? Pour un paiement par téléphone, vérifiez que l’argent est arrivé avant de laisser le colis.",
+        "received": "Vérifiez que {{amount}} exactement sont arrivés, puis recopiez la référence.",
+        "notFound": "Le client sera prévenu et pourra vérifier son envoi. Le stock reste réservé.",
+        "cancelled": "Rien n’a été payé sur cette commande : il n’y a pas d’argent à rendre."
+      },
+      "channel": "Moyen de paiement",
+      "reference": "Référence de l’opérateur",
+      "amount": "Montant rendu (FCFA)",
+      "note": "Message interne (facultatif)",
+      "gotIt": "J’ai bien reçu {{amount}}"
+    },
+    "cancel": "Annuler",
+    "toCollect": "À encaisser à la livraison",
+    "receivedBy": "Reçu : {{channel}}",
+    "channels": {
+      "cash": "Espèces",
+      "airtel": "Airtel Money",
+      "moov": "Moov Money",
+      "card": "Carte AsraPa",
+      "mobile_money": "Mobile money"
+    },
+    "transfers": {
+      "title": "Envois à vérifier",
+      "text": "Regardez le téléphone d’AsraPa avant de répondre. Ne confirmez que si l’argent est vraiment arrivé.",
+      "from": "{{channel}} · {{phone}} · {{name}}",
+      "reference": "Référence du client : {{reference}}",
+      "noReference": "Pas de référence : cherchez avec le numéro et le montant.",
+      "late": "Commande annulée avant l’envoi : l’argent est à rendre.",
+      "received": "L’argent est là",
+      "notFound": "Introuvable",
+      "giveBack": "Rendre l’argent",
+      "waiting": "{{n}} commande(s) attendent l’envoi du client. Sans envoi, elles s’annulent toutes seules."
     }
   },
   "payouts": {
@@ -276,7 +321,12 @@
     "days": "jours",
     "save": "Enregistrer les règles",
     "saved": "Règles enregistrées",
-    "superAdminOnly": "Réservé au super administrateur"
+    "superAdminOnly": "Réservé au super administrateur",
+    "numbersTitle": "Numéros pour recevoir l’argent",
+    "numbersText": "Les clients envoient l’argent sur ces numéros. Un numéro vide n’est pas proposé. Vérifiez-les deux fois.",
+    "airtelNumber": "Airtel Money",
+    "moovNumber": "Moov Money",
+    "transferHolderName": "Nom affiché au moment de l’envoi"
   },
   "products": {
     "title": "Produits AsraPa",
