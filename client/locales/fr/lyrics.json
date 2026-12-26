@@ -25,5 +25,16 @@
   "saveFailed": "La décision n'a pas été enregistrée.",
   "previous": "Précédent",
   "next": "Suivant",
-  "page": "Page {{page}} sur {{total}}"
+  "page": "Page {{page}} sur {{total}}",
+  "edit": "Modifier les paroles",
+  "editHelp": "Corrigez le texte. L'état des paroles ne change pas.",
+  "editSyncedHelp": "Corrigez les mots. Chaque ligne garde son temps, et l'état des paroles ne change pas.",
+  "save": "Enregistrer",
+  "saving": "Enregistrement…",
+  "cancel": "Annuler",
+  "textSavedToast": "Paroles corrigées",
+  "textSaveFailed": "La correction n'a pas été enregistrée.",
+  "changedMeanwhile": "Ces paroles ont changé entre-temps. Copiez votre correction, puis rechargez la page.",
+  "emptyLine": "Une ligne est vide. Chaque ligne doit garder un texte.",
+  "emptyText": "Le texte est vide."
 }

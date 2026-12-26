@@ -108,6 +108,20 @@ export const lyricsService = {
     }
   },
 
+  /** Corrige le texte ; les temps et l'état ne changent pas. Refusé si l'artiste a envoyé une nouvelle version entre-temps. */
+  async correct(
+    lyrics: AdminLyrics,
+    text: { plainText: string } | { lines: string[] },
+    messages: { failed: string; changed: string }
+  ): Promise<void> {
+    try {
+      await apiClient.patch(detailUrl(lyrics.id), { ...text, updatedAt: lyrics.updatedAt });
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 409) throw new Error(messages.changed);
+      throw toError(error, messages.failed);
+    }
+  },
+
   /** L'artiste lit le motif d'un refus dans son application. */
   async decide(id: string, status: 'approved' | 'rejected', comment: string, fallback: string): Promise<void> {
     try {

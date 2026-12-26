@@ -4,7 +4,15 @@ import { AdminLyrics, lyricsLanguage, lyricsService } from '@/services/lyricsSer
 import { LyricsReview } from './LyricsReview';
 
 /** Toutes les paroles d'une chanson, dans l'écran d'approbation. */
-export function SongLyricsPanel({ songId }: { songId: string }) {
+export function SongLyricsPanel({
+  songId,
+  editRequest,
+  onLoaded,
+}: {
+  songId: string;
+  editRequest?: number;
+  onLoaded?: (count: number) => void;
+}) {
   const { t, i18n } = useTranslation('lyrics');
   const [lyrics, setLyrics] = useState<AdminLyrics[] | null>(null);
   const [error, setError] = useState('');
@@ -12,11 +20,13 @@ export function SongLyricsPanel({ songId }: { songId: string }) {
   const load = useCallback(async () => {
     setError('');
     try {
-      setLyrics((await lyricsService.list({ status: 'all', songId }, t('loadFailed'))).lyrics);
+      const found = (await lyricsService.list({ status: 'all', songId }, t('loadFailed'))).lyrics;
+      setLyrics(found);
+      onLoaded?.(found.length);
     } catch (e) {
       setError((e as Error).message);
     }
-  }, [songId, t]);
+  }, [songId, t, onLoaded]);
 
   useEffect(() => {
     load();
@@ -32,13 +42,13 @@ export function SongLyricsPanel({ songId }: { songId: string }) {
   }
   return (
     <div className="space-y-8">
-      {lyrics.map((item) => (
+      {lyrics.map((item, i) => (
         <section key={item.id} className="space-y-3">
           <h4 className="text-white font-semibold">
             {lyricsLanguage(item.language, i18n.language)}{' '}
             <span className="text-asra-gray-6 font-normal">{t(`status.${item.status}`)}</span>
           </h4>
-          <LyricsReview lyrics={item} onDecided={load} />
+          <LyricsReview lyrics={item} onDecided={load} editRequest={i === 0 ? editRequest : 0} />
         </section>
       ))}
     </div>

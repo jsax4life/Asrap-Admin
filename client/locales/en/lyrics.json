@@ -25,5 +25,16 @@
   "saveFailed": "The decision was not saved.",
   "previous": "Previous",
   "next": "Next",
-  "page": "Page {{page}} of {{total}}"
+  "page": "Page {{page}} of {{total}}",
+  "edit": "Edit lyrics",
+  "editHelp": "Correct the text. The status of the lyrics does not change.",
+  "editSyncedHelp": "Correct the words. Each line keeps its timing, and the status does not change.",
+  "save": "Save",
+  "saving": "Saving…",
+  "cancel": "Cancel",
+  "textSavedToast": "Lyrics corrected",
+  "textSaveFailed": "The correction was not saved.",
+  "changedMeanwhile": "These lyrics have changed in the meantime. Copy your correction, then reload the page.",
+  "emptyLine": "A line is empty. Every line must keep some text.",
+  "emptyText": "The text is empty."
 }
