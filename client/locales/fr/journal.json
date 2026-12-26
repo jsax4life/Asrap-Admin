@@ -1,0 +1,43 @@
+{
+  "eyebrow": "SÉCURITÉ",
+  "title": "Journal des créations",
+  "hint": "Heure de N'Djamena",
+  "kinds": {
+    "artists": "Artistes",
+    "listeners": "Auditeurs",
+    "songs": "Titres",
+    "albums": "Albums",
+    "team": "Équipe"
+  },
+  "columns": {
+    "at": "Date et heure",
+    "what": "Quoi",
+    "who": "Créé par",
+    "from": "Depuis"
+  },
+  "author": {
+    "self": "Inscription en ligne",
+    "selfWith": "Inscription avec {{method}}",
+    "agent": "Agent ou revendeur : {{name}}",
+    "artist": "{{name}}",
+    "admin": "{{name}}",
+    "unknown": "Non connu"
+  },
+  "device": {
+    "app": "Application",
+    "browser": "Navigateur",
+    "other": "Autre programme"
+  },
+  "unknownName": "Nom non connu",
+  "noOrigin": "Non connu",
+  "deactivated": "Désactivé",
+  "originHint": "L'appareil et l'adresse Internet sont notés seulement pour les créations faites après la mise en service du journal.",
+  "loading": "Chargement…",
+  "empty": "Rien pour le moment.",
+  "retry": "Réessayer",
+  "loadFailed": "Le journal ne se charge pas. Vérifiez votre connexion, puis réessayez.",
+  "notReady": "Le journal n'est pas encore activé sur le serveur.",
+  "previous": "Précédent",
+  "next": "Suivant",
+  "page": "Page {{page}} sur {{pages}}"
+}

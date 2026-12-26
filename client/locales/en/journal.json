@@ -1,0 +1,43 @@
+{
+  "eyebrow": "SECURITY",
+  "title": "Creation log",
+  "hint": "N'Djamena time",
+  "kinds": {
+    "artists": "Artists",
+    "listeners": "Listeners",
+    "songs": "Songs",
+    "albums": "Albums",
+    "team": "Team"
+  },
+  "columns": {
+    "at": "Date and time",
+    "what": "What",
+    "who": "Created by",
+    "from": "From"
+  },
+  "author": {
+    "self": "Online sign-up",
+    "selfWith": "Sign-up with {{method}}",
+    "agent": "Agent or reseller: {{name}}",
+    "artist": "{{name}}",
+    "admin": "{{name}}",
+    "unknown": "Not known"
+  },
+  "device": {
+    "app": "App",
+    "browser": "Browser",
+    "other": "Other program"
+  },
+  "unknownName": "Name not known",
+  "noOrigin": "Not known",
+  "deactivated": "Deactivated",
+  "originHint": "The device and Internet address are recorded only for creations made after the log went live.",
+  "loading": "Loading…",
+  "empty": "Nothing yet.",
+  "retry": "Try again",
+  "loadFailed": "The log did not load. Check your connection, then try again.",
+  "notReady": "The log is not active on the server yet.",
+  "previous": "Previous",
+  "next": "Next",
+  "page": "Page {{page}} of {{pages}}"
+}
