@@ -21,6 +21,7 @@ import Dashboard from "./pages/dashboard/Dashboard";
 import Analytics from "./pages/analytics/Analytics";
 import MusicUploadApproval from "./pages/music-upload/MusicUploadApproval";
 import MusicApprovalDetail from "./pages/music-upload/MusicApprovalDetail";
+import LyricsApproval from "./pages/music-upload/LyricsApproval";
 import MusicApprovalSuccess from "./pages/music-upload/MusicApprovalSuccess";
 import PlaylistManagement from "./pages/playlist/PlaylistManagement";
 import PlaylistDetail from "./pages/playlist/PlaylistDetail";
@@ -132,6 +133,14 @@ const AppRoutes = () => {
           </ProtectedRoute>
         } />
         
+        <Route path="/lyrics" element={
+          <ProtectedRoute requiredRoles={ADMIN_ROLES}>
+            <CustomLayout>
+              <LyricsApproval />
+            </CustomLayout>
+          </ProtectedRoute>
+        } />
+
         <Route path="/music-upload/:id" element={
           <ProtectedRoute requiredRoles={ADMIN_ROLES}>
             <CustomLayout>
