@@ -35,6 +35,9 @@ const DECISIONS: Record<ModerationQueue, ModerationDecision[]> = {
   ai: ['publish', 'reject', 'request_version'],
 };
 
+/** Un statut ne dure que 24 heures : on le garde ou on l'efface. */
+const STORY_DECISIONS: ModerationDecision[] = ['keep', 'hide'];
+
 const NEGATIVE_DECISIONS: ModerationDecision[] = ['hide', 'reject', 'warn', 'suspend'];
 
 const SEVERITY_DOT: Record<ModerationItem['severity'], string> = {
@@ -78,6 +81,8 @@ export default function Moderation() {
   const items = queues[active.queue] ?? null;
   const selected = items?.find((item) => item._id === selectedId) ?? items?.[0] ?? null;
 
+  const isStory = selected?.kind === 'story';
+
   useEffect(() => {
     setSelectedId(null);
   }, [active.queue]);
@@ -109,7 +114,7 @@ export default function Moderation() {
       ? [
           { label: t('moderation.fields.account'), value: selected?.account },
           { label: t('moderation.fields.sound'), value: selected?.sound },
-          { label: t('moderation.fields.reason'), value: selected?.reason },
+          { label: t('moderation.fields.reason'), value: selected?.reason && t(`moderation.reasons.${selected.reason}`, { defaultValue: selected.reason }) },
           { label: t('moderation.fields.received'), value: selected ? formatDate(selected.receivedAt) : undefined },
         ]
       : active.queue === 'challenges'
@@ -196,11 +201,13 @@ export default function Moderation() {
           <div className="w-[200px] h-[356px] rounded-[28px] border-[6px] border-[#1E1E1E] overflow-hidden relative flex-shrink-0 bg-[#141111] flex items-center justify-center">
             {selected?.previewUrl ? (
               <img src={selected.previewUrl} alt={selected.title} className="w-full h-full object-cover" />
+            ) : isStory ? (
+              <span className="text-sm text-white px-4 text-center break-words">{selected.title}</span>
             ) : (
               <span className="text-xs text-[#8A8A8A] px-4 text-center">{t('moderation.noPreview')}</span>
             )}
             <span className="absolute top-2.5 left-2.5 text-[10px] font-bold px-2 py-[3px] rounded-full bg-black/65 text-white">
-              {t(`moderation.previewTag.${active.slug}`)}
+              {t(isStory ? 'moderation.previewTag.statut' : `moderation.previewTag.${active.slug}`)}
             </span>
           </div>
 
@@ -218,17 +225,17 @@ export default function Moderation() {
             <div className="p-3 rounded-2xl bg-white/[0.05] text-[13px] leading-normal text-[#E0E0E0]">
               {active.queue === 'challenges' && selected?.instructions
                 ? t('moderation.challengeInstructions', { instructions: selected.instructions })
-                : t(`moderation.checklist.${active.slug}`)}
+                : t(isStory ? 'moderation.checklist.statut' : `moderation.checklist.${active.slug}`)}
             </div>
             <div className="flex flex-wrap gap-2 mt-auto">
-              {DECISIONS[active.queue].map((decision, i) => (
+              {(isStory ? STORY_DECISIONS : DECISIONS[active.queue]).map((decision, i) => (
                 <PillButton
                   key={decision}
                   variant={i === 0 ? 'primary' : 'outline'}
                   disabled={!selected || submitting}
                   onClick={() => decide(decision)}
                 >
-                  {t(`moderation.decisions.${decision}`)}
+                  {t(isStory && decision === 'hide' ? 'moderation.decisions.erase' : `moderation.decisions.${decision}`)}
                 </PillButton>
               ))}
             </div>

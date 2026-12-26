@@ -16,7 +16,7 @@ export type ModerationDecision =
 export interface ModerationItem {
   _id: string;
   queue: ModerationQueue;
-  kind: 'short' | 'comment' | 'account' | 'challenge' | 'ai_video';
+  kind: 'short' | 'comment' | 'account' | 'story' | 'challenge' | 'ai_video';
   title: string;
   subtitle?: string;
   severity: ModerationSeverity;

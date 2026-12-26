@@ -21,7 +21,8 @@
       "comment": "Comment",
       "account": "Account",
       "challenge": "Challenge",
-      "ai_video": "AI video"
+      "ai_video": "AI video",
+      "story": "Status"
     },
     "empty": {
       "signalements": "No pending reports",
@@ -33,7 +34,8 @@
     "previewTag": {
       "signalements": "Reported Vibe",
       "defis": "Proposed challenge",
-      "ia": "Made with AI"
+      "ia": "Made with AI",
+      "statut": "Reported status"
     },
     "previewEyebrow": {
       "signalements": "REPORT",
@@ -52,7 +54,8 @@
     "checklist": {
       "signalements": "The Vibe stays visible until a decision is made, unless the automatic filter has already hidden it.",
       "defis": "Check the instructions written by the artist and the 30-second excerpt chosen from the track.",
-      "ia": "Check: the video starts from the real cover, no one else's face, “Made with AI” label present."
+      "ia": "Check: the video starts from the real cover, no one else's face, “Made with AI” label present.",
+      "statut": "The status stays visible for 24 hours at most, except for the person who reported it. “Delete” removes it right away, with its photo."
     },
     "challengeInstructions": "Instructions: {{instructions}}. 30-second excerpt chosen from the track.",
     "decisions": {
@@ -64,7 +67,8 @@
       "request_change": "Request a change",
       "reject": "Reject",
       "publish": "Publish",
-      "request_version": "Request another version"
+      "request_version": "Request another version",
+      "erase": "Delete"
     },
     "decisionSaved": "Decision saved",
     "logTitle": "Decision log",
@@ -85,6 +89,14 @@
       "reject": "Rejected",
       "publish": "Published",
       "request_version": "New version requested"
+    },
+    "reasons": {
+      "inappropriate": "Inappropriate content",
+      "violence": "Violence",
+      "harassment": "Harassment",
+      "copyright": "Copyright",
+      "spam": "Spam or scam",
+      "other": "Other"
     }
   },
   "community": {

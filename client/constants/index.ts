@@ -34,6 +34,7 @@ import {
   Radio,
   Podcast,
   Smartphone,
+  History,
 } from "lucide-react";
 
 export const APP_NAME = "Asrapa";
@@ -243,6 +244,14 @@ export const MENU_ITEMS: MenuItem[] = [
     roles: ["super_admin"],
     section: "new",
   },
+  {
+    id: "journal",
+    label: "Journal des créations",
+    icon: "History",
+    path: "/journal",
+    roles: ["super_admin"],
+    section: "new",
+  },
 ];
 
 // Agent App Menu Items
@@ -382,6 +391,7 @@ export const ICON_MAP = {
   Radio,
   Podcast,
   Smartphone,
+  History,
 };
 
 // Table pagination
@@ -502,6 +512,7 @@ export const API_ENDPOINTS = {
     LIST: "/admin/app-updates",
     STOP: "/admin/app-updates/:noticeId/stop",
   },
+  JOURNAL: "/admin/journal",
   LANDING_STATS: "/settings/landing-stats",
   MODERATION: {
     QUEUE: "/admin/moderation/:queue",
