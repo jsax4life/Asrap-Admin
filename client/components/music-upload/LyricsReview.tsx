@@ -105,7 +105,7 @@ export function LyricsReview({ lyrics, withPlayer = false, onDecided, editReques
             maxLength={50000}
             aria-label={t('edit')}
             onChange={(e) => setDraft([e.target.value])}
-            className="bg-asra-gray-1 border-asra-gray-5 text-white min-h-[280px]"
+            className="bg-asra-gray-1 dark:bg-asra-gray-1 border-asra-gray-5 text-white min-h-[280px]"
           />
         ) : lyrics.isSynced ? (
           lyrics.lines.map((line) => (
