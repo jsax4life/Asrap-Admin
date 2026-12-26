@@ -99,6 +99,13 @@ export const MENU_ITEMS: MenuItem[] = [
     roles: ["super_admin", "admin", "moderator"],
   },
   {
+    id: "lyrics",
+    label: "Paroles des chansons",
+    icon: "FileText",
+    path: "/lyrics",
+    roles: ["super_admin", "admin", "moderator"],
+  },
+  {
     id: "genre-management",
     label: "Gestion des genres",
     icon: "Tags",
@@ -469,6 +476,11 @@ export const API_ENDPOINTS = {
     DELETE: "/admin/playlists/:playlistId",
     ADD_SONGS: "/admin/playlists/:playlistId/songs",
     REMOVE_SONG: "/admin/playlists/:playlistId/songs/:songId",
+  },
+  LYRICS: {
+    LIST: "/admin/lyrics",
+    DETAIL: "/admin/lyrics/:lyricsId",
+    STATUS: "/admin/lyrics/:lyricsId/status",
   },
   SUPPORT: {
     LIST: "/admin/support/requests",

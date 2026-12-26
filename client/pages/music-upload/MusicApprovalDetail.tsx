@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { AudioPlayer } from '@/components/music-upload/AudioPlayer';
+import { SongLyricsPanel } from '@/components/music-upload/SongLyricsPanel';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { musicUploadService, MusicUploadDetail, AlbumSong, SongDetail, AlbumDetail } from '@/services/musicUploadService';
@@ -509,9 +510,7 @@ export default function MusicApprovalDetail() {
                   {uploadData.lyrics}
                 </div>
               ) : (
-                <div className="flex items-center justify-center h-full">
-                  <p className="text-asra-gray-6">{t('detail.noLyrics')}</p>
-                </div>
+                <SongLyricsPanel songId={uploadData._id} />
               )}
             </div>
           </div>
