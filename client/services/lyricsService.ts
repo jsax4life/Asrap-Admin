@@ -63,7 +63,7 @@ const LANGUAGE_NAMES: Record<string, [string, string]> = {
   ha: ['Hausa', 'Haoussa'],
   en: ['English', 'Anglais'],
   es: ['Spanish', 'Espagnol'],
-  und: ['Other language', 'Autre langue'],
+  und: ['Language not specified', 'Langue non précisée'],
 };
 
 export const lyricsLanguage = (code: string, locale: string): string =>
