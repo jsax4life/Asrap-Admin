@@ -511,6 +511,7 @@ export const API_ENDPOINTS = {
   APP_UPDATES: {
     LIST: "/admin/app-updates",
     STOP: "/admin/app-updates/:noticeId/stop",
+    PHONES: "/admin/app-updates/phones",
   },
   JOURNAL: "/admin/journal",
   LANDING_STATS: "/settings/landing-stats",

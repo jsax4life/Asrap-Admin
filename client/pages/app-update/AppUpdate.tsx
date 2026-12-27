@@ -12,6 +12,7 @@ import {
   AppUpdateNotice, AppUpdateOverview, appUpdateService, isQuietTime, isVersion, MAX_MESSAGE, NoticeStatus, serverMessage,
 } from '@/services/appUpdateService';
 import { isNotReady } from '@/services/promotionService';
+import PhoneList from './PhoneList';
 
 const STATUS_COLORS: Record<NoticeStatus, string> = {
   pending: 'bg-blue-600',
@@ -30,6 +31,7 @@ const AppUpdate = () => {
   const [message, setMessage] = useState('');
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [showPhones, setShowPhones] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -113,13 +115,19 @@ const AppUpdate = () => {
           <div className="space-y-6">
             {!data.enabled && <p role="alert" className="bg-amber-600/20 border border-amber-600 rounded-lg px-4 py-3 text-sm">{t('disabled')}</p>}
 
-            <section className="bg-asra-gray-1 rounded-lg p-5 flex items-center gap-4">
-              <Smartphone className="w-8 h-8 text-asra-red flex-shrink-0" />
-              <div className="min-w-0">
-                <p className="text-sm text-asra-gray-7">{t('phones')}</p>
-                <p className="text-3xl font-bold">{data.phones.toLocaleString('fr-FR')}</p>
-                <p className="text-xs text-asra-gray-7">{t('phonesHint')}</p>
+            <section className="bg-asra-gray-1 rounded-lg p-5 space-y-4">
+              <div className="flex flex-wrap items-center gap-4">
+                <Smartphone className="w-8 h-8 text-asra-red flex-shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm text-asra-gray-7">{t('phones')}</p>
+                  <p className="text-3xl font-bold">{data.phones.toLocaleString('fr-FR')}</p>
+                  <p className="text-xs text-asra-gray-7">{t('phonesHint')}</p>
+                </div>
+                <button type="button" aria-expanded={showPhones} onClick={() => setShowPhones(!showPhones)} className="w-full sm:w-auto border border-asra-gray-5 hover:bg-asra-gray-2 px-4 py-2 rounded-lg text-sm transition-colors">
+                  {t(showPhones ? 'phoneList.hide' : 'phoneList.show')}
+                </button>
               </div>
+              {showPhones && <PhoneList />}
             </section>
 
             <form onSubmit={submit} className="bg-asra-gray-1 rounded-lg p-5 grid gap-6 md:grid-cols-2">

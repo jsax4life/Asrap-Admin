@@ -9,6 +9,20 @@
   "disabled": "Les notifications sont éteintes sur le serveur. Aucune annonce ne peut partir.",
   "phones": "Téléphones qui peuvent recevoir l'annonce",
   "phonesHint": "Ce sont les téléphones Android dont le propriétaire a accepté les notifications.",
+  "phoneList": {
+    "show": "Voir la liste",
+    "hide": "Fermer la liste",
+    "name": "Nom du compte",
+    "seen": "Dernière visite",
+    "unknown": "Compte supprimé",
+    "hint": "Heure de N'Djamena. La visite est notée quand la personne ouvre l'application avec son compte.",
+    "empty": "Aucun téléphone pour le moment.",
+    "loadFailed": "La liste ne se charge pas. Vérifiez votre connexion, puis réessayez.",
+    "notReady": "La liste n'est pas encore activée sur le serveur.",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {{page}} sur {{pages}}"
+  },
   "form": {
     "heading": "Nouvelle annonce",
     "version": "Numéro de la version",
