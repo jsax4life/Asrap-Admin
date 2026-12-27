@@ -20,8 +20,12 @@ import {
   ModerationDecision,
   DecisionLogEntry,
 } from '@/services/communityService';
+import { MessageLines } from '@/components/community/MessageLines';
+import { MessagingPanel } from '@/components/community/MessagingPanel';
+import { messagingService, ReadMessage } from '@/services/messagingService';
 
 type TabSlug = 'signalements' | 'defis' | 'ia';
+const MESSAGING = 'messagerie';
 
 const TABS: { slug: TabSlug; queue: ModerationQueue }[] = [
   { slug: 'signalements', queue: 'reports' },
@@ -38,7 +42,10 @@ const DECISIONS: Record<ModerationQueue, ModerationDecision[]> = {
 /** Un statut ne dure que 24 heures : on le garde ou on l'efface. */
 const STORY_DECISIONS: ModerationDecision[] = ['keep', 'hide'];
 
-const NEGATIVE_DECISIONS: ModerationDecision[] = ['hide', 'reject', 'warn', 'suspend'];
+/** Message privé : le laisser, l'effacer des deux côtés, ou l'effacer et couper les messages de son auteur. */
+const MESSAGE_DECISIONS: ModerationDecision[] = ['keep', 'hide', 'mute'];
+
+const NEGATIVE_DECISIONS: ModerationDecision[] = ['hide', 'mute', 'reject', 'warn', 'suspend'];
 
 const SEVERITY_DOT: Record<ModerationItem['severity'], string> = {
   high: 'bg-[#FF0000]',
@@ -49,6 +56,7 @@ const SEVERITY_DOT: Record<ModerationItem['severity'], string> = {
 export default function Moderation() {
   const { t, i18n } = useTranslation('community');
   const { tab } = useParams<{ tab?: string }>();
+  const onMessaging = tab === MESSAGING;
   const active = TABS.find((x) => x.slug === tab) ?? TABS[2];
   const locale = i18n.language === 'en' ? 'en-US' : 'fr-FR';
 
@@ -82,6 +90,19 @@ export default function Moderation() {
   const selected = items?.find((item) => item._id === selectedId) ?? items?.[0] ?? null;
 
   const isStory = selected?.kind === 'story';
+  const messageId = selected?.kind === 'message' ? selected._id : null;
+  const erases = isStory || messageId !== null;
+  const [around, setAround] = useState<ReadMessage[]>([]);
+
+  useEffect(() => {
+    setAround([]);
+    if (!messageId || onMessaging) return;
+    let current = true;
+    messagingService.around(messageId).then((list) => current && setAround(list)).catch((error) => {
+      if (current) toast.error(error instanceof Error ? error.message : t('errors.loadFailed'));
+    });
+    return () => { current = false; };
+  }, [messageId, onMessaging]);
 
   useEffect(() => {
     setSelectedId(null);
@@ -141,7 +162,7 @@ export default function Moderation() {
 
       <div role="tablist" aria-label={t('moderation.tabsLabel')} className="flex gap-2 flex-wrap">
         {TABS.map((x) => {
-          const isActive = x.slug === active.slug;
+          const isActive = !onMessaging && x.slug === active.slug;
           const list = queues[x.queue];
           return (
             <Link
@@ -161,7 +182,20 @@ export default function Moderation() {
             </Link>
           );
         })}
+        <Link
+          to={`/moderation/${MESSAGING}`}
+          role="tab"
+          aria-selected={onMessaging}
+          className={cn(
+            'h-[42px] px-[18px] rounded-full inline-flex items-center text-sm font-bold text-white',
+            onMessaging ? 'border-2 border-[#FF0000] bg-[rgba(255,0,0,0.16)]' : 'border border-white/[0.18] hover:bg-white/[0.05]'
+          )}
+        >
+          {t('moderation.tabs.messagerie')}
+        </Link>
       </div>
+
+      {onMessaging ? <MessagingPanel onChanged={loadAll} /> : (
 
       <div className="flex flex-wrap gap-[18px] items-start">
         <Card label={t('moderation.queueLabel')} className="flex-[1_1_380px] min-w-0 overflow-hidden">
@@ -198,7 +232,7 @@ export default function Moderation() {
         </Card>
 
         <Card label={t('moderation.previewLabel')} className="flex-[2_1_520px] min-w-0 p-5 flex flex-wrap gap-5">
-          <div className="w-[200px] h-[356px] rounded-[28px] border-[6px] border-[#1E1E1E] overflow-hidden relative flex-shrink-0 bg-[#141111] flex items-center justify-center">
+          {messageId === null && <div className="w-[200px] h-[356px] rounded-[28px] border-[6px] border-[#1E1E1E] overflow-hidden relative flex-shrink-0 bg-[#141111] flex items-center justify-center">
             {selected?.previewUrl ? (
               <img src={selected.previewUrl} alt={selected.title} className="w-full h-full object-cover" />
             ) : isStory ? (
@@ -209,7 +243,7 @@ export default function Moderation() {
             <span className="absolute top-2.5 left-2.5 text-[10px] font-bold px-2 py-[3px] rounded-full bg-black/65 text-white">
               {t(isStory ? 'moderation.previewTag.statut' : `moderation.previewTag.${active.slug}`)}
             </span>
-          </div>
+          </div>}
 
           <div className="flex-[1_1_260px] min-w-0 flex flex-col gap-3">
             <span className="text-xs tracking-[0.18em] text-[#FF3B30]">{t(`moderation.previewEyebrow.${active.slug}`)}</span>
@@ -222,26 +256,28 @@ export default function Moderation() {
                 </div>
               ))}
             </dl>
+            {around.length > 0 && <MessageLines messages={around} />}
             <div className="p-3 rounded-2xl bg-white/[0.05] text-[13px] leading-normal text-[#E0E0E0]">
               {active.queue === 'challenges' && selected?.instructions
                 ? t('moderation.challengeInstructions', { instructions: selected.instructions })
-                : t(isStory ? 'moderation.checklist.statut' : `moderation.checklist.${active.slug}`)}
+                : t(messageId ? 'moderation.checklist.message' : isStory ? 'moderation.checklist.statut' : `moderation.checklist.${active.slug}`)}
             </div>
             <div className="flex flex-wrap gap-2 mt-auto">
-              {(isStory ? STORY_DECISIONS : DECISIONS[active.queue]).map((decision, i) => (
+              {(messageId ? MESSAGE_DECISIONS : isStory ? STORY_DECISIONS : DECISIONS[active.queue]).map((decision, i) => (
                 <PillButton
                   key={decision}
                   variant={i === 0 ? 'primary' : 'outline'}
                   disabled={!selected || submitting}
                   onClick={() => decide(decision)}
                 >
-                  {t(isStory && decision === 'hide' ? 'moderation.decisions.erase' : `moderation.decisions.${decision}`)}
+                  {t(erases && decision === 'hide' ? 'moderation.decisions.erase' : `moderation.decisions.${decision}`)}
                 </PillButton>
               ))}
             </div>
           </div>
         </Card>
       </div>
+      )}
 
       <Card label={t('moderation.logTitle')} className="px-5 py-[18px] flex flex-col gap-2.5">
         <CardTitle>{t('moderation.logTitle')}</CardTitle>

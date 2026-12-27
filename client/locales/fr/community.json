@@ -12,7 +12,8 @@
     "tabs": {
       "signalements": "Signalements",
       "defis": "Défis proposés",
-      "ia": "Vidéos IA"
+      "ia": "Vidéos IA",
+      "messagerie": "Messagerie"
     },
     "queueLabel": "File",
     "previewLabel": "Aperçu de l'élément",
@@ -22,7 +23,8 @@
       "account": "Compte",
       "challenge": "Défi",
       "ai_video": "Vidéo IA",
-      "story": "Statut"
+      "story": "Statut",
+      "message": "Message privé"
     },
     "empty": {
       "signalements": "Aucun signalement en attente",
@@ -55,7 +57,8 @@
       "signalements": "La Vibe reste visible tant qu’aucune décision n’est prise, sauf si le filtre automatique l’a déjà masquée.",
       "defis": "Vérifier la consigne écrite par l’artiste et l’extrait de 30 secondes choisi dans le titre.",
       "ia": "À vérifier : la vidéo part bien de la vraie pochette, aucun visage d’une autre personne, mention « Créé avec l’IA » présente.",
-      "statut": "Le statut reste visible 24 heures au plus, sauf pour la personne qui l’a signalé. « Effacer » le retire tout de suite, avec sa photo."
+      "statut": "Le statut reste visible 24 heures au plus, sauf pour la personne qui l’a signalé. « Effacer » le retire tout de suite, avec sa photo.",
+      "message": "Vous voyez le message signalé et quelques messages autour, jusqu’à votre décision. « Effacer » le retire des deux côtés. « Effacer et couper » empêche aussi son auteur d’écrire."
     },
     "challengeInstructions": "Consigne : {{instructions}}. Extrait de 30 secondes choisi dans le titre.",
     "decisions": {
@@ -68,7 +71,8 @@
       "reject": "Refuser",
       "publish": "Publier",
       "request_version": "Demander une autre version",
-      "erase": "Effacer"
+      "erase": "Effacer",
+      "mute": "Effacer et couper"
     },
     "decisionSaved": "Décision enregistrée",
     "logTitle": "Journal des décisions",
@@ -88,7 +92,12 @@
       "request_change": "Modification demandée",
       "reject": "Refusé",
       "publish": "Publiée",
-      "request_version": "Autre version demandée"
+      "request_version": "Autre version demandée",
+      "mute": "Messages coupés",
+      "unmute": "Messages rétablis",
+      "messaging_open": "Messagerie ouverte",
+      "messaging_close": "Messagerie fermée",
+      "messaging_read": "Conversation de test lue"
     },
     "reasons": {
       "inappropriate": "Contenu inapproprié",
@@ -248,5 +257,53 @@
     "launched": "Défi lancé.",
     "ended": "Défi terminé.",
     "help": "Pendant le défi, l’artiste du titre choisit ses Vibes préférées depuis l’application : leurs auteurs reçoivent le badge « Choisi par l’artiste »."
+  },
+  "messaging": {
+    "unavailable": "Le serveur n’a pas encore la messagerie.",
+    "loading": "Chargement…",
+    "reportedTag": "Message signalé",
+    "link": {
+      "song": "Lien vers un titre AsraPa",
+      "vibe": "Lien vers une Vibe"
+    },
+    "stats": {
+      "today": "MESSAGES AUJOURD’HUI",
+      "lastWeek_one": "{{count}} en 7 jours",
+      "lastWeek_other": "{{count}} en 7 jours",
+      "writers": "PERSONNES QUI ÉCRIVENT",
+      "writersCaption": "Ces 7 derniers jours",
+      "conversations": "CONVERSATIONS",
+      "pending_one": "{{count}} demande sans réponse",
+      "pending_other": "{{count}} demandes sans réponse",
+      "reports": "SIGNALÉS",
+      "reportsCaption": "À décider dans « Signalements »"
+    },
+    "switchTitle": "Ouvrir ou fermer la messagerie",
+    "off": "La messagerie est éteinte sur le serveur",
+    "isOpen": "La messagerie est ouverte",
+    "isClosed": "La messagerie est fermée",
+    "switchHelp": "Fermée, plus personne ne peut écrire. Chacun peut encore relire ses messages.",
+    "superOnly": "Seul un super admin peut la fermer ou la rouvrir.",
+    "close": "Fermer pour tous",
+    "confirmClose": "Oui, fermer",
+    "cancel": "Annuler",
+    "reopen": "Rouvrir",
+    "closedDone": "Messagerie fermée",
+    "openDone": "Messagerie ouverte",
+    "mutedTitle": "Personnes qui ne peuvent plus écrire",
+    "mutedHelp": "Elles peuvent encore lire et écouter la musique. Leur compte reste ouvert.",
+    "username": "Nom d’utilisateur",
+    "mute": "Couper ses messages",
+    "muted": "Ses messages sont coupés",
+    "nobodyMuted": "Personne pour le moment.",
+    "mutedBy": "Coupé par {{name}}, le {{date}}",
+    "unmute": "Rétablir",
+    "unmuted": "Cette personne peut de nouveau écrire",
+    "testTitle": "Comptes de test",
+    "testHelp": "Conversations entre {{accounts}}. Chaque ouverture est notée dans le journal.",
+    "testEmpty": "Ces comptes ne se sont pas encore écrit.",
+    "testOpen": "Lire",
+    "testClose": "Fermer",
+    "older": "Messages plus anciens"
   }
 }

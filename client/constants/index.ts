@@ -519,6 +519,10 @@ export const API_ENDPOINTS = {
     QUEUE: "/admin/moderation/:queue",
     DECIDE: "/admin/moderation/items/:itemId/decision",
     LOG: "/admin/moderation/log",
+    MESSAGING: "/admin/moderation/messaging",
+    MESSAGING_MUTES: "/admin/moderation/messaging/mutes",
+    MESSAGING_REPORT: "/admin/moderation/messaging/reports/:messageId",
+    MESSAGING_CONVERSATIONS: "/admin/moderation/messaging/conversations",
   },
   COMMUNITY: {
     STATS: "/admin/community/stats",
