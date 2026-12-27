@@ -11,12 +11,12 @@ export type ModerationSeverity = 'high' | 'medium' | 'low';
 export type ModerationDecision =
   | 'publish' | 'reject' | 'request_version'
   | 'approve' | 'request_change'
-  | 'keep' | 'hide' | 'warn' | 'suspend';
+  | 'keep' | 'hide' | 'mute' | 'warn' | 'suspend';
 
 export interface ModerationItem {
   _id: string;
   queue: ModerationQueue;
-  kind: 'short' | 'comment' | 'account' | 'story' | 'challenge' | 'ai_video';
+  kind: 'short' | 'comment' | 'account' | 'story' | 'message' | 'challenge' | 'ai_video';
   title: string;
   subtitle?: string;
   severity: ModerationSeverity;

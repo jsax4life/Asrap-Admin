@@ -12,7 +12,8 @@
     "tabs": {
       "signalements": "Reports",
       "defis": "Proposed challenges",
-      "ia": "AI videos"
+      "ia": "AI videos",
+      "messagerie": "Messaging"
     },
     "queueLabel": "Queue",
     "previewLabel": "Item preview",
@@ -22,7 +23,8 @@
       "account": "Account",
       "challenge": "Challenge",
       "ai_video": "AI video",
-      "story": "Status"
+      "story": "Status",
+      "message": "Private message"
     },
     "empty": {
       "signalements": "No pending reports",
@@ -55,7 +57,8 @@
       "signalements": "The Vibe stays visible until a decision is made, unless the automatic filter has already hidden it.",
       "defis": "Check the instructions written by the artist and the 30-second excerpt chosen from the track.",
       "ia": "Check: the video starts from the real cover, no one else's face, “Made with AI” label present.",
-      "statut": "The status stays visible for 24 hours at most, except for the person who reported it. “Delete” removes it right away, with its photo."
+      "statut": "The status stays visible for 24 hours at most, except for the person who reported it. “Delete” removes it right away, with its photo.",
+      "message": "You see the reported message and a few messages around it, until you decide. “Delete” removes it on both sides. “Delete and stop” also prevents its author from writing."
     },
     "challengeInstructions": "Instructions: {{instructions}}. 30-second excerpt chosen from the track.",
     "decisions": {
@@ -68,7 +71,8 @@
       "reject": "Reject",
       "publish": "Publish",
       "request_version": "Request another version",
-      "erase": "Delete"
+      "erase": "Delete",
+      "mute": "Delete and stop"
     },
     "decisionSaved": "Decision saved",
     "logTitle": "Decision log",
@@ -88,7 +92,12 @@
       "request_change": "Change requested",
       "reject": "Rejected",
       "publish": "Published",
-      "request_version": "New version requested"
+      "request_version": "New version requested",
+      "mute": "Messages stopped",
+      "unmute": "Messages restored",
+      "messaging_open": "Messaging opened",
+      "messaging_close": "Messaging closed",
+      "messaging_read": "Test conversation read"
     },
     "reasons": {
       "inappropriate": "Inappropriate content",
@@ -248,5 +257,53 @@
     "launched": "Challenge launched.",
     "ended": "Challenge ended.",
     "help": "During the challenge, the song's artist picks favourite Vibes in the app: their creators get the \"Picked by the artist\" badge."
+  },
+  "messaging": {
+    "unavailable": "The server does not have messaging yet.",
+    "loading": "Loading…",
+    "reportedTag": "Reported message",
+    "link": {
+      "song": "Link to an AsraPa song",
+      "vibe": "Link to a Vibe"
+    },
+    "stats": {
+      "today": "MESSAGES TODAY",
+      "lastWeek_one": "{{count}} in 7 days",
+      "lastWeek_other": "{{count}} in 7 days",
+      "writers": "PEOPLE WRITING",
+      "writersCaption": "Over the last 7 days",
+      "conversations": "CONVERSATIONS",
+      "pending_one": "{{count}} request without an answer",
+      "pending_other": "{{count}} requests without an answer",
+      "reports": "REPORTED",
+      "reportsCaption": "To be decided in “Reports”"
+    },
+    "switchTitle": "Open or close messaging",
+    "off": "Messaging is switched off on the server",
+    "isOpen": "Messaging is open",
+    "isClosed": "Messaging is closed",
+    "switchHelp": "When closed, nobody can write. Everyone can still read their messages.",
+    "superOnly": "Only a super admin can close or reopen it.",
+    "close": "Close for everyone",
+    "confirmClose": "Yes, close",
+    "cancel": "Cancel",
+    "reopen": "Reopen",
+    "closedDone": "Messaging closed",
+    "openDone": "Messaging open",
+    "mutedTitle": "People who can no longer write",
+    "mutedHelp": "They can still read and listen to music. Their account stays open.",
+    "username": "Username",
+    "mute": "Stop their messages",
+    "muted": "Their messages are stopped",
+    "nobodyMuted": "Nobody for now.",
+    "mutedBy": "Stopped by {{name}} on {{date}}",
+    "unmute": "Restore",
+    "unmuted": "This person can write again",
+    "testTitle": "Test accounts",
+    "testHelp": "Conversations between {{accounts}}. Each opening is recorded in the log.",
+    "testEmpty": "These accounts have not written to each other yet.",
+    "testOpen": "Read",
+    "testClose": "Close",
+    "older": "Older messages"
   }
 }
