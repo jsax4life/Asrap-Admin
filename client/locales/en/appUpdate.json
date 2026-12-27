@@ -9,6 +9,20 @@
   "disabled": "Notifications are turned off on the server. No announcement can be sent.",
   "phones": "Phones that can receive the announcement",
   "phonesHint": "These are the Android phones whose owner accepted notifications.",
+  "phoneList": {
+    "show": "Show the list",
+    "hide": "Close the list",
+    "name": "Account name",
+    "seen": "Last visit",
+    "unknown": "Deleted account",
+    "hint": "N'Djamena time. A visit is recorded when the person opens the app while signed in.",
+    "empty": "No phones yet.",
+    "loadFailed": "The list could not be loaded. Check your connection, then try again.",
+    "notReady": "The list is not enabled on the server yet.",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}} of {{pages}}"
+  },
   "form": {
     "heading": "New announcement",
     "version": "Version number",

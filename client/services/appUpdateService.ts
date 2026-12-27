@@ -23,6 +23,20 @@ export interface AppUpdateOverview {
   notices: AppUpdateNotice[];
 }
 
+export interface AppUpdatePhone {
+  id: string;
+  /** null : le compte n'existe plus. */
+  name: string | null;
+  lastSeenAt: string;
+}
+
+export interface AppUpdatePhones {
+  items: AppUpdatePhone[];
+  page: number;
+  pages: number;
+  total: number;
+}
+
 export const MAX_MESSAGE = 150;
 
 export const isVersion = (value: string) => /^\d{1,3}(\.\d{1,3}){1,3}$/.test(value.trim());
@@ -45,6 +59,11 @@ export const appUpdateService = {
   async overview(): Promise<AppUpdateOverview> {
     const response = (await apiClient.get(API_ENDPOINTS.APP_UPDATES.LIST)) as unknown as { data?: AppUpdateOverview };
     if (!response.data?.notices) throw new Error('empty response');
+    return response.data;
+  },
+  async phones(page: number): Promise<AppUpdatePhones> {
+    const response = (await apiClient.get(`${API_ENDPOINTS.APP_UPDATES.PHONES}?page=${page}`)) as unknown as { data?: AppUpdatePhones };
+    if (!response.data?.items) throw new Error('empty response');
     return response.data;
   },
   async create(version: string, message: string): Promise<void> {
