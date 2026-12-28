@@ -59,8 +59,19 @@ export interface AlbumSong {
   songUrlPresigned: string;
 }
 
+/** Chanson au même fichier son, chez cet artiste ou chez un autre. */
+export interface SameFileSong {
+  _id: string;
+  title: string;
+  artistName: string;
+  status: 'pending' | 'approved';
+  dateSent: string;
+}
+
 // Song-specific fields
 export interface SongDetail {
+  /** Absent tant que le serveur ne contrôle pas les doublons. */
+  sameFile?: SameFileSong[];
   duration: number;
   songUrlPresigned: string;
   isExplicit?: boolean;
@@ -100,9 +111,16 @@ export interface MusicUploadDetailResponse {
   data: MusicUploadDetail;
 }
 
+/** Mêmes codes que le serveur (services/email/uploadContent.js) : ils choisissent les phrases du mail de l'artiste. */
+export const REJECTION_REASONS = [
+  'not_owner', 'remix', 'instrumental', 'cover_logo', 'cover_image', 'profile_photo', 'duplicate', 'audio_quality',
+] as const;
+export type RejectionReason = (typeof REJECTION_REASONS)[number];
+
 export interface UpdateStatusRequest {
   status: 'approved' | 'rejected';
   comment: string;
+  reasons?: RejectionReason[];
 }
 
 export interface UpdateStatusResponse {
@@ -173,12 +191,13 @@ class MusicUploadService {
   /**
    * Update the status of a music upload (approve or reject)
    */
-  async updateUploadStatus(id: string, status: 'approved' | 'rejected', comment: string): Promise<UpdateStatusResponse> {
+  async updateUploadStatus(id: string, status: 'approved' | 'rejected', comment: string, reasons: RejectionReason[] = []): Promise<UpdateStatusResponse> {
     try {
       const url = `/admin/music-uploads/${id}/status`;
       const payload = {
         status,
         comment,
+        ...(reasons.length && { reasons }),
       };
       
       const response = await apiClient.patch<UpdateStatusResponse>(url, payload) as any;

@@ -88,13 +88,15 @@
       "streams": "Streams:",
       "downloads": "Downloads:",
       "songCount": "Number of songs:",
-      "caption": "Caption:"
+      "caption": "Caption:",
+      "profilePhoto": "Profile photo:",
+      "noProfilePhoto": "No photo"
     },
     "comment": {
-      "label": "Leave a comment",
-      "requiredToReject": " (required to decline)",
-      "requiredToChangeStatus": " (required to change status)",
-      "placeholder": "Enter your comment here..."
+      "label": "Note to the artist",
+      "requiredToReject": " (optional if a reason is ticked)",
+      "requiredToChangeStatus": " (optional if a reason is ticked)",
+      "placeholder": "If you decline, the artist will read this note in the email and in their app."
     },
     "currentStatus": "Current status: ",
     "previousComment": "Previous comment: ",
@@ -111,8 +113,27 @@
       "approveError": "Failed to approve music",
       "declineSuccess": "Music declined successfully!",
       "declineError": "Failed to decline music",
-      "rejectReasonRequiredApproved": "Please provide a reason for rejecting this approved upload",
-      "rejectReasonRequired": "Please provide a reason for declining"
+      "rejectReasonRequiredApproved": "Tick a reason, or write a note to the artist",
+      "rejectReasonRequired": "Tick a reason, or write a note to the artist"
+    },
+    "sameFile": {
+      "title": "Duplicate: the same audio file already exists",
+      "help": "Keep only one of the two songs. The rejected duplicate stays here in the admin; it disappears from the listener app and from the artist's titles.",
+      "approved": "online",
+      "pending": "pending",
+      "reject": "Reject this duplicate"
+    },
+    "reasons": {
+      "title": "Reasons for declining",
+      "help": "Tick one or more reasons. The artist gets them by email, with what to fix.",
+      "not_owner": "Song by another artist",
+      "remix": "Remix or cover without permission",
+      "instrumental": "Beat taken from the Internet",
+      "cover_logo": "Cover art with a logo",
+      "cover_image": "Cover art blurry or not theirs",
+      "profile_photo": "Missing or unsuitable profile photo",
+      "duplicate": "Song already sent",
+      "audio_quality": "Poor or cut-off sound"
     }
   },
   "success": {

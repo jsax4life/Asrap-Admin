@@ -7,7 +7,9 @@ import { AudioPlayer } from '@/components/music-upload/AudioPlayer';
 import { SongLyricsPanel } from '@/components/music-upload/SongLyricsPanel';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
-import { musicUploadService, MusicUploadDetail, AlbumSong, SongDetail, AlbumDetail } from '@/services/musicUploadService';
+import { musicUploadService, MusicUploadDetail, AlbumSong, SongDetail, AlbumDetail, RejectionReason } from '@/services/musicUploadService';
+import { RejectionReasons } from '@/components/music-upload/RejectionReasons';
+import { SameFileNotice } from '@/components/music-upload/SameFileNotice';
 
 // Helper function to format date
 const formatDate = (dateString: string): string => {
@@ -41,6 +43,7 @@ export default function MusicApprovalDetail() {
   const { id } = useParams<{ id: string }>();
   const [activeTab, setActiveTab] = useState<'audio' | 'lyrics'>('audio');
   const [comment, setComment] = useState('');
+  const [reasons, setReasons] = useState<RejectionReason[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -108,9 +111,10 @@ export default function MusicApprovalDetail() {
       );
 
       if (response.status === 'success') {
-        toast.success(response.message || t('detail.toasts.approveSuccess'));
+        toast.success(t('detail.toasts.approveSuccess'));
         // Clear comment and refetch data to show updated status
         setComment('');
+        setReasons([]);
         await fetchUploadDetail();
       } else {
         throw new Error(response.message || t('detail.toasts.approveError'));
@@ -123,10 +127,10 @@ export default function MusicApprovalDetail() {
     }
   };
 
-  const handleDecline = async () => {
+  const handleDecline = async (chosen: RejectionReason[] = reasons) => {
     if (!uploadData || !id) return;
 
-    if (!comment.trim()) {
+    if (!comment.trim() && !chosen.length) {
       const message = uploadData.status === 'approved'
         ? t('detail.toasts.rejectReasonRequiredApproved')
         : t('detail.toasts.rejectReasonRequired');
@@ -139,13 +143,15 @@ export default function MusicApprovalDetail() {
       const response = await musicUploadService.updateUploadStatus(
         id,
         'rejected',
-        comment.trim()
+        comment.trim(),
+        chosen
       );
 
       if (response.status === 'success') {
-        toast.success(response.message || t('detail.toasts.declineSuccess'));
+        toast.success(t('detail.toasts.declineSuccess'));
         // Clear comment and refetch data to show updated status
         setComment('');
+        setReasons([]);
         await fetchUploadDetail();
       } else {
         throw new Error(response.message || t('detail.toasts.declineError'));
@@ -301,6 +307,20 @@ export default function MusicApprovalDetail() {
             <div className="bg-asra-gray-1 rounded-lg p-6">
               <h3 className="text-white text-xl font-bold mb-4">{uploadData.title}</h3>
               <div className="space-y-2 text-sm">
+                <div className="flex justify-between items-center">
+                  <span className="text-asra-gray-6">{t('detail.info.profilePhoto')}</span>
+                  {uploadData.artist.profilePicture ? (
+                    <a href={uploadData.artist.profilePicture} target="_blank" rel="noopener noreferrer">
+                      <img
+                        src={uploadData.artist.profilePicture}
+                        alt={uploadData.artist.stageName}
+                        className="w-16 h-16 rounded-full object-cover"
+                      />
+                    </a>
+                  ) : (
+                    <span className="text-orange-500 font-semibold">{t('detail.info.noProfilePhoto')}</span>
+                  )}
+                </div>
                 <div className="flex justify-between">
                   <span className="text-asra-gray-6">{t('detail.info.artist')}</span>
                   <span className="text-white">{uploadData.artist.stageName}</span>
@@ -380,6 +400,18 @@ export default function MusicApprovalDetail() {
               </div>
             </div>
 
+            {uploadData.status !== 'rejected' && (
+              <SameFileNotice
+                songs={(uploadData as SongDetail).sameFile}
+                onReject={() => handleDecline([...new Set<RejectionReason>([...reasons, 'duplicate'])])}
+                disabled={isProcessing}
+              />
+            )}
+
+            {uploadData.status !== 'rejected' && (
+              <RejectionReasons value={reasons} onChange={setReasons} disabled={isProcessing} />
+            )}
+
             {/* Comment Section */}
             <div className="space-y-4">
               <h4 className="text-white text-lg font-semibold">
@@ -431,7 +463,7 @@ export default function MusicApprovalDetail() {
                     {isProcessing ? t('detail.actions.processing') : t('detail.actions.approve')}
                   </Button>
                   <Button
-                    onClick={handleDecline}
+                    onClick={() => handleDecline()}
                     disabled={isProcessing}
                     variant="outline"
                     className="flex-1 border-asra-gray-5 text-white hover:bg-asra-gray-2"
@@ -443,8 +475,8 @@ export default function MusicApprovalDetail() {
 
               {uploadData.status === 'approved' && (
                 <Button
-                  onClick={handleDecline}
-                  disabled={isProcessing || !comment.trim()}
+                  onClick={() => handleDecline()}
+                  disabled={isProcessing || (!comment.trim() && !reasons.length)}
                   variant="outline"
                   className="flex-1 border-red-500 text-red-400 hover:bg-red-500/20 hover:text-red-300"
                 >
@@ -485,6 +517,18 @@ export default function MusicApprovalDetail() {
             >
               {t('detail.editLyrics')}
             </Button>
+
+            {uploadData.status !== 'rejected' && (
+              <SameFileNotice
+                songs={(uploadData as SongDetail).sameFile}
+                onReject={() => handleDecline([...new Set<RejectionReason>([...reasons, 'duplicate'])])}
+                disabled={isProcessing}
+              />
+            )}
+
+            {uploadData.status !== 'rejected' && (
+              <RejectionReasons value={reasons} onChange={setReasons} disabled={isProcessing} />
+            )}
 
             {/* Comment Section */}
             <div className="space-y-4">
@@ -537,7 +581,7 @@ export default function MusicApprovalDetail() {
                     {isProcessing ? t('detail.actions.processing') : t('detail.actions.approve')}
                   </Button>
                   <Button
-                    onClick={handleDecline}
+                    onClick={() => handleDecline()}
                     disabled={isProcessing}
                     variant="outline"
                     className="w-full border-asra-gray-5 text-white hover:bg-asra-gray-2"
@@ -549,8 +593,8 @@ export default function MusicApprovalDetail() {
 
               {uploadData.status === 'approved' && (
                 <Button
-                  onClick={handleDecline}
-                  disabled={isProcessing || !comment.trim()}
+                  onClick={() => handleDecline()}
+                  disabled={isProcessing || (!comment.trim() && !reasons.length)}
                   variant="outline"
                   className="w-full border-red-500 text-red-400 hover:bg-red-500/20 hover:text-red-300"
                 >
