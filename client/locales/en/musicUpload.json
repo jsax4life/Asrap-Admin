@@ -116,6 +116,15 @@
       "rejectReasonRequiredApproved": "Tick a reason, or write a note to the artist",
       "rejectReasonRequired": "Tick a reason, or write a note to the artist"
     },
+    "clues": {
+      "title": "Clues in the audio file",
+      "help": "These are not proof: an artist may have used their own video. Ask them before deciding.",
+      "link": "Link found in the file",
+      "video": "File probably taken from a video",
+      "other_title": "Another title written in the file",
+      "other_artist": "Another name written in the file",
+      "word": "Word to check"
+    },
     "sameFile": {
       "title": "Duplicate: the same audio file already exists",
       "help": "Keep only one of the two songs. The rejected duplicate stays here in the admin; it disappears from the listener app and from the artist's titles.",

@@ -10,6 +10,7 @@ import { toast } from 'react-hot-toast';
 import { musicUploadService, MusicUploadDetail, AlbumSong, SongDetail, AlbumDetail, RejectionReason } from '@/services/musicUploadService';
 import { RejectionReasons } from '@/components/music-upload/RejectionReasons';
 import { SameFileNotice } from '@/components/music-upload/SameFileNotice';
+import { FileClues } from '@/components/music-upload/FileClues';
 
 // Helper function to format date
 const formatDate = (dateString: string): string => {
@@ -400,6 +401,8 @@ export default function MusicApprovalDetail() {
               </div>
             </div>
 
+            <FileClues clues={(uploadData as SongDetail).fileClues} />
+
             {uploadData.status !== 'rejected' && (
               <SameFileNotice
                 songs={(uploadData as SongDetail).sameFile}
@@ -517,6 +520,8 @@ export default function MusicApprovalDetail() {
             >
               {t('detail.editLyrics')}
             </Button>
+
+            <FileClues clues={(uploadData as SongDetail).fileClues} />
 
             {uploadData.status !== 'rejected' && (
               <SameFileNotice

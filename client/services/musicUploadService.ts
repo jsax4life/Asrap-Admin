@@ -68,8 +68,16 @@ export interface SameFileSong {
   dateSent: string;
 }
 
+/** Trace laissée dans le fichier son : une piste pour l'équipe, pas une preuve. */
+export interface FileClue {
+  code: 'link' | 'video' | 'other_title' | 'other_artist' | 'word';
+  detail: string;
+}
+
 // Song-specific fields
 export interface SongDetail {
+  /** Absent tant que le serveur ne lit pas les indices. */
+  fileClues?: FileClue[];
   /** Absent tant que le serveur ne contrôle pas les doublons. */
   sameFile?: SameFileSong[];
   duration: number;

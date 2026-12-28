@@ -116,6 +116,15 @@
       "rejectReasonRequiredApproved": "Cochez une raison, ou écrivez un mot pour l’artiste",
       "rejectReasonRequired": "Cochez une raison, ou écrivez un mot pour l’artiste"
     },
+    "clues": {
+      "title": "Indices dans le fichier son",
+      "help": "Ce ne sont pas des preuves : un artiste peut récupérer son propre clip. Demandez-lui avant de décider.",
+      "link": "Lien trouvé dans le fichier",
+      "video": "Fichier sans doute tiré d’une vidéo",
+      "other_title": "Autre titre écrit dans le fichier",
+      "other_artist": "Autre nom écrit dans le fichier",
+      "word": "Mot à vérifier"
+    },
     "sameFile": {
       "title": "Doublon : le même fichier son existe déjà",
       "help": "Gardez une seule des deux chansons. Le doublon refusé reste ici, dans l’administration ; il disparaît de l’application des auditeurs et des titres de l’artiste.",
