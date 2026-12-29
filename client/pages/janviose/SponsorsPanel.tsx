@@ -78,7 +78,7 @@ export function SponsorsPanel({ canBlock, onChanged }: { canBlock: boolean; onCh
           <input type="search" aria-label={t('sponsors.search')} placeholder={t('sponsors.search')} value={search} maxLength={60} onChange={(e) => setSearch(e.target.value)} className={`${FIELD} sm:max-w-xs`} />
           <div className="flex gap-2">
             {FILTERS.map(([value, key]) => (
-              <button key={key} type="button" aria-pressed={filter === value} onClick={() => { setFilter(value); setPage(1); }} className={`${BUTTON} ${filter === value ? 'bg-asra-gray-2' : ''}`}>{t(`sponsors.${key}`)}</button>
+              <button key={key} type="button" aria-pressed={filter === value} onClick={() => { setFilter(value); setPage(1); }} className={`${BUTTON} ${filter === value ? 'bg-asra-gray-5 font-semibold' : ''}`}>{t(`sponsors.${key}`)}</button>
             ))}
           </div>
         </div>
