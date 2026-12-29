@@ -1,6 +1,6 @@
 {
   "title": "La Janviose",
-  "intro": "Referral through Vibes: 10 confirmed friends give 1 free month.",
+  "intro": "Referral through Vibes: 10 confirmed friends give 1 free month, and each friend wins 1 week.",
   "loading": "Loading…",
   "retry": "Try again",
   "loadFailed": "The page does not load. Check your connection, then try again.",
@@ -17,7 +17,7 @@
   "stop": "Stop the campaign",
   "stats": {
     "rewards": "Free months won",
-    "data": "GB granted",
+    "weeks": "Free weeks for friends",
     "validated": "Confirmed friends",
     "pending": "Friends waiting",
     "sponsors": "Sponsors"
@@ -27,7 +27,7 @@
     "openTitle": "Open La Janviose?",
     "openBody": "Listeners will see the campaign in their Settings. Each code sent by SMS costs money.",
     "stopTitle": "Stop La Janviose?",
-    "stopBody": "No more friends will be counted. Months already won are kept. You can reopen: waiting friends will be picked up."
+    "stopBody": "No more friends will be counted. Months and weeks already won are kept. You can reopen: waiting friends will be picked up."
   },
   "done": {
     "opened": "Campaign opened",
@@ -42,18 +42,13 @@
     "lastDay": "Last day (included)",
     "friendsNeeded": "Friends to invite",
     "maxRewards": "Free months in total",
-    "maxData": "GB in total",
+    "maxWeeks": "Free weeks in total",
     "save": "Save"
   },
-  "moov": {
-    "heading": "Daily list for Moov Africa",
-    "intro": "Verified numbers whose owner agreed to share them with Moov. Send them to Moov only.",
-    "day": "Day",
-    "download": "Download the list",
-    "empty": "No number on that day.",
-    "ready": "{{count}} number(s) downloaded",
-    "phone": "number",
-    "at": "confirmed_at"
+  "cost": {
+    "given": "Cost of gifts already won: between {{low}} and {{high}} FCFA.",
+    "max": "Cost if everything is won: between {{low}} and {{high}} FCFA.",
+    "hint": "This is the artists’ share, paid by AsraPa. The first amount applies if everyone is under 26, the second if everyone is 26 or over. SMS are not included."
   },
   "alerts": {
     "heading": "To check",
@@ -90,7 +85,7 @@
     "waitPhone": "number to verify",
     "waitReact": "has not reacted to the Vibe yet",
     "waitCampaign": "waiting",
-    "data": "1 GB",
+    "week": "1 week",
     "reason": "Why block this account?",
     "block": "Block",
     "unblock": "Unblock",

@@ -1,6 +1,6 @@
 {
   "title": "La Janviose",
-  "intro": "Parrainage par les Vibes : 10 amis validés donnent 1 mois offert.",
+  "intro": "Parrainage par les Vibes : 10 amis validés donnent 1 mois offert, et chaque ami gagne 1 semaine.",
   "loading": "Chargement…",
   "retry": "Réessayer",
   "loadFailed": "La page ne se charge pas. Vérifiez votre connexion, puis réessayez.",
@@ -17,7 +17,7 @@
   "stop": "Arrêter la campagne",
   "stats": {
     "rewards": "Mois offerts gagnés",
-    "data": "Go accordés",
+    "weeks": "Semaines offertes aux amis",
     "validated": "Amis validés",
     "pending": "Amis en attente",
     "sponsors": "Parrains"
@@ -27,7 +27,7 @@
     "openTitle": "Ouvrir La Janviose ?",
     "openBody": "Les auditeurs verront la campagne dans leurs Paramètres. Chaque code envoyé par SMS est payant.",
     "stopTitle": "Arrêter La Janviose ?",
-    "stopBody": "Plus aucun ami ne sera compté. Les mois déjà gagnés restent acquis. Vous pourrez rouvrir : les amis en attente seront repris."
+    "stopBody": "Plus aucun ami ne sera compté. Les mois et les semaines déjà gagnés restent acquis. Vous pourrez rouvrir : les amis en attente seront repris."
   },
   "done": {
     "opened": "Campagne ouverte",
@@ -42,18 +42,13 @@
     "lastDay": "Dernier jour (compris)",
     "friendsNeeded": "Amis à inviter",
     "maxRewards": "Mois offerts au total",
-    "maxData": "Go offerts au total",
+    "maxWeeks": "Semaines offertes au total",
     "save": "Enregistrer"
   },
-  "moov": {
-    "heading": "Liste du jour pour Moov Africa",
-    "intro": "Numéros vérifiés dont la personne a accepté la transmission à Moov. Ne les envoyez qu’à Moov.",
-    "day": "Jour",
-    "download": "Télécharger la liste",
-    "empty": "Aucun numéro ce jour-là.",
-    "ready": "{{count}} numéro(s) téléchargé(s)",
-    "phone": "numero",
-    "at": "valide_le"
+  "cost": {
+    "given": "Coût des cadeaux déjà gagnés : entre {{low}} et {{high}} FCFA.",
+    "max": "Coût si tout est gagné : entre {{low}} et {{high}} FCFA.",
+    "hint": "C’est la part des artistes, payée par AsraPa. Le premier montant vaut si tout le monde a moins de 26 ans, le second si tout le monde a 26 ans ou plus. Le prix des SMS n’est pas compté."
   },
   "alerts": {
     "heading": "À vérifier",
@@ -90,7 +85,7 @@
     "waitPhone": "numéro à vérifier",
     "waitReact": "pas encore réagi à la Vibe",
     "waitCampaign": "en attente",
-    "data": "1 Go",
+    "week": "1 semaine",
     "reason": "Pourquoi bloquer ce compte ?",
     "block": "Bloquer",
     "unblock": "Débloquer",

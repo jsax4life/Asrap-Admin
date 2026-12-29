@@ -171,7 +171,7 @@ function SponsorDetail({ id, canBlock, onChanged }: { id: string; canBlock: bool
             {data.friends.map((f) => (
               <li key={f.id} className="py-2 flex justify-between gap-4">
                 <span className="break-all">{f.username ?? t('sponsors.deleted')}</span>
-                <span className="text-asra-gray-7 text-right">{t(`detail.${step(f)}`)}{f.dataGranted && ` · ${t('detail.data')}`}</span>
+                <span className="text-asra-gray-7 text-right">{t(`detail.${step(f)}`)}{f.week && ` · ${t('detail.week')}`}</span>
               </li>
             ))}
           </ul>

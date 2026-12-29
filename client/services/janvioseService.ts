@@ -4,6 +4,7 @@ import { API_ENDPOINTS } from '@/constants';
 
 const BASE = API_ENDPOINTS.JANVIOSE;
 
+export type Range = [number, number];
 export interface JanvioseCampaign {
   open: boolean;
   running: boolean;
@@ -12,14 +13,16 @@ export interface JanvioseCampaign {
   endsAt: string | null;
   friendsNeeded: number;
   maxRewards: number;
-  maxData: number;
+  maxWeeks: number;
   rewardsGiven: number;
-  dataGiven: number;
+  weeksGiven: number;
 }
 export interface JanvioseOverview {
   campaign: JanvioseCampaign;
   /** Un service de SMS est branché. */
   codesReady: boolean;
+  /** Part des artistes payée par AsraPa pour un cadeau, en FCFA : [tous moins de 26 ans, tous 26 ans ou plus]. */
+  cost: { month: Range; week: Range };
   totals: { sponsors: number; validated: number; pending: number; alerts: number };
 }
 export interface JanvioseSettings {
@@ -27,7 +30,7 @@ export interface JanvioseSettings {
   lastDay: string;
   friendsNeeded: number;
   maxRewards: number;
-  maxData: number;
+  maxWeeks: number;
 }
 export interface JanvioseSponsor {
   id: string;
@@ -45,11 +48,11 @@ export interface JanvioseFriend {
   status: 'pending' | 'validated';
   phoneVerified: boolean;
   reacted: boolean;
-  dataGranted: boolean;
+  /** null : pas validé, ou plus de semaine à donner. */
+  week: 'reserved' | 'credited' | null;
 }
 export interface JanvioseSponsorPage { items: JanvioseSponsor[]; page: number; pages: number; total: number }
 export interface JanvioseAlert { kind: 'network' | 'speed'; count: number; sponsor: JanvioseSponsor }
-export interface MoovList { day: string; count: number; phones: { phone: string; validatedAt: string }[] }
 
 const HOUR = 60 * 60 * 1000;
 /** Jour 'AAAA-MM-JJ' au Tchad (UTC+1 toute l'année), où que soit l'ordinateur. */
@@ -59,7 +62,7 @@ export function settingsOf(c: JanvioseCampaign): JanvioseSettings {
   return {
     firstDay: c.startsAt ? chadDay(c.startsAt) : '',
     lastDay: c.endsAt ? chadDay(new Date(new Date(c.endsAt).getTime() - 1)) : '',
-    friendsNeeded: c.friendsNeeded, maxRewards: c.maxRewards, maxData: c.maxData,
+    friendsNeeded: c.friendsNeeded, maxRewards: c.maxRewards, maxWeeks: c.maxWeeks,
   };
 }
 
@@ -70,9 +73,9 @@ export function campaignState(c: JanvioseCampaign, now = new Date()): CampaignSt
   return c.running ? 'open' : 'scheduled';
 }
 
-/** Fichier lisible par Excel en français : point-virgule, une ligne par numéro. */
-export const moovCsv = (list: MoovList, headers: [string, string]) =>
-  [headers.join(';'), ...list.phones.map((p) => `${p.phone.replace(/\D/g, '')};${chadDay(p.validatedAt)}`)].join('\r\n');
+/** Coût de ces cadeaux pour AsraPa, en FCFA entiers : [au moins, au plus]. */
+export const giftCost = (cost: JanvioseOverview['cost'], months: number, weeks: number): Range =>
+  [0, 1].map((i) => Math.round(cost.month[i] * months + cost.week[i] * weeks)) as Range;
 
 /** Message du serveur (en français), sinon null. */
 export function serverMessage(error: unknown): string | null {
@@ -99,5 +102,4 @@ export const janvioseService = {
   block: (id: string, reason: string) => data<JanvioseSponsor & { friends: JanvioseFriend[] }>(apiClient.post(`${one(id)}/block`, { reason })),
   unblock: (id: string) => data<JanvioseSponsor & { friends: JanvioseFriend[] }>(apiClient.post(`${one(id)}/unblock`, {})),
   alerts: async () => (await data<{ items: JanvioseAlert[] }>(apiClient.get(`${BASE}/alerts`))).items,
-  moov: (day: string) => data<MoovList>(apiClient.get(`${BASE}/moov?day=${day}`)),
 };

@@ -6,9 +6,8 @@ import { LanguageToggle } from '@/components/common/LanguageToggle';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { campaignState, CampaignState, chadDay, JanvioseOverview, janvioseService, serverMessage } from '@/services/janvioseService';
+import { campaignState, CampaignState, chadDay, giftCost, JanvioseOverview, janvioseService, serverMessage } from '@/services/janvioseService';
 import { isNotReady } from '@/services/promotionService';
-import { MoovCard } from './MoovCard';
 import { SettingsCard } from './SettingsCard';
 import { SponsorsPanel } from './SponsorsPanel';
 
@@ -50,6 +49,7 @@ const Janviose = () => {
   };
 
   const number = (value: number) => value.toLocaleString(i18n.language === 'en' ? 'en-GB' : 'fr-FR');
+  const range = ([low, high]: [number, number]) => ({ low: number(low), high: number(high) });
   const campaign = data?.campaign;
   const state = campaign && campaignState(campaign);
 
@@ -87,7 +87,7 @@ const Janviose = () => {
               <dl className="grid gap-x-6 gap-y-4 grid-cols-2 md:grid-cols-5">
                 {([
                   ['rewards', `${number(campaign.rewardsGiven)} / ${number(campaign.maxRewards)}`],
-                  ['data', `${number(campaign.dataGiven)} / ${number(campaign.maxData)}`],
+                  ['weeks', `${number(campaign.weeksGiven)} / ${number(campaign.maxWeeks)}`],
                   ['validated', number(data.totals.validated)],
                   ['pending', number(data.totals.pending)],
                   ['sponsors', number(data.totals.sponsors)],
@@ -98,14 +98,12 @@ const Janviose = () => {
                   </div>
                 ))}
               </dl>
+              <p className="text-sm text-asra-gray-7">{t('cost.given', range(giftCost(data.cost, campaign.rewardsGiven, campaign.weeksGiven)))}</p>
             </section>
 
             <SponsorsPanel canBlock={isSuper} onChanged={load} />
             {isSuper && (
-              <div className="grid gap-6 md:grid-cols-2 items-start">
-                <MoovCard />
-                <SettingsCard campaign={campaign} busy={busy} onSave={(settings) => run(() => janvioseService.save(settings), t('done.saved'))} />
-              </div>
+              <SettingsCard campaign={campaign} cost={data.cost} busy={busy} onSave={(settings) => run(() => janvioseService.save(settings), t('done.saved'))} />
             )}
           </div>
         )}

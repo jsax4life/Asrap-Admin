@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { campaignState, chadDay, JanvioseCampaign, moovCsv, settingsOf } from './janvioseService';
+import { campaignState, chadDay, giftCost, JanvioseCampaign, settingsOf } from './janvioseService';
 
 const campaign: JanvioseCampaign = {
   open: true, running: true, startsAt: '2027-01-05T23:00:00.000Z', endsAt: '2027-01-31T23:00:00.000Z',
-  friendsNeeded: 10, maxRewards: 1000, maxData: 10000, rewardsGiven: 0, dataGiven: 0,
+  friendsNeeded: 10, maxRewards: 1000, maxWeeks: 10000, rewardsGiven: 0, weeksGiven: 0,
 };
 
 describe('La Janviose', () => {
@@ -21,8 +21,9 @@ describe('La Janviose', () => {
     expect(campaignState(campaign, new Date('2027-02-01T10:00:00Z'))).toBe('ended');
   });
 
-  it('prépare la liste pour Moov', () => {
-    const list = { day: '2027-01-10', count: 1, phones: [{ phone: '+23599000001', validatedAt: '2027-01-09T23:30:00.000Z' }] };
-    expect(moovCsv(list, ['numero', 'valide_le'])).toBe('numero;valide_le\r\n23599000001;2027-01-10');
+  it('calcule le coût des cadeaux', () => {
+    const cost = { month: [708.6, 1950], week: [165.34, 455] } as { month: [number, number]; week: [number, number] };
+    expect(giftCost(cost, 1000, 10000)).toEqual([2362000, 6500000]);
+    expect(giftCost(cost, 0, 0)).toEqual([0, 0]);
   });
 });
