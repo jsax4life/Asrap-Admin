@@ -34,6 +34,7 @@ import {
   Radio,
   Podcast,
   Smartphone,
+  Gift,
   History,
 } from "lucide-react";
 
@@ -399,6 +400,7 @@ export const ICON_MAP = {
   Radio,
   Podcast,
   Smartphone,
+  Gift,
   History,
 };
 
