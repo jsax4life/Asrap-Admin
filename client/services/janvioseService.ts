@@ -55,6 +55,27 @@ export interface JanvioseFriend {
 export interface JanvioseSponsorPage { items: JanvioseSponsor[]; page: number; pages: number; total: number }
 export interface JanvioseAlert { kind: 'network' | 'speed'; count: number; sponsor: JanvioseSponsor }
 
+/** Mode test : quelques comptes choisis, dans des tables à part. */
+export interface TrialFriend {
+  id: string;
+  username: string | null;
+  sponsor: string | null;
+  status: 'pending' | 'validated';
+  phoneVerified: boolean;
+  reacted: boolean;
+  week: boolean;
+  /** Code à taper dans l'application : aucun SMS ne part pendant un test. */
+  code: string | null;
+}
+export interface JanvioseTrial {
+  running: boolean;
+  endsAt: string | null;
+  friendsNeeded: number;
+  maxTesters: number;
+  testers: { id: string; username: string; joined: boolean; validated: number; won: boolean }[];
+  friends: TrialFriend[];
+}
+
 const HOUR = 60 * 60 * 1000;
 /** Jour 'AAAA-MM-JJ' au Tchad (UTC+1 toute l'année), où que soit l'ordinateur. */
 export const chadDay = (value: Date | string) => new Date(new Date(value).getTime() + HOUR).toISOString().slice(0, 10);
@@ -90,6 +111,8 @@ async function data<T>(request: Promise<unknown>): Promise<T> {
   if (!response.data) throw new Error('empty response');
   return response.data;
 }
+const TRIAL = `${BASE}/trial`;
+const tester = (id: string) => `${TRIAL}/testers/${encodeURIComponent(id)}`;
 const one = (id: string) => `${BASE}/sponsors/${encodeURIComponent(id)}`;
 
 export const janvioseService = {
@@ -102,5 +125,10 @@ export const janvioseService = {
   sponsor: (id: string) => data<JanvioseSponsor & { friends: JanvioseFriend[] }>(apiClient.get(one(id))),
   block: (id: string, reason: string) => data<JanvioseSponsor & { friends: JanvioseFriend[] }>(apiClient.post(`${one(id)}/block`, { reason })),
   unblock: (id: string) => data<JanvioseSponsor & { friends: JanvioseFriend[] }>(apiClient.post(`${one(id)}/unblock`, {})),
+  trial: () => data<JanvioseTrial>(apiClient.get(TRIAL)),
+  addTester: (id: string) => data<JanvioseTrial>(apiClient.put(tester(id), {})),
+  removeTester: (id: string) => data<JanvioseTrial>(apiClient.delete(tester(id))),
+  startTrial: (friendsNeeded: number) => data<JanvioseTrial>(apiClient.post(`${TRIAL}/start`, { friendsNeeded })),
+  stopTrial: () => data<JanvioseTrial>(apiClient.post(`${TRIAL}/stop`, {})),
   alerts: async () => (await data<{ items: JanvioseAlert[] }>(apiClient.get(`${BASE}/alerts`))).items,
 };

@@ -10,6 +10,7 @@ import { campaignState, CampaignState, chadDay, giftCost, JanvioseOverview, janv
 import { isNotReady } from '@/services/promotionService';
 import { SettingsCard } from './SettingsCard';
 import { SponsorsPanel } from './SponsorsPanel';
+import { TrialPanel } from './TrialPanel';
 
 const STATE_COLORS: Record<CampaignState, string> = {
   open: 'bg-green-600', scheduled: 'bg-blue-600', ended: 'bg-gray-600', closed: 'bg-gray-600',
@@ -102,6 +103,7 @@ const Janviose = () => {
               <p className="text-sm text-asra-gray-7">{t('cost.given', range(giftCost(data.cost, campaign.rewardsGiven, campaign.weeksGiven)))}</p>
             </section>
 
+            {isSuper && <TrialPanel />}
             <SponsorsPanel canBlock={isSuper} onChanged={load} />
             {isSuper && (
               <SettingsCard campaign={campaign} cost={data.cost} busy={busy} onSave={(settings) => run(() => janvioseService.save(settings), t('done.saved'))} />
