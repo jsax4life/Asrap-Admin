@@ -14,8 +14,8 @@
     "heading": "Donner un badge sans condition",
     "hint": "Pour les membres de l’équipe et les personnalités. Assurez-vous d’abord que c’est le bon compte.",
     "artist": "Nom de l’artiste",
-    "user": "Nom d’utilisateur",
-    "empty": "Aucun compte trouvé.",
+    "user": "Nom, e-mail ou téléphone",
+    "empty": "Aucun compte trouvé. Essayez une partie du nom, l’e-mail ou le téléphone. Pour un artiste, touchez « Artiste ».",
     "since": "inscrit le {{date}}",
     "already": "Déjà vérifié"
   },

@@ -105,7 +105,7 @@ const VerifiedBadges = () => {
                     ))}
                   </div>
                   <input
-                    type="search" aria-label={t(`find.${kind}`)} placeholder={t(`find.${kind}`)} value={search} maxLength={60}
+                    type="search" aria-label={t(`find.${kind}`)} placeholder={t(`find.${kind}`)} value={search} maxLength={80}
                     onChange={(e) => setSearch(e.target.value)}
                     className="flex-1 min-w-[14rem] bg-asra-gray-2 border border-asra-gray-5 rounded-lg px-3 py-2 text-white"
                   />

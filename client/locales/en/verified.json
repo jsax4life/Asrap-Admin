@@ -14,8 +14,8 @@
     "heading": "Give a badge with no condition",
     "hint": "For team members and public figures. First make sure it is the right account.",
     "artist": "Artist name",
-    "user": "Username",
-    "empty": "No account found.",
+    "user": "Name, e-mail or phone",
+    "empty": "No account found. Try part of the name, the e-mail or the phone. For an artist, tap “Artist”.",
     "since": "joined {{date}}",
     "already": "Already verified"
   },
