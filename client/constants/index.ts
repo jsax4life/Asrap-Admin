@@ -34,6 +34,7 @@ import {
   Radio,
   Podcast,
   Smartphone,
+  Gift,
   History,
 } from "lucide-react";
 
@@ -237,6 +238,14 @@ export const MENU_ITEMS: MenuItem[] = [
     section: "new",
   },
   {
+    id: "janviose",
+    label: "La Janviose",
+    icon: "Gift",
+    path: "/janviose",
+    roles: ["super_admin", "admin"],
+    section: "new",
+  },
+  {
     id: "app-update",
     label: "Annonce de mise à jour",
     icon: "Smartphone",
@@ -391,6 +400,7 @@ export const ICON_MAP = {
   Radio,
   Podcast,
   Smartphone,
+  Gift,
   History,
 };
 
@@ -513,6 +523,7 @@ export const API_ENDPOINTS = {
     STOP: "/admin/app-updates/:noticeId/stop",
     PHONES: "/admin/app-updates/phones",
   },
+  JANVIOSE: "/admin/janviose",
   JOURNAL: "/admin/journal",
   LANDING_STATS: "/settings/landing-stats",
   MODERATION: {

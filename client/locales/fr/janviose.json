@@ -1,0 +1,94 @@
+{
+  "title": "La Janviose",
+  "intro": "Parrainage par les Vibes : 10 amis validés donnent 1 mois offert, et chaque ami gagne 1 semaine.",
+  "loading": "Chargement…",
+  "retry": "Réessayer",
+  "loadFailed": "La page ne se charge pas. Vérifiez votre connexion, puis réessayez.",
+  "notReady": "La Janviose n’est pas encore activée sur le serveur.",
+  "saveFailed": "L’action n’a pas marché. Réessayez.",
+  "state": {
+    "open": "Ouverte",
+    "scheduled": "Ouverte, commence le {{date}}",
+    "ended": "Terminée",
+    "closed": "Arrêtée"
+  },
+  "codesOff": "Aucun service de SMS n’est branché : les numéros ne peuvent pas être vérifiés, la campagne ne peut pas s’ouvrir.",
+  "open": "Ouvrir la campagne",
+  "stop": "Arrêter la campagne",
+  "stats": {
+    "rewards": "Mois offerts gagnés",
+    "weeks": "Semaines offertes aux amis",
+    "validated": "Amis validés",
+    "pending": "Amis en attente",
+    "sponsors": "Parrains"
+  },
+  "confirm": {
+    "cancel": "Annuler",
+    "openTitle": "Ouvrir La Janviose ?",
+    "openBody": "Les auditeurs verront la campagne dans leurs Paramètres. Chaque code envoyé par SMS est payant.",
+    "stopTitle": "Arrêter La Janviose ?",
+    "stopBody": "Plus aucun ami ne sera compté. Les mois et les semaines déjà gagnés restent acquis. Vous pourrez rouvrir : les amis en attente seront repris."
+  },
+  "done": {
+    "opened": "Campagne ouverte",
+    "stopped": "Campagne arrêtée",
+    "saved": "Réglages enregistrés",
+    "blocked": "Compte bloqué",
+    "unblocked": "Compte débloqué"
+  },
+  "settings": {
+    "heading": "Réglages",
+    "firstDay": "Premier jour",
+    "lastDay": "Dernier jour (compris)",
+    "friendsNeeded": "Amis à inviter",
+    "maxRewards": "Mois offerts au total",
+    "maxWeeks": "Semaines offertes au total",
+    "save": "Enregistrer"
+  },
+  "cost": {
+    "given": "Coût des cadeaux déjà gagnés : entre {{low}} et {{high}} FCFA.",
+    "max": "Coût si tout est gagné : entre {{low}} et {{high}} FCFA.",
+    "hint": "C’est la part des artistes, payée par AsraPa. Le premier montant vaut si tout le monde a moins de 26 ans, le second si tout le monde a 26 ans ou plus. Le prix des SMS n’est pas compté."
+  },
+  "alerts": {
+    "heading": "À vérifier",
+    "empty": "Rien à signaler.",
+    "hint": "Une alerte n’est pas une preuve : au Tchad, beaucoup de téléphones partagent la même adresse Internet.",
+    "network": "{{count}} amis arrivés par la même adresse Internet",
+    "speed": "{{count}} amis validés dans la même heure"
+  },
+  "sponsors": {
+    "heading": "Parrains",
+    "search": "Nom du compte ou code",
+    "all": "Tous",
+    "winners": "Gagnants",
+    "blockedOnly": "Bloqués",
+    "empty": "Aucun parrain pour le moment.",
+    "name": "Compte",
+    "friends": "Amis validés",
+    "reward": "Mois offert",
+    "rank": "n° {{rank}}, en réserve",
+    "credited": "n° {{rank}}, activé",
+    "none": "pas encore",
+    "see": "Voir",
+    "deleted": "Compte supprimé",
+    "blocked": "Bloqué",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {{page}} sur {{pages}}"
+  },
+  "detail": {
+    "close": "Fermer",
+    "friends": "Amis invités",
+    "noFriends": "Aucun ami pour le moment.",
+    "validated": "validé",
+    "waitPhone": "numéro à vérifier",
+    "waitReact": "pas encore réagi à la Vibe",
+    "waitCampaign": "en attente",
+    "week": "1 semaine",
+    "reason": "Pourquoi bloquer ce compte ?",
+    "block": "Bloquer",
+    "unblock": "Débloquer",
+    "blockedFor": "Bloqué : {{reason}}"
+  }
+}

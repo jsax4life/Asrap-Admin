@@ -27,6 +27,7 @@ import frPodcasts from '@/locales/fr/podcasts.json';
 import frRegie from '@/locales/fr/regie.json';
 import frLyrics from '@/locales/fr/lyrics.json';
 import frAppUpdate from '@/locales/fr/appUpdate.json';
+import frJanviose from '@/locales/fr/janviose.json';
 import frJournal from '@/locales/fr/journal.json';
 
 import enCommon from '@/locales/en/common.json';
@@ -54,6 +55,7 @@ import enPodcasts from '@/locales/en/podcasts.json';
 import enRegie from '@/locales/en/regie.json';
 import enLyrics from '@/locales/en/lyrics.json';
 import enAppUpdate from '@/locales/en/appUpdate.json';
+import enJanviose from '@/locales/en/janviose.json';
 import enJournal from '@/locales/en/journal.json';
 
 export const LANGUAGE_STORAGE_KEY = 'asra_admin_language';
@@ -67,7 +69,7 @@ i18n
     ns: [
       'common', 'auth', 'settings', 'dashboard', 'analytics', 'genres',
       'payments', 'promotion', 'artists', 'admin', 'agent', 'musicUpload', 'lyrics',
-      'playlist', 'support', 'community', 'awards', 'prepaid', 'shop', 'resellers', 'revenue', 'podcasts', 'appUpdate', 'journal', 'regie',
+      'playlist', 'support', 'community', 'awards', 'prepaid', 'shop', 'resellers', 'revenue', 'podcasts', 'appUpdate', 'journal', 'regie', 'janviose',
     ],
     defaultNS: 'common',
     resources: {
@@ -97,6 +99,7 @@ i18n
         replay: frReplay,
         podcasts: frPodcasts,
         appUpdate: frAppUpdate,
+        janviose: frJanviose,
         journal: frJournal,
       },
       en: {
@@ -125,6 +128,7 @@ i18n
         replay: enReplay,
         podcasts: enPodcasts,
         appUpdate: enAppUpdate,
+        janviose: enJanviose,
         journal: enJournal,
       },
     },

@@ -50,6 +50,7 @@ import ViewSupportRequest from "./pages/support/ViewSupportRequest";
 import Regie from "./pages/regie/Regie";
 import PromotionManagement from "./pages/promotion/PromotionManagement";
 import AppUpdate from "./pages/app-update/AppUpdate";
+import Janviose from "./pages/janviose/Janviose";
 import Journal from "./pages/journal/Journal";
 import Settings from "./pages/settings/Settings";
 import GenreManagement from "./pages/genres/GenreManagement";
@@ -448,6 +449,14 @@ const AppRoutes = () => {
               <ProtectedRoute requiredRoles={ADMIN_ROLES}>
                 <CustomLayout>
                   <PromotionManagement />
+                </CustomLayout>
+              </ProtectedRoute>
+            } />
+
+            <Route path="/janviose" element={
+              <ProtectedRoute requiredRoles={ADMIN_ROLES}>
+                <CustomLayout>
+                  <Janviose />
                 </CustomLayout>
               </ProtectedRoute>
             } />

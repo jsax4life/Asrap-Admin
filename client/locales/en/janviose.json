@@ -1,0 +1,94 @@
+{
+  "title": "La Janviose",
+  "intro": "Referral through Vibes: 10 confirmed friends give 1 free month, and each friend wins 1 week.",
+  "loading": "Loading…",
+  "retry": "Try again",
+  "loadFailed": "The page does not load. Check your connection, then try again.",
+  "notReady": "La Janviose is not turned on on the server yet.",
+  "saveFailed": "The action did not work. Try again.",
+  "state": {
+    "open": "Open",
+    "scheduled": "Open, starts on {{date}}",
+    "ended": "Ended",
+    "closed": "Stopped"
+  },
+  "codesOff": "No SMS service is connected: numbers cannot be verified, so the campaign cannot open.",
+  "open": "Open the campaign",
+  "stop": "Stop the campaign",
+  "stats": {
+    "rewards": "Free months won",
+    "weeks": "Free weeks for friends",
+    "validated": "Confirmed friends",
+    "pending": "Friends waiting",
+    "sponsors": "Sponsors"
+  },
+  "confirm": {
+    "cancel": "Cancel",
+    "openTitle": "Open La Janviose?",
+    "openBody": "Listeners will see the campaign in their Settings. Each code sent by SMS costs money.",
+    "stopTitle": "Stop La Janviose?",
+    "stopBody": "No more friends will be counted. Months and weeks already won are kept. You can reopen: waiting friends will be picked up."
+  },
+  "done": {
+    "opened": "Campaign opened",
+    "stopped": "Campaign stopped",
+    "saved": "Settings saved",
+    "blocked": "Account blocked",
+    "unblocked": "Account unblocked"
+  },
+  "settings": {
+    "heading": "Settings",
+    "firstDay": "First day",
+    "lastDay": "Last day (included)",
+    "friendsNeeded": "Friends to invite",
+    "maxRewards": "Free months in total",
+    "maxWeeks": "Free weeks in total",
+    "save": "Save"
+  },
+  "cost": {
+    "given": "Cost of gifts already won: between {{low}} and {{high}} FCFA.",
+    "max": "Cost if everything is won: between {{low}} and {{high}} FCFA.",
+    "hint": "This is the artists’ share, paid by AsraPa. The first amount applies if everyone is under 26, the second if everyone is 26 or over. SMS are not included."
+  },
+  "alerts": {
+    "heading": "To check",
+    "empty": "Nothing to report.",
+    "hint": "An alert is not proof: in Chad, many phones share the same Internet address.",
+    "network": "{{count}} friends came from the same Internet address",
+    "speed": "{{count}} friends confirmed in the same hour"
+  },
+  "sponsors": {
+    "heading": "Sponsors",
+    "search": "Account name or code",
+    "all": "All",
+    "winners": "Winners",
+    "blockedOnly": "Blocked",
+    "empty": "No sponsor yet.",
+    "name": "Account",
+    "friends": "Confirmed friends",
+    "reward": "Free month",
+    "rank": "no. {{rank}}, kept",
+    "credited": "no. {{rank}}, active",
+    "none": "not yet",
+    "see": "View",
+    "deleted": "Deleted account",
+    "blocked": "Blocked",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}} of {{pages}}"
+  },
+  "detail": {
+    "close": "Close",
+    "friends": "Invited friends",
+    "noFriends": "No friend yet.",
+    "validated": "confirmed",
+    "waitPhone": "number to verify",
+    "waitReact": "has not reacted to the Vibe yet",
+    "waitCampaign": "waiting",
+    "week": "1 week",
+    "reason": "Why block this account?",
+    "block": "Block",
+    "unblock": "Unblock",
+    "blockedFor": "Blocked: {{reason}}"
+  }
+}
