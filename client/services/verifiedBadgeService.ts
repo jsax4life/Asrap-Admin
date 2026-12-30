@@ -8,7 +8,9 @@ export type AccountKind = 'artist' | 'user';
 export interface VerifiedAccount {
   kind: AccountKind;
   id: string;
-  /** Nom contrôlé par l'équipe. */
+  /** Gagné (10 000 abonnés, 1 an de formule Famille, La Janviose) ou donné par l'équipe. */
+  how: 'team' | 'followers' | 'family' | 'janviose';
+  /** Nom contrôlé. */
   name: string;
   /** null : compte fermé. */
   currentName: string | null;

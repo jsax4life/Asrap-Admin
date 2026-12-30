@@ -11,8 +11,8 @@
     "user": "Listener"
   },
   "find": {
-    "heading": "Give a badge",
-    "hint": "Check the person’s identity first (ID document or phone call).",
+    "heading": "Give a badge with no condition",
+    "hint": "For team members and public figures. First make sure it is the right account.",
     "artist": "Artist name",
     "user": "Username",
     "empty": "No account found.",
@@ -34,10 +34,23 @@
     "giveTitle": "Give the badge to {{name}}?",
     "giveBody": "The badge will show next to the name in the listener app. If the name changes, it disappears until verified again.",
     "removeTitle": "Remove the badge from {{name}}?",
-    "removeBody": "The badge will disappear from the app. You can give it back at any time."
+    "removeBody": "The badge will disappear from the app and will not come back by itself. You can give it back at any time."
   },
   "done": {
     "give": "Badge given",
     "remove": "Badge removed"
+  },
+  "rules": {
+    "heading": "How to get it",
+    "followers": "Artist: automatically at 10,000 followers.",
+    "family": "Listener: automatically after 12 months in a row of the Family plan, counted at the end of each month. It disappears if the plan stops.",
+    "team": "The team can give it at any time, with no condition, and remove it.",
+    "janviose": "La Janviose: a sponsor with 10 confirmed friends wins it with their free month. They keep it unless blocked for fraud."
+  },
+  "how": {
+    "team": "Given by the team",
+    "followers": "10,000 followers",
+    "family": "1 year of Family plan",
+    "janviose": "La Janviose sponsor"
   }
 }

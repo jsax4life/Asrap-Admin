@@ -87,6 +87,13 @@ const VerifiedBadges = () => {
           </div>
         ) : (
           <div className="space-y-6">
+            <section className="bg-asra-gray-1 rounded-lg p-5 space-y-2">
+              <h2 className="text-lg font-semibold">{t('rules.heading')}</h2>
+              <ul className="list-disc pl-5 space-y-1 text-sm text-asra-gray-7">
+                {(['followers', 'family', 'janviose', 'team'] as const).map((rule) => <li key={rule}>{t(`rules.${rule}`)}</li>)}
+              </ul>
+            </section>
+
             {isSuper && (
               <section className="bg-asra-gray-1 rounded-lg p-5 space-y-4">
                 <h2 className="text-lg font-semibold">{t('find.heading')}</h2>
@@ -132,7 +139,7 @@ const VerifiedBadges = () => {
                     <li key={account.kind + account.id} className="py-3 flex flex-wrap items-center gap-3">
                       <div className="flex-1 min-w-[12rem] break-words">
                         <p className="font-medium">{account.currentName ?? account.name}</p>
-                        <p className="text-sm text-asra-gray-7">{t(`kind.${account.kind}`)} · {t('list.since', { date: date(account.since) })}</p>
+                        <p className="text-sm text-asra-gray-7">{t(`kind.${account.kind}`)} · {t(`how.${account.how}`)} · {t('list.since', { date: date(account.since) })}</p>
                         {!account.valid && (
                           <p className="text-sm text-amber-400">{account.currentName === null ? t('list.closed') : t('list.renamed', { name: account.name })}</p>
                         )}
