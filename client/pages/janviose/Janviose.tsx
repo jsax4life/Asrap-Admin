@@ -72,6 +72,7 @@ const Janviose = () => {
         ) : (
           <div className="space-y-6">
             {!data.codesReady && <p role="alert" className="bg-amber-600/20 border border-amber-600 rounded-lg px-4 py-3 text-sm">{t('codesOff')}</p>}
+            {data.codesReady && !data.integrityReady && <p role="alert" className="bg-amber-600/20 border border-amber-600 rounded-lg px-4 py-3 text-sm">{t('integrityOff')}</p>}
 
             <section className="bg-asra-gray-1 rounded-lg p-5 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-4">

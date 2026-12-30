@@ -12,6 +12,7 @@
     "ended": "Ended",
     "closed": "Stopped"
   },
+  "integrityOff": "The genuine phone check is off: turn it on after the Google Play release, before opening the campaign.",
   "codesOff": "No SMS service is connected: numbers cannot be verified, so the campaign cannot open.",
   "open": "Open the campaign",
   "stop": "Stop the campaign",

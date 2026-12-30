@@ -21,6 +21,7 @@ export interface JanvioseOverview {
   campaign: JanvioseCampaign;
   /** Un service de SMS est branché. */
   codesReady: boolean;
+  integrityReady: boolean;
   /** Part des artistes payée par AsraPa pour un cadeau, en FCFA : [tous moins de 26 ans, tous 26 ans ou plus]. */
   cost: { month: Range; week: Range };
   totals: { sponsors: number; validated: number; pending: number; alerts: number };
