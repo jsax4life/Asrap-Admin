@@ -51,6 +51,7 @@ import Regie from "./pages/regie/Regie";
 import PromotionManagement from "./pages/promotion/PromotionManagement";
 import AppUpdate from "./pages/app-update/AppUpdate";
 import Janviose from "./pages/janviose/Janviose";
+import VerifiedBadges from "./pages/verified/VerifiedBadges";
 import Journal from "./pages/journal/Journal";
 import Settings from "./pages/settings/Settings";
 import GenreManagement from "./pages/genres/GenreManagement";
@@ -449,6 +450,14 @@ const AppRoutes = () => {
               <ProtectedRoute requiredRoles={ADMIN_ROLES}>
                 <CustomLayout>
                   <PromotionManagement />
+                </CustomLayout>
+              </ProtectedRoute>
+            } />
+
+            <Route path="/verified" element={
+              <ProtectedRoute requiredRoles={ADMIN_ROLES}>
+                <CustomLayout>
+                  <VerifiedBadges />
                 </CustomLayout>
               </ProtectedRoute>
             } />

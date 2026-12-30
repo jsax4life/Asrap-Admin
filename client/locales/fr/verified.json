@@ -1,0 +1,43 @@
+{
+  "title": "Badge vérifié",
+  "intro": "Le badge rouge à côté du nom dit aux auditeurs : « c’est le vrai compte ».",
+  "loading": "Chargement…",
+  "retry": "Réessayer",
+  "loadFailed": "La page ne se charge pas. Vérifiez votre connexion, puis réessayez.",
+  "notReady": "Le badge vérifié n’est pas encore en ligne sur le serveur.",
+  "saveFailed": "L’action n’a pas marché. Réessayez.",
+  "kind": {
+    "artist": "Artiste",
+    "user": "Auditeur"
+  },
+  "find": {
+    "heading": "Donner un badge",
+    "hint": "Contrôlez d’abord l’identité de la personne (pièce d’identité ou appel).",
+    "artist": "Nom de l’artiste",
+    "user": "Nom d’utilisateur",
+    "empty": "Aucun compte trouvé.",
+    "since": "inscrit le {{date}}",
+    "already": "Déjà vérifié"
+  },
+  "give": "Donner le badge",
+  "giveBack": "Revérifier",
+  "remove": "Retirer le badge",
+  "list": {
+    "heading": "Comptes vérifiés ({{count}})",
+    "empty": "Aucun badge donné pour le moment.",
+    "since": "depuis le {{date}}",
+    "renamed": "Nom changé (avant : {{name}}). Le badge ne s’affiche plus : à revérifier.",
+    "closed": "Compte fermé : le badge ne s’affiche plus."
+  },
+  "confirm": {
+    "cancel": "Annuler",
+    "giveTitle": "Donner le badge à {{name}} ?",
+    "giveBody": "Le badge s’affichera à côté du nom dans l’application des auditeurs. S’il change de nom, le badge disparaît jusqu’à une nouvelle vérification.",
+    "removeTitle": "Retirer le badge de {{name}} ?",
+    "removeBody": "Le badge disparaîtra de l’application. Vous pourrez le redonner à tout moment."
+  },
+  "done": {
+    "give": "Badge donné",
+    "remove": "Badge retiré"
+  }
+}

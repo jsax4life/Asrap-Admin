@@ -1,0 +1,43 @@
+{
+  "title": "Verified badge",
+  "intro": "The red badge next to a name tells listeners: “this is the real account”.",
+  "loading": "Loading…",
+  "retry": "Try again",
+  "loadFailed": "The page could not load. Check your connection and try again.",
+  "notReady": "The verified badge is not live on the server yet.",
+  "saveFailed": "That did not work. Try again.",
+  "kind": {
+    "artist": "Artist",
+    "user": "Listener"
+  },
+  "find": {
+    "heading": "Give a badge",
+    "hint": "Check the person’s identity first (ID document or phone call).",
+    "artist": "Artist name",
+    "user": "Username",
+    "empty": "No account found.",
+    "since": "joined {{date}}",
+    "already": "Already verified"
+  },
+  "give": "Give the badge",
+  "giveBack": "Verify again",
+  "remove": "Remove the badge",
+  "list": {
+    "heading": "Verified accounts ({{count}})",
+    "empty": "No badge given yet.",
+    "since": "since {{date}}",
+    "renamed": "Name changed (was: {{name}}). The badge is hidden until verified again.",
+    "closed": "Account closed: the badge is hidden."
+  },
+  "confirm": {
+    "cancel": "Cancel",
+    "giveTitle": "Give the badge to {{name}}?",
+    "giveBody": "The badge will show next to the name in the listener app. If the name changes, it disappears until verified again.",
+    "removeTitle": "Remove the badge from {{name}}?",
+    "removeBody": "The badge will disappear from the app. You can give it back at any time."
+  },
+  "done": {
+    "give": "Badge given",
+    "remove": "Badge removed"
+  }
+}
