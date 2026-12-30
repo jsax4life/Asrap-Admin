@@ -1,6 +1,6 @@
 {
   "title": "La Janviose",
-  "intro": "Parrainage par les Vibes : 10 amis validés donnent 1 mois offert, et chaque ami gagne 1 semaine.",
+  "intro": "Parrainage par les Vibes : 10 amis validés donnent 1 mois offert et le badge AsraPa, et chaque ami gagne 1 semaine.",
   "loading": "Chargement…",
   "retry": "Réessayer",
   "loadFailed": "La page ne se charge pas. Vérifiez votre connexion, puis réessayez.",
@@ -12,6 +12,7 @@
     "ended": "Terminée",
     "closed": "Arrêtée"
   },
+  "integrityOff": "Le contrôle des vrais téléphones est éteint : allumez-le après la publication sur Google Play, avant d’ouvrir la campagne.",
   "codesOff": "Aucun service de SMS n’est branché : les numéros ne peuvent pas être vérifiés, la campagne ne peut pas s’ouvrir.",
   "open": "Ouvrir la campagne",
   "stop": "Arrêter la campagne",

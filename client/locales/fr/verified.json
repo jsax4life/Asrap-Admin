@@ -1,0 +1,56 @@
+{
+  "title": "Badge vérifié",
+  "intro": "Le badge rouge à côté du nom dit aux auditeurs : « c’est le vrai compte ».",
+  "loading": "Chargement…",
+  "retry": "Réessayer",
+  "loadFailed": "La page ne se charge pas. Vérifiez votre connexion, puis réessayez.",
+  "notReady": "Le badge vérifié n’est pas encore en ligne sur le serveur.",
+  "saveFailed": "L’action n’a pas marché. Réessayez.",
+  "kind": {
+    "artist": "Artiste",
+    "user": "Auditeur"
+  },
+  "find": {
+    "heading": "Donner un badge sans condition",
+    "hint": "Pour les membres de l’équipe et les personnalités. Assurez-vous d’abord que c’est le bon compte.",
+    "artist": "Nom de l’artiste",
+    "user": "Nom d’utilisateur",
+    "empty": "Aucun compte trouvé.",
+    "since": "inscrit le {{date}}",
+    "already": "Déjà vérifié"
+  },
+  "give": "Donner le badge",
+  "giveBack": "Revérifier",
+  "remove": "Retirer le badge",
+  "list": {
+    "heading": "Comptes vérifiés ({{count}})",
+    "empty": "Aucun badge donné pour le moment.",
+    "since": "depuis le {{date}}",
+    "renamed": "Nom changé (avant : {{name}}). Le badge ne s’affiche plus : à revérifier.",
+    "closed": "Compte fermé : le badge ne s’affiche plus."
+  },
+  "confirm": {
+    "cancel": "Annuler",
+    "giveTitle": "Donner le badge à {{name}} ?",
+    "giveBody": "Le badge s’affichera à côté du nom dans l’application des auditeurs. S’il change de nom, le badge disparaît jusqu’à une nouvelle vérification.",
+    "removeTitle": "Retirer le badge de {{name}} ?",
+    "removeBody": "Le badge disparaîtra de l’application et ne reviendra pas tout seul. Vous pourrez le redonner à tout moment."
+  },
+  "done": {
+    "give": "Badge donné",
+    "remove": "Badge retiré"
+  },
+  "rules": {
+    "heading": "Comment l’obtenir",
+    "followers": "Artiste : automatiquement à 10 000 abonnés.",
+    "family": "Auditeur : automatiquement après 12 mois de formule Famille à la suite, comptés à chaque fin de mois. Il disparaît si la formule s’arrête.",
+    "team": "L’équipe peut le donner à tout moment, sans condition, et le retirer.",
+    "janviose": "La Janviose : le parrain qui valide ses 10 amis le gagne avec son mois offert. Il le garde, sauf s’il est bloqué pour fraude."
+  },
+  "how": {
+    "team": "Donné par l’équipe",
+    "followers": "10 000 abonnés",
+    "family": "1 an de formule Famille",
+    "janviose": "Parrain La Janviose"
+  }
+}

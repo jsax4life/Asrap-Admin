@@ -1,6 +1,6 @@
 {
   "title": "La Janviose",
-  "intro": "Referral through Vibes: 10 confirmed friends give 1 free month, and each friend wins 1 week.",
+  "intro": "Referral through Vibes: 10 confirmed friends give 1 free month and the AsraPa badge, and each friend wins 1 week.",
   "loading": "Loading…",
   "retry": "Try again",
   "loadFailed": "The page does not load. Check your connection, then try again.",
@@ -12,6 +12,7 @@
     "ended": "Ended",
     "closed": "Stopped"
   },
+  "integrityOff": "The genuine phone check is off: turn it on after the Google Play release, before opening the campaign.",
   "codesOff": "No SMS service is connected: numbers cannot be verified, so the campaign cannot open.",
   "open": "Open the campaign",
   "stop": "Stop the campaign",

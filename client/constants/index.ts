@@ -35,6 +35,7 @@ import {
   Podcast,
   Smartphone,
   Gift,
+  BadgeCheck,
   History,
 } from "lucide-react";
 
@@ -238,6 +239,14 @@ export const MENU_ITEMS: MenuItem[] = [
     section: "new",
   },
   {
+    id: "verified",
+    label: "Badge vérifié",
+    icon: "BadgeCheck",
+    path: "/verified",
+    roles: ["super_admin", "admin"],
+    section: "new",
+  },
+  {
     id: "janviose",
     label: "La Janviose",
     icon: "Gift",
@@ -401,6 +410,7 @@ export const ICON_MAP = {
   Podcast,
   Smartphone,
   Gift,
+  BadgeCheck,
   History,
 };
 
@@ -524,6 +534,7 @@ export const API_ENDPOINTS = {
     PHONES: "/admin/app-updates/phones",
   },
   JANVIOSE: "/admin/janviose",
+  VERIFIED_BADGES: "/admin/verified-badges",
   JOURNAL: "/admin/journal",
   LANDING_STATS: "/settings/landing-stats",
   MODERATION: {
